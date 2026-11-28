@@ -8,7 +8,7 @@ import { RegisterAlumno } from './Forms/register-alumno/register-alumno';
 export const routes: Routes = [
     {path:"",redirectTo:"home",pathMatch:"full"},   //cambiar por home
     {path:"gestionprofesores",component:TablaProfesores},
-    {path:"gestionprofesores/registerProfesor",component:RegisterProfesor},   
+    {path:"gestionprofesores/registerProfesor/:id",component:RegisterProfesor},   
     {path:'Login',component: Login},
     {path:'home',component: Home},
     {path:"gestionAlumnos",component:TablaAlumnos},
