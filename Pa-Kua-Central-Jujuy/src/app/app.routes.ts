@@ -4,6 +4,8 @@ import { Home } from './home/home/home';
 import { TablaProfesores } from './Tables/tabla-profesores/tabla-profesores';
 import { RegisterProfesor } from './Forms/register-profesor/register-profesor';
 import { TablaAlumnos } from './Tables/tabla-alumnos/tabla-alumnos';
+import { TablaClases } from './Tables/tabla-clases/tabla-clases';
+import { RegisterClases } from './Forms/register-clases/register-clases';
 import { RegisterAlumno } from './Forms/register-alumno/register-alumno';
 export const routes: Routes = [
     {path:"",redirectTo:"home",pathMatch:"full"},   //cambiar por home
@@ -12,6 +14,10 @@ export const routes: Routes = [
     {path:'Login',component: Login},
     {path:'home',component: Home},
     {path:"gestionAlumnos",component:TablaAlumnos},
+    {path: "gestionClases", component: TablaClases},
+    {path: "registrarClases/:id", component: RegisterClases},
+    
+    
     {path:"gestionAlumnos/registerAlumno",component:RegisterAlumno},       //registerAlumno/:id
       
 ];
