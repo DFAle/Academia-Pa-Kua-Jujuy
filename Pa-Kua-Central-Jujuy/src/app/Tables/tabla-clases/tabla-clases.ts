@@ -3,6 +3,7 @@ import { Clases } from '../../models/clases/clases';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { ProfesorService } from '../../services/profesorService/profesor-service';
 
 
 @Component({
@@ -13,7 +14,8 @@ import { Router } from '@angular/router';
 })
 export class TablaClases {
   clases!: Array<Clases>;
-  constructor(private serviceClases: ClasesServices, private router:Router) {
+  
+  constructor(private serviceClases: ClasesServices, private router:Router,private profesorService: ProfesorService) {
     this.clases = new Array<Clases>();  
     this.listarClases();
   //  this.iniciarVariable();
