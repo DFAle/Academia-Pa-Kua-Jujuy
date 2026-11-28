@@ -4,6 +4,7 @@ import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { Clases, HorarioClase } from '../../models/clases/clases';
 import { FormsModule, NgModel } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ProfesorService } from '../../services/profesorService/profesor-service';
 
 
 @Component({
@@ -29,9 +30,10 @@ export class RegisterClases {
 
 
 
-  constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceClases: ClasesServices,) {
+  constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceClases: ClasesServices, private profeService: ProfesorService) {
     this.inicarVariable();
     this.clase = new Clases();
+    this.listarProfesores();
   }
   ngOnInit(): void {
     this.activatedRoute.params.subscribe((params) => {
@@ -85,7 +87,8 @@ export class RegisterClases {
 
   cancelar() {
     this.router.navigate(['gestionClases']);
-
-
+  }
+  listarProfesores(): void {
+      console.log(this.profeService.getProfesores());
   }
 }
