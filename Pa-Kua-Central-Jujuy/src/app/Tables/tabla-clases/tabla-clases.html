@@ -1,4 +1,4 @@
-<br><br>
+<br /><br />
 <div class="container mt-5">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="mb-0">Gestión de Clases</h2>
@@ -14,16 +14,16 @@
           <th scope="col" class="text-center">#</th>
           <th scope="col">Disciplina / Categoría</th>
           <th scope="col">Horarios</th>
-          <th scope="col" class="text-end">Precio</th>
-          <th scope="col" class="text-center">Cupo</th>
-          <th scope="col" class="text-center">Plan</th>
+          <th scope="col" class="text-end">Cupo</th>
           <th scope="col" class="text-center">Acciones</th>
+          <th scope="col" class="text-center">Plan</th>
+          <th scope="col" class="text-center">Precio</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let c of clases">
           <th scope="row" class="text-center">{{ c._id }}</th>
-          
+
           <!-- Disciplina + Categoría -->
           <td>
             <div class="fw-bold">{{ c.disciplina }}</div>
@@ -46,12 +46,17 @@
           </td>
           <!-- Botones de acción -->
           <td class="text-center text-nowrap">
-            <button type="button" class="btn btn-sm btn-warning me-1" (click)="modificiarClase(c._id)">
+            <button
+              type="button"
+              class="btn btn-sm btn-warning me-1"
+              (click)="modificiarClase(c._id)"
+            >
               Editar
             </button>
-            <button type="button" class="btn btn-sm btn-danger" >
-              Eliminar
-            </button>
+            <button type="button" class="btn btn-sm btn-danger">Eliminar</button>
+          </td>
+          <td>
+            <div class="fw-bold">{{ c.plan }}</div>
           </td>
         </tr>
       </tbody>
