@@ -285,6 +285,7 @@
 /* ---------- Tabla ---------- */
 .pf-tabla {
   --bs-table-bg: transparent;
+  min-width: 1450px;
 }
 
 .pf-tabla thead th {
@@ -305,6 +306,7 @@
   padding: .9rem 1rem;
   font-size: .88rem;
   border-bottom: 1px solid var(--c-linea);
+  vertical-align: middle;
 }
 
 .pf-tabla tbody tr { transition: background-color .15s; }
@@ -314,10 +316,12 @@
 .pf-id { color: var(--c-gris); font-weight: 600; }
 .pf-ico-gris { color: var(--c-gris); }
 
+/* Profesor: foto (o iniciales) + nombre */
 .pf-avatar {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -329,9 +333,23 @@
   flex-shrink: 0;
 }
 
-.pf-nombre { font-weight: 700; }
+.pf-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-nombre { font-weight: 700; line-height: 1.2; }
 .pf-mail   { color: var(--c-gris); }
 
+/* Edad */
+.pf-edad {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Graduación */
 .pf-grado {
   display: inline-block;
   background: #f3f4f6;
@@ -343,6 +361,7 @@
   white-space: nowrap;
 }
 
+/* Especialización (por si la seguís usando en otra vista) */
 .pf-esp {
   display: inline-block;
   padding: .25rem .7rem;
@@ -354,6 +373,60 @@
   white-space: nowrap;
 }
 
+/* Clase: emoji + nombre + horario */
+.pf-clase {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+
+.pf-clase-ico {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--c-acento-suave);
+  border: 1.5px solid rgba(255, 230, 0, .7);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.pf-clase-nombre {
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pf-clase-horario {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  color: var(--c-gris);
+  font-size: .74rem;
+  white-space: nowrap;
+}
+
+.pf-clase-horario i { color: var(--c-alerta); }
+
+/* Cantidad de alumnos */
+.pf-alumnos {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .75rem;
+  border: 1.5px solid var(--c-primario);
+  border-radius: 999px;
+  background: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.pf-alumnos i { color: var(--c-alerta); }
+
+/* Estado */
 .pf-estado {
   display: inline-flex;
   align-items: center;
@@ -362,13 +435,23 @@
   border-radius: 999px;
   font-size: .72rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .pf-estado i { font-size: .4rem; }
 .pf-estado.activo   { background: var(--c-ok-suave); color: var(--c-ok); }
 .pf-estado.licencia { background: var(--c-acento); color: var(--c-sobre-acento); border: 1.5px solid var(--c-primario); }
+/* Columna de acciones: los botones siempre en una sola fila */
+.pf-tabla th.text-end,
+.pf-tabla td.text-end {
+  white-space: nowrap;
+  width: 1%;               /* la columna se ajusta al ancho de los 3 botones */
+}
 
-/* botones de acción */
+.pf-tabla td.text-end {
+  display: table-cell;     /* evita que algún estilo la convierta en flex/block */
+}
+/* Botones de acción */
 .pf-accion {
   width: 34px;
   height: 34px;
@@ -378,6 +461,10 @@
   border-radius: 9px;
   background: #fff;
   color: var(--c-primario);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
   transition: background-color .15s, border-color .15s, color .15s;
 }
 
