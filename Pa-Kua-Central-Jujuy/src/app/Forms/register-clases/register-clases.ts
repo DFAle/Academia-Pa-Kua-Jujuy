@@ -17,8 +17,9 @@ export class RegisterClases {
   clase!: Clases;
   opcionesCategoria: string[] = ['Niño','Jóvenes y Adultos'];
   opcionesTipo: string[] = ['Ordinaria', 'Extra Ordinaria'];
-  planMensual: number[] = [1,8, 12, 16, 20, 24];
   diasSemana: string[] = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  opcionesPlanOrdinaria: string[] = ['Grupal', 'Particular'];
+  opcionesExtraOrdinaria: string[] = ['Curso', 'Sesiones', 'Intensivo'];
   
   nuevoHorario: HorarioClase = {
     dia: '',

@@ -23,7 +23,13 @@
     </div>
     <div class="mb-3">
       <label for="tipoClase" class="form-label">Tipo Clase</label>
-      <select class="form-select" id="tipoClase" name="tipoClase" [(ngModel)]="clase.tipo">
+      <select
+        class="form-select"
+        id="tipoClase"
+        name="tipoClase"
+        [(ngModel)]="clase.tipo"
+        (change)="clase.plan = ''"
+      >
         <option value="" disabled selected>Seleccione el tipo</option>
         @for (tip of opcionesTipo; track tip) {
           <option [value]="tip">{{ tip }}</option>
@@ -31,6 +37,33 @@
       </select>
     </div>
 
+    <!-- NUEVO SELECT CONDICIONAL -->
+    @if (clase.tipo === 'Ordinaria') {
+      <div class="mb-3">
+        <label for="planOrdinaria" class="form-label">Plan Ordinaria</label>
+        <select
+          class="form-select"
+          id="planOrdinaria"
+          name="planOrdinaria"
+          [(ngModel)]="clase.plan"
+        >
+          <option value="" disabled selected>Seleccione el plan</option>
+          @for (plan of opcionesPlanOrdinaria; track plan) {
+            <option [value]="plan">{{ plan }}</option>
+          }
+        </select>
+      </div>
+    } @else if (clase.tipo === 'Extra Ordinaria') {
+      <div class="mb-3">
+        <label for="planExtra" class="form-label">Plan Extra Ordinaria</label>
+        <select class="form-select" id="planExtra" name="planExtra" [(ngModel)]="clase.plan">
+          <option value="" disabled selected>Seleccione el plan</option>
+          @for (plan of opcionesExtraOrdinaria; track plan) {
+            <option [value]="plan">{{ plan }}</option>
+          }
+        </select>
+      </div>
+    }
     <!-- SECCIÓN CRONOGRAMA -->
     <div class="card p-3 mb-3 bg-light">
       <label class="form-label fw-bold">Cronograma de Clases</label>
@@ -103,31 +136,6 @@
       }
     </div>
     <div class="mb-3">
-      <label for="precio" class="form-label">Precio</label>
-      <input
-        type="number"
-        class="form-control"
-        id="precio"
-        aria-describedby="precio"
-        name="precio"
-        [(ngModel)]="clase.precioClase"
-      />
-    </div>
-    <div class="mb-3">
-      <label for="planMensual" class="form-label">Plan Mensual</label>
-      <select
-        class="form-select"
-        id="planMensual"
-        name="planMensual"
-        [(ngModel)]="clase.planMensual"
-      >
-        <option value="" disabled selected>Seleccione el plan</option>
-        @for (plan of planMensual; track plan) {
-          <option [value]="plan">{{ plan }}</option>
-        }
-      </select>
-    </div>
-    <div class="mb-3">
       <label for="limite" class="form-label"> Cupon Maximo</label>
       <input
         type="number"
@@ -149,9 +157,23 @@
       <label class="form-check-label" for="exampleCheck1">Estado</label>
     </div>
     <div class="mb-3 m-0">
-      <button *ngIf="accion == 'new'" type="submit" class="btn btn-primary m-1" (click)="registrarClase()"> Agregar Clase </button>
-      <button  *ngIf="accion == 'update'" type="button" class="btn btn-dark m-1" (click)="actualizarClase()">Actualizar</button>
-      <button  type="button" class="btn btn-danger m-1" (click)="cancelar()">Cancelar</button>
+      <button
+        *ngIf="accion == 'new'"
+        type="submit"
+        class="btn btn-primary m-1"
+        (click)="registrarClase()"
+      >
+        Agregar Clase
+      </button>
+      <button
+        *ngIf="accion == 'update'"
+        type="button"
+        class="btn btn-dark m-1"
+        (click)="actualizarClase()"
+      >
+        Actualizar
+      </button>
+      <button type="button" class="btn btn-danger m-1" (click)="cancelar()">Cancelar</button>
     </div>
   </form>
 </div>

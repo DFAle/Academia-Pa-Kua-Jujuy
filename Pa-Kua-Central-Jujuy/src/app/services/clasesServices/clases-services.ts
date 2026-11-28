@@ -14,7 +14,7 @@ export class ClasesServices {
         disciplina: 'Arte Marcial',
         categoria: 'Jovenes y Adultos', //niños o
         estado: true,
-        precioClase: 25000, // 1 8 12 16 20 24
+        //precioClase: 25000, // 1 8 12 16 20 24
         alumnos: [],
         profesores: [],
         cronograma: [
@@ -24,9 +24,8 @@ export class ClasesServices {
           { dia: 'Jueves', horaInicio: '20:00', horaFin: '21:00' },
         ],
         cupoMaximo: 15,
-        // descuento: 0,
         tipo: 'Ordinaria',
-        planMensual: 8,
+        plan: 'Grupal',
         promocion: false,
       },
       {
@@ -34,7 +33,6 @@ export class ClasesServices {
         disciplina: 'Armas de Corte',
         categoria: 'Jovenes y Adultos',
         estado: true,
-        precioClase: 25000,
         alumnos: [],
         profesores: [],
         cronograma: [
@@ -42,9 +40,8 @@ export class ClasesServices {
           { dia: 'Jueves', horaInicio: '20:00', horaFin: '21:00' },
         ],
         cupoMaximo: 15,
-        //descuento: 0,
         tipo: 'Ordinaria',
-        planMensual: 8,
+        plan: 'Grupal',
         promocion: false,
       },
       {
@@ -52,7 +49,7 @@ export class ClasesServices {
         disciplina: 'Yoga Chino',
         categoria: 'Jovenes y Adultos',
         estado: true,
-        precioClase: 25000,
+        //precioClase: 25000,
         alumnos: [],
         profesores: [],
         cronograma: [
@@ -62,7 +59,7 @@ export class ClasesServices {
         cupoMaximo: 15,
         //descuento: 0,
         tipo: 'Ordinaria',
-        planMensual: 8,
+        plan: 'Grupal',
         promocion: false,
       },
       {
@@ -70,7 +67,7 @@ export class ClasesServices {
         disciplina: 'Tai Chi',
         categoria: 'Jovenes y Adultos',
         estado: true,
-        precioClase: 25000,
+      //  precioClase: 25000,
         alumnos: [],
         profesores: [],
         cronograma: [
@@ -83,7 +80,7 @@ export class ClasesServices {
         cupoMaximo: 15,
         //descuento: 0,
         tipo: 'Ordinaria',
-        planMensual: 8,
+        plan: 'Grupal',
         promocion: false,
       },
       {
@@ -91,7 +88,7 @@ export class ClasesServices {
         disciplina: 'Acrobacia',
         categoria: 'Jovenes y Adultos',
         estado: true,
-        precioClase: 25000,
+       // precioClase: 25000,
         alumnos: [],
         profesores: [],
         cronograma: [
@@ -103,7 +100,7 @@ export class ClasesServices {
         cupoMaximo: 15,
         //descuento: 0,
         tipo: 'Ordinaria',
-        planMensual: 8,
+        plan: 'Grupal',
         promocion: false,
       },
       {
@@ -111,8 +108,7 @@ export class ClasesServices {
         disciplina: 'Arqueria Tradicional',
         categoria: 'Jovenes y Adultos',
         estado: true,
-        precioClase: 25000,
-        alumnos: [],
+       alumnos: [],
         profesores: [],
         cronograma: [
           { dia: 'Lunes', horaInicio: '11:00', horaFin: '12:00' },
@@ -125,9 +121,8 @@ export class ClasesServices {
           { dia: 'Sabado', horaInicio: '17:00', horaFin: '18:00' },          
         ],
         cupoMaximo: 15,
-        //descuento: 0,
         tipo: 'Ordinaria',
-        planMensual: 8,
+        plan: 'Grupal',
         promocion: false,
       },
     ];
@@ -138,8 +133,7 @@ export class ClasesServices {
 
   getClase(id: string): Clases {
     let clase =  this.clases.find((clase) => clase._id === id)!;
-    //return this.clases.find((clase) => clase._id === id);
-    return clase;
+   return clase;
 
   }
 

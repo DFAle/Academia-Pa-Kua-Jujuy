@@ -38,24 +38,12 @@
               </span>
             </div>
           </td>
-
-          <!-- Formato de moneda -->
-          <td class="text-end fw-semibold">
-            {{ c.precioClase | currency:'ARS':'symbol':'1.0-0' }}
-          </td>
-
           <!-- Cupo con alumnos actuales vs máximo -->
           <td class="text-center">
             <span class="badge bg-info text-dark">
               {{ c.alumnos.length }} / {{ c.cupoMaximo }}
             </span>
           </td>
-
-          <!-- Plan mensual -->
-          <td class="text-center">
-            {{ c.planMensual }} clases/mes
-          </td>
-
           <!-- Botones de acción -->
           <td class="text-center text-nowrap">
             <button type="button" class="btn btn-sm btn-warning me-1" (click)="modificiarClase(c._id)">
