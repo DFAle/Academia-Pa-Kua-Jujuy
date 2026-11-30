@@ -33,5 +33,9 @@ export class TablaClases {
   modificiarClase(id: string){
     this.router.navigate(['registrarClases',id]);   
   }
+  eliminarClase(id: string): void{
+    this.serviceClases.deleteClase(id);
+    console.log(this.clases);
+  }
 
 }
