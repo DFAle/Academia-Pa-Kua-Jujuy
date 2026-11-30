@@ -1,12 +1,16 @@
 import { Injectable } from '@angular/core';
 import { Clases } from '../../models/clases/clases';
+import { ProfesorService } from '../profesorService/profesor-service';
+import { Profesor } from '../../models/profesor/profesor';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ClasesServices {
   clases: Array<Clases>;
-  constructor() {
+  profesores!: Array<Profesor>;
+  constructor(private profesorService: ProfesorService) {
+    this.profesores = this.profesorService.getProfesores();
     // this.clases = new Array<Clases>();
     this.clases = [
       {
@@ -16,7 +20,7 @@ export class ClasesServices {
         estado: true,
         //precioClase: 25000, // 1 8 12 16 20 24
         alumnos: [],
-        profesores: [],
+        profesores: [this.profesores[0]],
         cronograma: [
           { dia: 'Martes', horaInicio: '19:00', horaFin: '20:00' },
           { dia: 'Martes', horaInicio: '20:00', horaFin: '21:00' },
@@ -34,7 +38,7 @@ export class ClasesServices {
         categoria: 'Jovenes y Adultos',
         estado: true,
         alumnos: [],
-        profesores: [],
+        profesores: [this.profesores[0]],
         cronograma: [
           { dia: 'Martes', horaInicio: '20:00', horaFin: '21:00' },
           { dia: 'Jueves', horaInicio: '20:00', horaFin: '21:00' },
@@ -49,15 +53,13 @@ export class ClasesServices {
         disciplina: 'Yoga Chino',
         categoria: 'Jovenes y Adultos',
         estado: true,
-        //precioClase: 25000,
         alumnos: [],
-        profesores: [],
+        profesores: [this.profesores[0]],
         cronograma: [
           { dia: 'Lunes', horaInicio: '18:00', horaFin: '19:00' },
           { dia: 'Miércoles', horaInicio: '18:00', horaFin: '19:00' },
         ],
         cupoMaximo: 15,
-        //descuento: 0,
         tipo: 'Ordinaria',
         plan: 'Grupal',
         promocion: false,
@@ -67,9 +69,8 @@ export class ClasesServices {
         disciplina: 'Tai Chi',
         categoria: 'Jovenes y Adultos',
         estado: true,
-      //  precioClase: 25000,
         alumnos: [],
-        profesores: [],
+        profesores: [this.profesores[0]],
         cronograma: [
           { dia: 'Lunes', horaInicio: '09:00', horaFin: '10:00' },
           { dia: 'Miércoles', horaInicio: '09:00', horaFin: '10:00' },
@@ -78,7 +79,6 @@ export class ClasesServices {
           { dia: 'Jueves', horaInicio: '17:00', horaFin: '18:00' },
         ],
         cupoMaximo: 15,
-        //descuento: 0,
         tipo: 'Ordinaria',
         plan: 'Grupal',
         promocion: false,
@@ -88,9 +88,8 @@ export class ClasesServices {
         disciplina: 'Acrobacia',
         categoria: 'Jovenes y Adultos',
         estado: true,
-       // precioClase: 25000,
         alumnos: [],
-        profesores: [],
+        profesores: [this.profesores[0]],
         cronograma: [
           { dia: 'Lunes', horaInicio: '10:00', horaFin: '11:00' },
           { dia: 'Miércoles', horaInicio: '10:00', horaFin: '11:00' },
@@ -98,7 +97,6 @@ export class ClasesServices {
           { dia: 'Miércoles', horaInicio: '17:00', horaFin: '18:00' },
         ],
         cupoMaximo: 15,
-        //descuento: 0,
         tipo: 'Ordinaria',
         plan: 'Grupal',
         promocion: false,
@@ -108,8 +106,8 @@ export class ClasesServices {
         disciplina: 'Arqueria Tradicional',
         categoria: 'Jovenes y Adultos',
         estado: true,
-       alumnos: [],
-        profesores: [],
+        alumnos: [],
+        profesores: [this.profesores[0]],
         cronograma: [
           { dia: 'Lunes', horaInicio: '11:00', horaFin: '12:00' },
           { dia: 'Lunes', horaInicio: '20:00', horaFin: '21:00' },
@@ -118,7 +116,7 @@ export class ClasesServices {
           { dia: 'Sabado', horaInicio: '12:00', horaFin: '13:00' },
           { dia: 'Sabado', horaInicio: '13:00', horaFin: '14:00' },
           { dia: 'Sabado', horaInicio: '16:00', horaFin: '17:00' },
-          { dia: 'Sabado', horaInicio: '17:00', horaFin: '18:00' },          
+          { dia: 'Sabado', horaInicio: '17:00', horaFin: '18:00' },
         ],
         cupoMaximo: 15,
         tipo: 'Ordinaria',
@@ -132,9 +130,8 @@ export class ClasesServices {
   }
 
   getClase(id: string): Clases {
-    let clase =  this.clases.find((clase) => clase._id === id)!;
-   return clase;
-
+    let clase = this.clases.find((clase) => clase._id === id)!;
+    return clase;
   }
 
   updateClase(clase: Clases): void {
@@ -147,5 +144,10 @@ export class ClasesServices {
   addClass(clase: Clases): void {
     this.clases.push(clase);
   }
-  deleteClase(id: string): void {}
+ deleteClase(id: string): void {
+  const index = this.clases.findIndex((c) => c._id === id);
+  if (index !== -1) {
+    this.clases.splice(index, 1);
+  }
+}
 }

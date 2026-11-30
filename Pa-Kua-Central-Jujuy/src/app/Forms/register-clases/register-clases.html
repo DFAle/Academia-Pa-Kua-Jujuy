@@ -135,6 +135,46 @@
         </ul>
       }
     </div>
+    <!-- SECCIÓN PROFESORES -->
+    <div class="card p-3 mb-3 bg-light">
+      <label class="form-label fw-bold">Profesores a cargo</label>
+
+      <div class="row g-2 align-items-end">
+        <div class="col-md-10">
+          <label for="profesor" class="form-label">Seleccionar Profesor</label>
+          <select class="form-select" id="profesor" name="profesor" [(ngModel)]="profesorSeleccionado">
+            <option [ngValue]="null" disabled selected>Seleccione un profesor</option>
+            @for (profe of listaProfesores; track profe._id) {
+              <option [ngValue]="profe">{{ profe.nombre }} {{ profe.apellido }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button type="button" class="btn btn-success w-100" (click)="agregarProfesor()">
+            + Agregar
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de profesores agregados a esta clase -->
+      @if (clase.profesores.length > 0) {
+        <ul class="list-group mt-3">
+          @for (p of clase.profesores; track p._id) {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>{{ p.nombre }} {{ p.apellido }}</span>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="eliminarProfesor($index)"
+              >
+                Quitar
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
     <div class="mb-3">
       <label for="limite" class="form-label"> Cupon Maximo</label>
       <input

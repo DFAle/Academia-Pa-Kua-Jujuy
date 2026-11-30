@@ -4,7 +4,8 @@ import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { Clases, HorarioClase } from '../../models/clases/clases';
 import { FormsModule, NgModel } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-
+import { ProfesorService } from '../../services/profesorService/profesor-service';
+import { Profesor } from '../../models/profesor/profesor';
 
 @Component({
   selector: 'app-register-clases',
@@ -15,23 +16,30 @@ import { CommonModule } from '@angular/common';
 export class RegisterClases {
   accion!: string;
   clase!: Clases;
-  opcionesCategoria: string[] = ['Niño','Jóvenes y Adultos'];
+  opcionesCategoria: string[] = ['Niño', 'Jóvenes y Adultos'];
   opcionesTipo: string[] = ['Ordinaria', 'Extra Ordinaria'];
   diasSemana: string[] = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   opcionesPlanOrdinaria: string[] = ['Grupal', 'Particular'];
   opcionesExtraOrdinaria: string[] = ['Curso', 'Sesiones', 'Intensivo'];
-  
+
+  listaProfesores: Profesor[] = [];
+  profesorSeleccionado: Profesor | null = null;
+
   nuevoHorario: HorarioClase = {
     dia: '',
     horaInicio: '',
-    horaFin: ''
+    horaFin: '',
   };
 
-
-
-  constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceClases: ClasesServices,) {
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private router: Router,
+    private serviceClases: ClasesServices,
+    private profeService: ProfesorService,
+  ) {
     this.inicarVariable();
     this.clase = new Clases();
+    this.listaProfesores = this.profeService.getProfesores();
   }
   ngOnInit(): void {
     this.activatedRoute.params.subscribe((params) => {
@@ -42,6 +50,21 @@ export class RegisterClases {
         this.cargarClase(params['id']);
       }
     });
+  }
+
+  agregarProfesor(): void {
+    if (!this.profesorSeleccionado) return;
+
+    // Evita agregar el mismo profesor dos veces
+    const yaExiste = this.clase.profesores.some((p) => p._id === this.profesorSeleccionado?._id);
+    if (!yaExiste) {
+      this.clase.profesores.push(this.profesorSeleccionado);
+    }
+    this.profesorSeleccionado = null; // Limpia el select
+  }
+
+  eliminarProfesor(index: number): void {
+    this.clase.profesores.splice(index, 1);
   }
 
   agregarHorario(): void {
@@ -57,9 +80,8 @@ export class RegisterClases {
     this.nuevoHorario = {
       dia: '',
       horaInicio: '',
-      horaFin: ''
+      horaFin: '',
     };
-   
   }
   eliminarHorario(index: number): void {
     this.clase.cronograma.splice(index, 1);
@@ -70,22 +92,19 @@ export class RegisterClases {
   }
 
   registrarClase() {
-    this.serviceClases.addClass(this .clase);
+    this.serviceClases.addClass(this.clase);
     this.router.navigate(['gestionClases']);
   }
   cargarClase(id: string) {
-      this.clase = this.serviceClases.getClase(id);
+    this.clase = this.serviceClases.getClase(id);
   }
 
-
   actualizarClase() {
-      this.serviceClases.updateClase(this.clase);
-      this.router.navigate(['gestionClases']);
+    this.serviceClases.updateClase(this.clase);
+    this.router.navigate(['gestionClases']);
   }
 
   cancelar() {
     this.router.navigate(['gestionClases']);
-
-
   }
 }

@@ -17,7 +17,7 @@
           <th scope="col" class="text-end">Cupo</th>
           <th scope="col" class="text-center">Acciones</th>
           <th scope="col" class="text-center">Plan</th>
-          <th scope="col" class="text-center">Precio</th>
+          <th scope="col" class="text-center">Profesores</th>
         </tr>
       </thead>
       <tbody>
@@ -53,10 +53,13 @@
             >
               Editar
             </button>
-            <button type="button" class="btn btn-sm btn-danger">Eliminar</button>
+            <button type="button" class="btn btn-sm btn-danger" (click)="eliminarClase(c._id)">Eliminar</button>
           </td>
           <td>
             <div class="fw-bold">{{ c.plan }}</div>
+          </td>
+          <td *ngFor="let p of c.profesores">
+            <div class="fw-bold">{{ p.nombre }}</div>
           </td>
         </tr>
       </tbody>

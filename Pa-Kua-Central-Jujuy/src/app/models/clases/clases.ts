@@ -1,3 +1,5 @@
+import { Profesor } from "../profesor/profesor";
+
 export interface HorarioClase {
   dia: string; // Ej: "Lunes"
   horaInicio: string; // Ej: "19:00"
@@ -9,7 +11,7 @@ export class Clases {
   categoria!: string;
   estado!: boolean;
   alumnos: string[] = []; // IDs de los alumnos inscriptos en este turno
-  profesores: string[] = []; // IDs de los profesores a cargo de este turno
+  profesores: Array<Profesor> = []; // IDs de los profesores a cargo de este turno
   cronograma: HorarioClase[] = []; // Aquí resuelves el problema de múltiples días y horarios distintos:
   cupoMaximo!: number;
   tipo: string = '';
