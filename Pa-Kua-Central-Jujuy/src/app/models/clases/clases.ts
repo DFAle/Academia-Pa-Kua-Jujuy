@@ -19,7 +19,6 @@ export class Clases {
   promocion!: boolean;
 
   constructor() {
-
-
+    this.estado = true;
   }
 }

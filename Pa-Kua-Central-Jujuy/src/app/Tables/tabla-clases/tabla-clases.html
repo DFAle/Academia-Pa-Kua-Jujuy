@@ -18,6 +18,8 @@
           <th scope="col" class="text-center">Acciones</th>
           <th scope="col" class="text-center">Plan</th>
           <th scope="col" class="text-center">Profesores</th>
+          <th scope="col" class="text-center">Estado</th>
+          
         </tr>
       </thead>
       <tbody>
@@ -61,6 +63,10 @@
           <td *ngFor="let p of c.profesores">
             <div class="fw-bold">{{ p.nombre }}</div>
           </td>
+          <td *ngFor="let p of c.profesores">
+            <div class="fw-bold">{{ c.estado }}</div>
+          </td>
+          
         </tr>
       </tbody>
     </table>
