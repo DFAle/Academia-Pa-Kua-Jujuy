@@ -31,15 +31,11 @@ export class RegisterClases {
     horaFin: '',
   };
 
-  constructor(
-    private activatedRoute: ActivatedRoute,
-    private router: Router,
-    private serviceClases: ClasesServices,
-    private profeService: ProfesorService,
-  ) {
+  constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceClases: ClasesServices,private profeService: ProfesorService,) {
     this.inicarVariable();
     this.clase = new Clases();
     this.listaProfesores = this.profeService.getProfesores();
+  //  this.clase.estado = true;
   }
   ngOnInit(): void {
     this.activatedRoute.params.subscribe((params) => {

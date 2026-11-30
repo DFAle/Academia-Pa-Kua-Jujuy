@@ -142,12 +142,17 @@ export class ClasesServices {
   }
 
   addClass(clase: Clases): void {
+    const maxId = this.clases.reduce(
+      (max: number, item: Clases) => Math.max(max, Number(item._id) || 0),
+      0
+    );
+    clase._id = String(maxId + 1);
     this.clases.push(clase);
   }
- deleteClase(id: string): void {
-  const index = this.clases.findIndex((c) => c._id === id);
-  if (index !== -1) {
-    this.clases.splice(index, 1);
+  deleteClase(id: string): void {
+    const index = this.clases.findIndex((c) => c._id === id);
+    if (index !== -1) {
+      this.clases.splice(index, 1);
+    }
   }
-}
 }
