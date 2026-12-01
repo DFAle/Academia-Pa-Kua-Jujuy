@@ -1,5 +1,24 @@
-.page-content {
-  /* Si tu nav es position: fixed, necesitás padding-top igual o mayor al alto del nav + aire extra */
-  padding-top: 5px;
-  padding-bottom: 24px;
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+app-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  flex-shrink: 0;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
 }

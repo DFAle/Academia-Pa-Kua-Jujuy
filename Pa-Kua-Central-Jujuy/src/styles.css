@@ -1,1 +1,307 @@
 /* You can add global styles to this file, and also import other style files */
+/* =================================
+   PALETA INSTITUCIONAL PA-KUA
+================================= */
+
+/* =========================================
+   PA-KUA DESIGN SYSTEM
+   Bootstrap 5.3.9
+========================================= */
+
+/* PALETA INSTITUCIONAL */
+
+:root {
+    --app-max-width: 1650px;
+    --brand-red: #FF0000;
+    --brand-black: #000000;
+    --brand-white: #FFFFFF;
+    --brand-yellow: #FFFF00;
+    --brand-blue: #0000FF;
+    --brand-wine: #8F3336;
+
+    --gray-3: #CCCCCC;
+    --gray-9: #666666;
+    --gray-11: #333333;
+
+    --brand-red-rgb: 255, 0, 0;
+    --brand-wine-rgb: 143, 51, 54;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+
+    --font-family-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --header-height: 64px;
+    --content-padding: 1.5rem;
+    --section-spacing: 1.5rem;
+}
+
+/* =========================================
+   TEMA CLARO
+========================================= */
+
+:root,
+[data-bs-theme="light"] {
+
+    color-scheme: light;
+
+    --bg-canvas: var(--brand-white);
+    --bg-surface: var(--brand-white);
+    --bg-subtle: #F5F5F5;
+
+    --text-primary: var(--brand-black);
+    --text-secondary: var(--gray-9);
+    --text-muted: var(--gray-9);
+
+    --border-subtle: var(--gray-3);
+    --border-strong: var(--gray-9);
+
+    --primary-color: var(--brand-red);
+    --primary-rgb: var(--brand-red-rgb);
+    --primary-text: var(--brand-white);
+
+    --input-bg: var(--brand-white);
+    --input-border: var(--gray-3);
+
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+
+    /* Bootstrap */
+
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: var(--primary-rgb);
+
+    --bs-body-bg: var(--bg-canvas);
+    --bs-body-color: var(--text-primary);
+
+    --bs-secondary-color: var(--text-secondary);
+    --bs-tertiary-color: var(--text-muted);
+
+    --bs-border-color: var(--border-subtle);
+
+    --bs-secondary-bg: var(--bg-subtle);
+    --bs-tertiary-bg: var(--bg-subtle);
+
+    --bs-emphasis-color: var(--text-primary);
+
+    --bs-link-color: var(--primary-color);
+    --bs-link-hover-color: var(--brand-wine);
+
+    --bs-card-bg: var(--bg-surface);
+    --bs-modal-bg: var(--bg-surface);
+
+    --bs-form-control-bg: var(--input-bg);
+    --bs-form-control-color: var(--text-primary);
+    --bs-form-control-border-color: var(--input-border);
+
+    --bs-focus-ring-color: rgba(255, 0, 0, .25);
+}
+
+/* =========================================
+   TEMA OSCURO
+========================================= */
+
+[data-bs-theme="dark"] {
+
+    color-scheme: dark;
+
+    --bg-canvas: var(--brand-black);
+    --bg-surface: #1A1A1A;
+    --bg-subtle: var(--gray-11);
+
+    --text-primary: var(--brand-white);
+    --text-secondary: var(--gray-3);
+    --text-muted: var(--gray-3);
+
+    --border-subtle: var(--gray-9);
+    --border-strong: var(--gray-3);
+
+    --primary-color: var(--brand-red);
+    --primary-rgb: var(--brand-red-rgb);
+    --primary-text: var(--brand-white);
+
+    --input-bg: #1A1A1A;
+    --input-border: var(--gray-9);
+
+    --card-shadow: 0 2px 8px rgba(255, 255, 255, .05);
+
+    /* Bootstrap */
+
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: var(--primary-rgb);
+
+    --bs-body-bg: var(--bg-canvas);
+    --bs-body-color: var(--text-primary);
+
+    --bs-secondary-color: var(--text-secondary);
+    --bs-tertiary-color: var(--text-muted);
+
+    --bs-border-color: var(--border-subtle);
+
+    --bs-secondary-bg: var(--bg-subtle);
+    --bs-tertiary-bg: var(--bg-subtle);
+
+    --bs-emphasis-color: var(--text-primary);
+
+    --bs-link-color: #FF6666;
+    --bs-link-hover-color: var(--brand-white);
+
+    --bs-card-bg: var(--bg-surface);
+    --bs-modal-bg: var(--bg-surface);
+
+    --bs-form-control-bg: var(--input-bg);
+    --bs-form-control-color: var(--text-primary);
+    --bs-form-control-border-color: var(--input-border);
+
+    --bs-focus-ring-color: rgba(255, 0, 0, .35);
+}
+
+/* =========================================
+   ESTILOS GLOBALES
+========================================= */
+
+.container,
+.container-fluid {
+    max-width: var(--app-max-width);
+    margin-inline: auto;
+}
+
+html,
+body {
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+}
+
+body {
+    margin: 0;
+    transition: background-color .2s, color .2s;
+    font-family: var(--font-family-base);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.btn-primary {
+    --bs-btn-bg: var(--primary-color);
+    --bs-btn-border-color: var(--primary-color);
+    --bs-btn-color: var(--primary-text);
+
+    --bs-btn-hover-bg: var(--brand-wine);
+    --bs-btn-hover-border-color: var(--brand-wine);
+    --bs-btn-hover-color: var(--brand-white);
+
+    --bs-btn-active-bg: var(--brand-wine);
+    --bs-btn-active-border-color: var(--brand-wine);
+
+    --bs-btn-disabled-bg: var(--primary-color);
+    --bs-btn-disabled-border-color: var(--primary-color);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--primary-color);
+    --bs-btn-border-color: var(--primary-color);
+
+    --bs-btn-hover-bg: var(--primary-color);
+    --bs-btn-hover-border-color: var(--primary-color);
+    --bs-btn-hover-color: var(--brand-white);
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.card {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+    box-shadow: var(--card-shadow);
+}
+
+.card-header,
+.card-footer {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-subtle);
+}
+
+/* =========================================
+   FORMULARIOS
+========================================= */
+
+.form-control,
+.form-select {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--input-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 .25rem var(--bs-focus-ring-color);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   TABLAS
+========================================= */
+
+.table {
+    --bs-table-bg: var(--bg-surface);
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+}
+
+/* =========================================
+   MODALES
+========================================= */
+
+.modal-content {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border-color: var(--border-subtle);
+}
+
+/* =========================================
+   DROPDOWN
+========================================= */
+
+.dropdown-menu {
+    --bs-dropdown-bg: var(--bg-surface);
+    --bs-dropdown-color: var(--text-primary);
+    --bs-dropdown-link-color: var(--text-primary);
+    --bs-dropdown-link-hover-bg: var(--bg-subtle);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    --bs-navbar-color: var(--text-primary);
+    --bs-navbar-hover-color: var(--primary-color);
+}
+
+/* =========================================
+   PAGINACION
+========================================= */
+
+.page-link {
+    color: var(--primary-color);
+}
+
+.active>.page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--primary-text);
+}
