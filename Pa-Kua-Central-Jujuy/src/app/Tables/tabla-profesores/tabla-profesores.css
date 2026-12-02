@@ -1,7 +1,3 @@
-/* =========================================
-   PA-KUA - TABLA DE PROFESORES
-   Estilos específicos del componente
-========================================= */
 :host {
   --header-height: 64px;
   display: block;
@@ -12,8 +8,6 @@
   padding-bottom: 3rem;
   
 }
-
-/* CONTENEDOR */
 
 /* ENCABEZADO */
 
