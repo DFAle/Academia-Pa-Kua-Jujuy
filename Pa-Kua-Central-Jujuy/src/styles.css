@@ -159,9 +159,13 @@
 /* =========================================
    ESTILOS GLOBALES
 ========================================= */
+.container {
+    max-width: var(--app-max-width);
+    margin-inline: auto;
+}
 
-.container,
 .container-fluid {
+    width: 100%;
     max-width: var(--app-max-width);
     margin-inline: auto;
 }
