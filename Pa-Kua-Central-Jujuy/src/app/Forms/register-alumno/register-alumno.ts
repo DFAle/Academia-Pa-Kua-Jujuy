@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-register-alumno',
@@ -8,9 +8,22 @@ import { Router } from '@angular/router';
   styleUrl: './register-alumno.css',
 })
 export class RegisterAlumno {
-  constructor(private router:Router) {
+  accion!: string;
+  constructor(private activatedRoute: ActivatedRoute,private router:Router) {
     
   }
+ ngOnInit(): void {
+    this.activatedRoute.params.subscribe((params) => {
+      if (params['id'] == '0') {
+        this.accion = 'new';
+      } else {
+        this.accion = 'update';
+    //    this.cargarClase(params['id']);
+      }
+    });
+  }
+
+
   volverTabla(){
     this.router.navigate(['/gestionAlumnos']);
   }

@@ -16,8 +16,8 @@ export const routes: Routes = [
     {path:"gestionAlumnos",component:TablaAlumnos},
     {path: "gestionClases", component: TablaClases},
     {path: "registrarClases/:id", component: RegisterClases},
-    
-    
     {path:"gestionAlumnos/registerAlumno",component:RegisterAlumno},       //registerAlumno/:id
-      
+    {path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno}  
+
+
 ];
