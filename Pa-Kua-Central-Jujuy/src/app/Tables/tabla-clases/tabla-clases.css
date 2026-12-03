@@ -1,0 +1,601 @@
+.clases-wrap {
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem 12px 3rem;
+    box-sizing: border-box;
+}
+
+:host {
+    --header-height: 64px;
+    display: block;
+}
+
+.pf-wrap {
+    
+    padding-bottom: 3rem;
+
+}
+
+/* ENCABEZADO */
+
+.pf-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.pf-migas {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.pf-migas strong {
+    color: var(--brand-red);
+}
+
+.pf-titulo {
+    margin: .4rem 0 .25rem;
+    font-size: 2.1rem;
+    letter-spacing: -.02em;
+}
+
+.pf-sub {
+    max-width: 620px;
+    margin: 0;
+    font-size: .92rem;
+    color: var(--text-secondary);
+}
+
+.pf-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+/* BOTONES ESPECÍFICOS */
+
+.pf-btn-sec,
+.pf-btn-main {
+    padding: .55rem 1.1rem;
+    border-radius: .625rem;
+    font-size: .85rem;
+    font-weight: 700;
+    transition: all .15s ease;
+}
+
+.pf-btn-sec {
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+}
+
+.pf-btn-sec:hover {
+    background: var(--bg-subtle);
+    border-color: var(--primary-color);
+}
+
+.pf-btn-main {
+    color: var(--primary-text);
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.pf-btn-main:hover {
+    color: var(--primary-text);
+    background: var(--brand-wine);
+    border-color: var(--brand-wine);
+}
+
+/* ICONOS */
+
+.pf-icono {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: .625rem;
+    background: var(--bg-subtle);
+    color: var(--brand-red);
+}
+
+/* ESTADÍSTICAS */
+
+.pf-stat {
+    height: 100%;
+    padding: 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: .875rem;
+    transition: border-color .2s ease;
+}
+
+.pf-stat:hover {
+    border-color: var(--primary-color);
+}
+
+.pf-stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.pf-stat-label {
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-secondary);
+}
+
+.pf-valor {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    margin: .6rem 0 1rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.pf-valor small {
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.pf-stat-pie {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: .45rem;
+    font-size: .76rem;
+    color: var(--text-secondary);
+}
+
+.pf-stat-pie strong {
+    color: var(--text-primary);
+}
+
+.pf-stat-pie strong.ok {
+    color: var(--brand-red);
+}
+
+.pf-barra {
+    height: 7px;
+    overflow: hidden;
+    background: var(--bg-subtle);
+    border-radius: 99px;
+}
+
+.pf-barra span {
+    display: block;
+    height: 100%;
+    background: var(--primary-color);
+    border-radius: inherit;
+}
+
+/* PANEL DE TABLA */
+
+.pf-panel {
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: .875rem;
+}
+
+.pf-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+}
+
+.pf-panel-titulo {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.pf-panel-sub {
+    margin: 0;
+    font-size: .78rem;
+    color: var(--text-secondary);
+}
+
+/* PESTAÑAS */
+
+.pf-tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    background: var(--bg-subtle);
+    border-radius: .625rem;
+}
+
+.pf-tabs button {
+    padding: .35rem .9rem;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 0;
+    border-radius: .45rem;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.pf-tabs button.activa {
+    color: var(--primary-text);
+    background: var(--primary-color);
+}
+
+/* BUSCADOR Y FILTROS */
+
+.pf-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: 0 1.4rem 1.1rem;
+}
+
+.pf-buscar {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+}
+
+.pf-buscar i {
+    position: absolute;
+    top: 50%;
+    left: .95rem;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.pf-buscar input,
+.pf-filtro {
+    padding: .6rem .9rem;
+    color: var(--text-primary);
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: .625rem;
+    font-size: .85rem;
+}
+
+.pf-buscar input {
+    width: 100%;
+    padding-left: 2.5rem;
+}
+
+.pf-buscar input:focus,
+.pf-filtro:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color);
+}
+
+.pf-filtro {
+    min-width: 240px;
+}
+
+/* TABLA */
+
+.pf-tabla {
+    --bs-table-bg: transparent;
+    min-width: 1450px;
+    color: var(--text-primary);
+}
+
+.pf-tabla thead th {
+    padding: .85rem 1rem;
+    color: var(--primary-text);
+    background: var(--primary-color);
+    border: 0;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    white-space: nowrap;
+}
+
+.pf-tabla tbody td {
+    padding: .9rem 1rem;
+    font-size: .88rem;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+}
+
+.pf-tabla tbody tr:hover {
+    background: var(--bg-subtle);
+}
+
+.pf-tabla tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.pf-id,
+.pf-ico-gris {
+    color: var(--text-muted);
+}
+
+/* PROFESOR */
+
+.pf-avatar {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    color: var(--primary-text);
+    background: var(--primary-color);
+    border-radius: 50%;
+    font-size: .85rem;
+    font-weight: 800;
+}
+
+.pf-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pf-nombre {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.pf-mail {
+    color: var(--text-secondary);
+}
+
+.pf-edad {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* GRADUACIÓN */
+
+.pf-grado {
+    display: inline-block;
+    padding: .2rem .6rem;
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--primary-color);
+    border-radius: .25rem;
+    font-size: .82rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pf-esp {
+    display: inline-block;
+    padding: .25rem .7rem;
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+/* CLASES */
+
+.pf-clase {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.pf-clase-nombre {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pf-clase-horario {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    color: var(--text-secondary);
+    font-size: .74rem;
+    white-space: nowrap;
+}
+
+.pf-clase-horario i {
+    color: var(--brand-red);
+}
+
+/* ALUMNOS Y ESTADOS */
+
+.pf-alumnos,
+.pf-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pf-alumnos {
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: .8rem;
+}
+
+.pf-estado {
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: .72rem;
+}
+
+/* ACCIONES */
+
+.pf-tabla th.text-end,
+.pf-tabla td.text-end {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.pf-accion {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-left: .2rem;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: .55rem;
+}
+
+.pf-accion:hover {
+    color: var(--primary-text);
+    background: var(--primary-color);
+}
+
+.pf-accion.peligro:hover {
+    color: var(--brand-white);
+    background: var(--brand-red);
+}
+
+/* PIE Y PAGINACIÓN */
+
+.pf-pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem 1.4rem;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border-subtle);
+}
+
+.pf-paginas {
+    display: inline-flex;
+    gap: .3rem;
+}
+
+.pf-paginas button {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 .5rem;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: .55rem;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.pf-paginas button.activa {
+    color: var(--primary-text);
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* HORARIOS */
+
+.clases-horarios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.clase-horario {
+    display: inline-block;
+    padding: .3rem .55rem;
+    background: #f5f6f8;
+    border: 1px solid #dce0e5;
+    border-radius: .4rem;
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+/* ESTADOS */
+
+.clase-activa {
+    color: #168044;
+    background: #e2f2e8;
+    border-color: #cce6d5;
+}
+
+.clase-inactiva {
+    color: #dc3545;
+    background: #ffe2e4;
+    border-color: #f5c6cb;
+}
+
+.clases-wrap .pf-estado i {
+    font-size: .45rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .clases-wrap {
+        width: calc(100% - 1rem);
+        padding-top: 1rem;
+    }
+
+    .clases-wrap .pf-head {
+        align-items: flex-start;
+    }
+
+    .clases-wrap .pf-titulo {
+        font-size: 1.7rem;
+    }
+
+    .clases-wrap .pf-acciones {
+        width: 100%;
+    }
+}
+
+/* HORARIOS - MODO CLARO */
+.clase-horario {
+    display: inline-block;
+    padding: .3rem .55rem;
+    color: #252525 !important;
+    background-color: #f1f3f5 !important;
+    border: 1px solid #dce0e5;
+    border-radius: .4rem;
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.clase-horario strong {
+    color: #111111 !important;
+}
+
+/* HORARIOS - MODO OSCURO */
+[data-theme="dark"] .clase-horario,
+.dark-mode .clase-horario,
+body.dark-mode .clase-horario {
+    color: #f1f1f1 !important;
+    background-color: #343a40 !important;
+    border-color: #555b62 !important;
+}
+
+[data-theme="dark"] .clase-horario strong,
+.dark-mode .clase-horario strong,
+body.dark-mode .clase-horario strong {
+    color: #ffffff !important;
+}

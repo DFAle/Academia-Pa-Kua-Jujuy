@@ -1,0 +1,54 @@
+<br><br><br>
+<div class="contenedor">
+  <div class="encabezado">
+    <h2>Gestión de Inscripciones</h2>
+    <button type="button" class="btn btn-registrar" (click)="nuevaInscripcion()">+ Registrar Inscripción</button>
+  </div>
+
+  <div class="tabla-wrapper">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th class="centro">#</th>
+          <th>Alumno</th>
+          <th>Clases</th>
+          <th>Profesor</th>
+          <th>Paquete</th>
+          <th>Inscripcion</th>
+          <th class="centro">Ficha médica</th>
+          <th>Forma de pago</th>
+          <th class="derecha">Importe</th>
+          <th class="centro">Fecha de pago</th>
+          <th class="centro">Fecha de vencimiento</th>
+          <th class="centro">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let i of inscripciones">
+          <th scope="row" class="centro">{{i._id}}</th>
+          <td><div class="negrita">{{i.alumno?.nombre}}</div></td>
+          <td>
+            <div class="negrita">{{i.detalle[0]?.clase?.disciplina}}</div>
+            <small class="gris">{{i.detalle[0]?.clase?.categoria}}</small>
+          </td>
+          <td><span class="badge badge-claro">{{i.detalle[0]?.clase?.profesores?.[0]?.nombre}}</span></td>
+          <td><span class="badge badge-paquete">{{i.paquete}}</span></td>
+          <td><span class="badge badge-paquete">{{i.inscripcionImporte}}</span></td>
+           <td class="centro">
+            <span class="badge" [ngClass]="i.fichaMedica ? 'badge-si' : 'badge-no'">
+                {{ i.fichaMedica ? 'Presentada' : 'Pendiente' }}
+            </span>
+           </td>
+          <td><span class="badge badge-gris">{{i.formaPago}}</span></td>
+          <td class="derecha">${{i.importe}}</td>
+          <td class="centro">{{i.fechaPago | date:'dd/MM/yyyy'}}</td>
+          <td class="centro">{{i.fechaVencimiento | date:'dd/MM/yyyy'}}</td>
+          <td class="centro nowrap">
+            <button type="button" class="btn btn-editar" (click)="modificarInscripcion(i._id)">Modificar</button>
+            <button type="button" class="btn btn-eliminar" (click)="eliminarInscripcion(i._id)" >Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

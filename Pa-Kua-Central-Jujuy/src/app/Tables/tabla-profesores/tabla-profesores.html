@@ -1,4 +1,3 @@
-<br><br>
 <div class="container-fluid pf-wrap">
   <!-- Encabezado -->
   <header class="pf-head">
@@ -6,9 +5,9 @@
       <div class="pf-migas">
         <span>SEDE CENTRAL</span>
         <i class="bi bi-chevron-right"></i>
-        <strong>PROFESORES</strong>
+        <strong>MAESTROS</strong>
       </div>
-      <h1 class="pf-titulo">Gestión de Profesores</h1>
+      <h1 class="pf-titulo">Gestión de Maestros</h1>
       <p class="pf-sub">
         Control unificado de titulaciones marciales, especializaciones del método Pa-Kua,
         asignaciones horarias y liquidaciones.
@@ -17,7 +16,7 @@
 
     <div class="pf-acciones">
       <button class="btn pf-btn-sec"><i class="bi bi-download me-1"></i> Exportar Listado</button>
-      <a class="btn pf-btn-main"  (click)="nuevoProfesor()" >Registrar profesor</a>
+      <a class="btn pf-btn-main" (click)="nuevoProfesor()">Registrar maestro</a>
     </div>
   </header>
 
@@ -26,7 +25,7 @@
     <div class="col-12 col-sm-6 col-xl-3">
       <div class="pf-stat">
         <div class="pf-stat-top">
-          <span class="pf-stat-label">Total profesores</span>
+          <span class="pf-stat-label">Total maestros</span>
           <span class="pf-icono ico-neg"><i class="bi bi-person-arms-up"></i></span>
         </div>
         <div class="pf-valor">{{profesores.length}}</div>
@@ -78,7 +77,7 @@
       <div class="d-flex align-items-center gap-3">
         <span class="pf-icono ico-neg"><i class="bi bi-person-badge"></i></span>
         <div>
-          <h2 class="pf-panel-titulo">Listado de profesores</h2>
+          <h2 class="pf-panel-titulo">Listado de maestros</h2>
           <p class="pf-panel-sub">Plantel docente de la Liga Internacional Pa-Kua · Central Jujuy</p>
         </div>
       </div>
@@ -106,66 +105,68 @@
         <option>Pa-Kua Ritmo</option>
         <option>Pa-Kua Chi</option>
         <option>Sintonía Yoga chino</option>
-        <option>  Cosmodinamia Tai-Chi</option>
+        <option> Cosmodinamia Tai-Chi</option>
       </select>
     </div>
 
- <div class="table-responsive">
-  <table class="table align-middle mb-0 pf-tabla">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Profesor</th>
-        <th>Edad</th>
-        <th>Documento</th>
-        <th>Contacto</th>
-        <th>Graduación</th>
-        <th>Clase</th>
-        <th>Alumnos</th>
-        <th>Estado</th>
-        <th class="text-end">Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let p of profesores">
-        <td class="pf-id">{{p._id}}</td>
-        <td>
-          <div class="d-flex align-items-center gap-3">
-            <!-- Con foto: <span class="pf-avatar"><img src="ruta-de-la-foto.jpg" alt="Martín Quispe"></span> -->
-            <span class="pf-avatar">MQ</span>
-            <div>
-              <div class="pf-nombre">{{p.nombre}} {{p.apellido}}</div>
-              <small class="pf-mail">{{p.email}}</small>
-            </div>
-          </div>
-        </td>
-        <td><span class="pf-edad">{{p.edad}} años</span></td>
-        <td>{{p.documento}}</td>
-        <td><i class="bi bi-telephone me-1 pf-ico-gris" ></i>{{p.telefono}}</td>
-        <td><span class="pf-grado">{{p.graduacion}}</span></td>
-        <td>
-          <div class="pf-clase">
-            <div>
-              <div class="pf-clase-nombre">{{p.clases}}</div>
-              <small class="pf-clase-horario"><i class="bi bi-clock"></i> Lun y Mié · 18:00 a 19:30</small>
-            </div>
-          </div>
-        </td>
-        <td><span class="pf-alumnos"><i class="bi bi-people"></i> 12</span></td>
-        <td><span class="pf-estado activo"><i class="bi bi-circle-fill"></i> {{p.activo }}</span></td>
-        <td class="text-end">
-          <button class="pf-accion" title="Ver"><i class="bi bi-eye"></i></button>
-          <button class="pf-accion" title="Editar" (click)="modificarProfesor(p._id)"><i class="bi bi-pencil" ></i></button>
-          <button class="pf-accion peligro" title="Eliminar" (click)="eliminarProfesor(p._id)"><i class="bi bi-trash"  ></i></button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0 pf-tabla">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Profesor</th>
+            <th>Edad</th>
+            <th>Documento</th>
+            <th>Contacto</th>
+            <th>Graduación</th>
+            <th>Clase</th>
+            <th>Alumnos</th>
+            <th>Estado</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of profesores">
+            <td class="pf-id">{{p._id}}</td>
+            <td>
+              <div class="d-flex align-items-center gap-3">
+                <!-- Con foto: <span class="pf-avatar"><img src="ruta-de-la-foto.jpg" alt="Martín Quispe"></span> -->
+                <span class="pf-avatar">MQ</span>
+                <div>
+                  <div class="pf-nombre">{{p.nombre}} {{p.apellido}}</div>
+                  <small class="pf-mail">{{p.email}}</small>
+                </div>
+              </div>
+            </td>
+            <td><span class="pf-edad">{{p.edad}} años</span></td>
+            <td>{{p.documento}}</td>
+            <td><i class="bi bi-telephone me-1 pf-ico-gris"></i>{{p.telefono}}</td>
+            <td><span class="pf-grado">{{p.graduacion}}</span></td>
+            <td>
+              <div class="pf-clase">
+                <div>
+                  <div class="pf-clase-nombre">{{p.clases}}</div>
+                  <small class="pf-clase-horario"><i class="bi bi-clock"></i> Lun y Mié · 18:00 a 19:30</small>
+                </div>
+              </div>
+            </td>
+            <td><span class="pf-alumnos"><i class="bi bi-people"></i> 12</span></td>
+            <td><span class="pf-estado activo"><i class="bi bi-circle-fill"></i> {{p.activo }}</span></td>
+            <td class="text-end">
+              <button class="pf-accion" title="Ver"><i class="bi bi-eye"></i></button>
+              <button class="pf-accion" title="Editar" (click)="modificarProfesor(p._id)"><i
+                  class="bi bi-pencil"></i></button>
+              <button class="pf-accion peligro" title="Eliminar" (click)="eliminarProfesor(p._id)"><i
+                  class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <!-- Pie con paginación -->
     <div class="pf-pie">
-      <small>Mostrando 1 a 4 de 1245 profesores</small>
+      <small>Mostrando 1 a 4 de 1245 maestros</small>
       <nav class="pf-paginas" aria-label="Paginación">
         <button type="button" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button>
         <button type="button" class="activa">1</button>

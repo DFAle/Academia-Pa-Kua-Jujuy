@@ -1,0 +1,121 @@
+.contenedor {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.encabezado h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.tabla-wrapper {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabla thead th {
+  background: #f9fafb;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.tabla tbody td,
+.tabla tbody th {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.tabla tbody tr:hover {
+  background: #f9fafb;
+}
+
+.centro { text-align: center !important; }
+.derecha { text-align: right !important; }
+.nowrap { white-space: nowrap; }
+.negrita { font-weight: 600; }
+.gris { color: #6b7280; }
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.badge-claro {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.badge-gris {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* Botones */
+.btn {
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btn:hover { opacity: 0.85; }
+
+.btn-registrar {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-editar {
+  background: #fef3c7;
+  color: #92400e;
+  margin-right: 6px;
+}
+
+.btn-eliminar {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ===== NUEVO: paquete y ficha médica ===== */
+.badge-paquete {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.badge-si {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge-no {
+  background: #fee2e2;
+  color: #991b1b;
+}

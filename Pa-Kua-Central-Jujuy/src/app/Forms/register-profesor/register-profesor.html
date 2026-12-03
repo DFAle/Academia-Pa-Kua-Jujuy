@@ -32,7 +32,7 @@
 
         <!-- Foto -->
         <div class="col-md-4 d-flex">
-          <input type="file" class="foto-input" id="foto"  accept="image/*"  name="foto" required>
+          <input type="file" class="foto-input" id="foto" accept="image/*" name="foto" required>
           <label class="foto-drop" for="foto">
             <span class="foto-icono"><i class="bi bi-camera-fill"></i></span>
 
@@ -53,25 +53,29 @@
           <div class="row g-3">
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="text" class="form-control" id="nombre" placeholder="Nombre" [(ngModel)]="profesor.nombre" name="nombre" required>
+                <input type="text" class="form-control" id="nombre" placeholder="Nombre" [(ngModel)]="profesor.nombre"
+                  name="nombre" required>
                 <label for="nombre">Nombre</label>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="text" class="form-control" id="apellido" placeholder="Apellido" [(ngModel)]="profesor.apellido" name="apellido" required>
+                <input type="text" class="form-control" id="apellido" placeholder="Apellido"
+                  [(ngModel)]="profesor.apellido" name="apellido" required>
                 <label for="apellido">Apellido</label>
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-floating">
-                <input type="number" inputmode="numeric" min="1" max="100" class="form-control" id="edad" placeholder="Edad" [(ngModel)]="profesor.edad" name="edad" required>
+                <input type="number" inputmode="numeric" min="1" max="100" class="form-control" id="edad"
+                  placeholder="Edad" [(ngModel)]="profesor.edad" name="edad" required>
                 <label for="edad">Edad</label>
               </div>
             </div>
             <div class="col-md-8">
               <div class="form-floating">
-                <input type="text" inputmode="numeric" class="form-control" id="documento"  placeholder="Documento" [(ngModel)]="profesor.documento" name="documento" required>
+                <input type="text" inputmode="numeric" class="form-control" id="documento" placeholder="Documento"
+                  [(ngModel)]="profesor.documento" name="documento" required>
                 <label for="documento">Documento (sin puntos)</label>
               </div>
             </div>
@@ -83,13 +87,15 @@
       <div class="row g-3 mb-4">
         <div class="col-md-5">
           <div class="form-floating">
-            <input type="tel" class="form-control" id="telefono" placeholder="Teléfono" [(ngModel)]="profesor.telefono" name="telefono" required>
+            <input type="tel" class="form-control" id="telefono" placeholder="Teléfono" [(ngModel)]="profesor.telefono"
+              name="telefono" required>
             <label for="telefono">Teléfono</label>
           </div>
         </div>
         <div class="col-md-7">
           <div class="form-floating">
-            <input type="email" class="form-control" id="email" placeholder="Email" [(ngModel)]="profesor.email" name="email"  required>
+            <input type="email" class="form-control" id="email" placeholder="Email" [(ngModel)]="profesor.email"
+              name="email" required>
             <label for="email">Email</label>
           </div>
         </div>
@@ -97,7 +103,8 @@
 
       <h5 class="form-grupo"><i class="bi bi-award"></i> Perfil marcial</h5>
       <div class="form-floating mb-4">
-        <input type="text" class="form-control" id="graduacion"  placeholder="Graduación" [(ngModel)]="profesor.graduacion" name="graduacion" required>
+        <input type="text" class="form-control" id="graduacion" placeholder="Graduación"
+          [(ngModel)]="profesor.graduacion" name="graduacion" required>
         <label for="graduacion">Graduación (ej: Cinturón negro 3° Dan)</label>
       </div>
 
@@ -105,9 +112,9 @@
       <p class="clases-pregunta">Elegí la clase que va a dictar el profesor</p>
 
       <div class="clases-grid mb-4">
-        <input type="radio" class="btn-check"  id="e1"  [(ngModel)]="profesor.clases" name="clases" required>
+        <input type="radio" class="btn-check" id="e1" [(ngModel)]="profesor.clases" name="clases" required>
         <label class="clase-card" for="e1">
-          
+
           <span class="clase-info">
             <span class="clase-nombre">Arte Marcial</span>
             <span class="clase-dato"><i class="bi bi-clock"></i> Lun y Mié · 18:00 a 19:30</span>
@@ -119,8 +126,10 @@
 
       <div class="reg-acciones">
         <button type="button" class="btn btn-cancelar" (click)="volver()">Cancelar</button>
-        <button *ngIf="accion=='update'" type="button" class="btn btn-registrar" (click)="actualizarProfesor()" >Actualizar</button>
-        <button *ngIf="accion=='new'" type="button" class="btn btn-registrar" (click)="agregarProfesor()" >Guardar profesor <i class="bi bi-arrow-right ms-1"></i>
+        <button *ngIf="accion=='update'" type="button" class="btn btn-registrar"
+          (click)="actualizarProfesor()">Actualizar</button>
+        <button *ngIf="accion=='new'" type="button" class="btn btn-registrar" (click)="agregarProfesor()">Guardar
+          profesor <i class="bi bi-arrow-right ms-1"></i>
         </button>
       </div>
 
