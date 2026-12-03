@@ -3,7 +3,7 @@ export abstract class Persona  {
     nombre!: string;
     apellido!: string;
     edad!: number;
-    sexo!: string;
+    sexo!: string; //-
     email!: string;
     celular!: string;
 

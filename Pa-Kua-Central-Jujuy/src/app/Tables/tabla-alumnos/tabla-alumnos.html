@@ -21,7 +21,7 @@
     <div class="al-acciones">
       <button class="btn al-btn-sec"><i class="bi bi-download me-1"></i> Exportar Padrón</button>
       <button class="btn al-btn-sec"><i class="bi bi-arrow-left-right me-1"></i> Reasignación Rápida</button>
-      <a class="btn al-btn-main" [routerLink]="['/gestionAlumnos/registerAlumno']">
+      <a class="btn al-btn-main" (click)="registrarAlumno()">
         Nuevo Alumno
       </a>
     </div>

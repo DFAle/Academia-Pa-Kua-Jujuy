@@ -8,18 +8,14 @@ import { Route, Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-tabla-alumnos',
-  imports: [RouterLink, CommonModule],
+  imports: [CommonModule],
   templateUrl: './tabla-alumnos.html',
   styleUrl: './tabla-alumnos.css',
 })
 export class TablaAlumnos {
   alumnos!: Array<Alumno>;
   profesores!: Array<Profesor>;
-  constructor(
-    private serviceAlumno: AlumnoService,
-    private serviceProfesor: ProfesorService,
-    private router: Router
-  ) {
+  constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router) {
     //this.iniciarVariable();
     this.listarAlumnos();
     console.log(this.activosRegulares());
