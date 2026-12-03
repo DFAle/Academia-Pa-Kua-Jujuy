@@ -8,7 +8,7 @@ export class ProfesorService {
   //crud 
   profesor:Array<Profesor>
   constructor(){
-    //this.profesor = new Array<Profesor>();
+    this.profesor = new Array<Profesor>();
     this.profesor = [
       {
         "_id": "1",

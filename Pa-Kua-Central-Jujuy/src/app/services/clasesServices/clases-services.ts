@@ -11,7 +11,7 @@ export class ClasesServices {
   profesores!: Array<Profesor>;
   constructor(private profesorService: ProfesorService) {
     this.profesores = this.profesorService.getProfesores();
-    // this.clases = new Array<Clases>();
+    this.clases = new Array<Clases>();
     this.clases = [
       {
         _id: '1',
@@ -155,4 +155,6 @@ export class ClasesServices {
       this.clases.splice(index, 1);
     }
   }
+
+  
 }
