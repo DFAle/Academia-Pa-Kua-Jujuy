@@ -19,8 +19,8 @@
     <div class="al-acciones">
       <button class="btn al-btn-sec"><i class="bi bi-download me-1"></i> Exportar Padrón</button>
       <button class="btn al-btn-sec"><i class="bi bi-arrow-left-right me-1"></i> Reasignación Rápida</button>
-      <a class="btn al-btn-main" [routerLink]="['/gestionAlumnos/registerAlumno']">
-        Nueva Matrícula
+      <a class="btn al-btn-main" (click)="registrarAlumno()">
+        Nuevo Alumno
       </a>
     </div>
   </header>
@@ -66,9 +66,9 @@
           <span class="al-icono ico-neg"><i class="bi bi-traffic-light-fill"></i></span>
         </div>
         <div class="al-semaforo">
-          <span class="al-sem verde"><strong>118</strong> <i class="bi bi-circle-fill"></i></span>
-          <span class="al-sem amarillo"><strong>16</strong> <i class="bi bi-circle-fill"></i></span>
-          <span class="al-sem rojo"><strong>8</strong> <i class="bi bi-circle-fill"></i></span>
+          <span class="al-sem verde"><strong>{{ activosRegulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
+          <span class="al-sem amarillo"><strong>{{ activosIrregulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
+          <span class="al-sem rojo"><strong>{{ inactivos() }}</strong> <i class="bi bi-circle-fill"></i></span>
         </div>
         <div class="al-stat-pie">
           <span>Tasa de morosidad:</span>
@@ -109,7 +109,7 @@
         <div class="al-select-wrap">
           <i class="bi bi-person-badge al-select-ico"></i>
           <select id="fProfesor" class="al-select">
-            <option value="">Todos los profesores (142 alumnos)</option>
+            <option value="">Todos los profesores {{ profesTotales() }}</option>
             <option selected>Facundo Gómez — Sintonía Yoga Chino / Pa-Kua Chi (48 alumnos a cargo)</option>
           </select>
         </div>
@@ -162,120 +162,44 @@
             <th>Fecha de nacimiento</th>
             <th>Documento</th>
             <th>Teléfono</th>
-            <th>Estado</th>
+            <th>Menor</th>
             <th>País</th>
             <th>Provincia</th>
             <th>Domicilio</th>
-            <th>Dirección</th>
             <th class="text-end">Acciones</th>
           </tr>
         </thead>
         <tbody>
 
-          <tr>
-            <td class="al-id">#1</td>
+          <tr *ngFor="let a of alumnos">
+            <td class="al-id">#{{ a._id }}</td>
             <td>
               <div class="al-persona">
-                <span class="al-persona-nombre">Tomás Vilte</span>
-                <span class="al-persona-mail">tomas.vilte@ejemplo.com</span>
+                <span class="al-persona-nombre">{{ a.nombre }}</span>
+                <span class="al-persona-mail">{{ a.email }}</span>
               </div>
             </td>
-            <td><span class="al-edad">14</span></td>
-            <td><span class="al-sexo m"><i class="bi bi-gender-male"></i> Masculino</span></td>
-            <td>15/03/2012</td>
-            <td>52.118.430</td>
-            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>388 411-2345</td>
-
-            <td><span class="al-estado regular"><i class="bi bi-circle-fill"></i> Activo regular</span></td>
-            <td>Argentina</td>
-            <td>Jujuy</td>
-            <td>Av. Bolivia 1250</td>
-            <td>Barrio Ciudad de Nieva</td>
+            <td><span class="al-edad">{{a.edad}}</span></td>
+            <td><span class="al-sexo m"><i class="bi bi-gender-male"></i> {{ a.sexo }}</span></td>
+            <td>{{a.fechaNacimiento | date}}</td>
+            <td>{{a.documento}}</td>
+            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>{{a.celular}}</td>
+            
+          <!-- <td *ngFor="let e of a.estaPago"><span class="al-estado regular"><i class="bi bi-circle-fill"></i> {{e}}</span></td>--> 
+            <td>{{a.esMenor}}</td>
+            <td>{{a.pais}}</td>
+            <td>{{a.provincia}}</td>
+            <td>{{a.direccion}}</td>
+            
             <td class="text-end">
-
-              <button class="al-accion" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="al-accion peligro" title="Eliminar"><i class="bi bi-trash"></i></button>
+              <button class="al-accion" title="Editar" (click)="modificarAlumno(a._id)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="al-accion peligro" title="Eliminar" (click)="eliminarAlumno(a._id)">
+                <i class="bi bi-trash"></i>
+              </button>
             </td>
           </tr>
-
-          <tr>
-            <td class="al-id">#2</td>
-            <td>
-              <div class="al-persona">
-                <span class="al-persona-nombre">Camila Guzmán</span>
-                <span class="al-persona-mail">camila.guzman@ejemplo.com</span>
-              </div>
-            </td>
-            <td><span class="al-edad">21</span></td>
-            <td><span class="al-sexo f"><i class="bi bi-gender-female"></i> Femenino</span></td>
-            <td>22/08/2005</td>
-            <td>45.887.112</td>
-            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>388 422-7788</td>
-
-            <td><span class="al-estado irregular"><i class="bi bi-circle-fill"></i> Activo irregular</span></td>
-            <td>Argentina</td>
-            <td>Jujuy</td>
-            <td>Calle Belgrano 480</td>
-            <td>Centro, San Salvador de Jujuy</td>
-            <td class="text-end">
-
-              <button class="al-accion" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="al-accion peligro" title="Eliminar"><i class="bi bi-trash"></i></button>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="al-id">#3</td>
-            <td>
-              <div class="al-persona">
-                <span class="al-persona-nombre">Sofía Condorí</span>
-                <span class="al-persona-mail">sofia.condori@ejemplo.com</span>
-              </div>
-            </td>
-            <td><span class="al-edad">8</span></td>
-            <td><span class="al-sexo f"><i class="bi bi-gender-female"></i> Femenino</span></td>
-            <td>10/01/2018</td>
-            <td>58.302.677</td>
-            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>388 455-3021</td>
-
-            <td><span class="al-estado regular"><i class="bi bi-circle-fill"></i> Activo regular</span></td>
-            <td>Argentina</td>
-            <td>Jujuy</td>
-            <td>Pasaje Los Andes 92</td>
-            <td>Barrio Alto Comedero</td>
-            <td class="text-end">
-
-              <button class="al-accion" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="al-accion peligro" title="Eliminar"><i class="bi bi-trash"></i></button>
-            </td>
-          </tr>
-
-          <tr>
-            <td class="al-id">#4</td>
-            <td>
-              <div class="al-persona">
-                <span class="al-persona-nombre">Ramiro Mamaní</span>
-                <span class="al-persona-mail">ramiro.mamani@ejemplo.com</span>
-              </div>
-            </td>
-            <td><span class="al-edad">31</span></td>
-            <td><span class="al-sexo m"><i class="bi bi-gender-male"></i> Masculino</span></td>
-            <td>04/07/1995</td>
-            <td>39.774.215</td>
-            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>387 466-9034</td>
-
-            <td><span class="al-estado inactivo"><i class="bi bi-circle-fill"></i> Inactivo</span></td>
-            <td>Argentina</td>
-            <td>Salta</td>
-            <td>Av. San Martín 1875</td>
-            <td>Barrio Tres Cerritos</td>
-            <td class="text-end">
-
-              <button class="al-accion" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="al-accion peligro" title="Eliminar"><i class="bi bi-trash"></i></button>
-            </td>
-          </tr>
-
         </tbody>
       </table>
     </div>

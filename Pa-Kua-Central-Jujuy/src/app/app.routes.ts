@@ -15,10 +15,11 @@ export const routes: Routes = [
     {path:"gestionprofesores/registerProfesor/:id",component:RegisterProfesor},   
     {path:'Login',component: Login},
     {path:'home',component: Home},
+    {path: "gestionClases", component: TablaClases},  
+    {path: "registrarClases/:id", component: RegisterClases},
     {path:"gestionAlumnos",component:TablaAlumnos},
-    {path: "gestionClases", component: TablaClases},
-    {path: "registrarClases/:id", component: RegisterClases}, 
-    {path:"gestionAlumnos/registerAlumno",component:RegisterAlumno},       //registerAlumno/:id
+    {path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno},       //registerAlumno/:id
+//  {path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno}  
     {path:"gestionInscripcion",component:TablaInscripcion},
     {path:"gestionInscripcion/registerInscripcion/:id",component:RegisterInscripcion},
       
