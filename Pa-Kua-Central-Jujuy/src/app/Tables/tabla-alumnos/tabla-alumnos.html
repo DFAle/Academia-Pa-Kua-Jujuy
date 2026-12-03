@@ -194,12 +194,14 @@
             <td>{{a.direccion}}</td>
             
             <td class="text-end">
-              <button class="al-accion" title="Editar"><i class="bi bi-pencil"></i></button>
-              <button class="al-accion peligro" title="Eliminar"><i class="bi bi-trash"></i></button>
+              <button class="al-accion" title="Editar" (click)="modificarAlumno(a._id)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="al-accion peligro" title="Eliminar" (click)="eliminarAlumno(a._id)">
+                <i class="bi bi-trash"></i>
+              </button>
             </td>
           </tr>
-
-
         </tbody>
       </table>
     </div>

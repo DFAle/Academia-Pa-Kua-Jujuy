@@ -1,23 +1,31 @@
-<br><br><br>
+<br /><br /><br />
 <div class="container reg-wrap">
   <div class="reg-card">
-
     <!-- Panel lateral -->
     <aside class="reg-side">
       <div class="side-contenido">
         <div class="side-logo">
-          <img src="logo-pakua.png" alt="Pa-Kua Liga Internacional Central Jujuy">
+          <img src="logo-pakua.png" alt="Pa-Kua Liga Internacional Central Jujuy" />
         </div>
         <span class="side-etiqueta"><i class="bi bi-person-plus-fill me-1"></i>Nuevo ingreso</span>
-        <h2 class="side-titulo">Registrar<br>alumno</h2>
+        <h2 class="side-titulo">Registrar<br />alumno</h2>
         <p class="side-texto">
-          Sumá un nuevo alumno a la academia, inscribilo en una o más clases y registrá cuándo y cómo pagó.
+          Sumá un nuevo alumno a la academia, inscribilo en una o más clases y registrá cuándo y
+          cómo pagó.
         </p>
         <ul class="side-pasos">
-          <li><span><i class="bi bi-person"></i></span> Datos personales</li>
-          <li><span><i class="bi bi-envelope"></i></span> Contacto y ubicación</li>
-          <li><span><i class="bi bi-shield-check"></i></span> Tutor (si es menor)</li>
-          <li><span><i class="bi bi-calendar2-week"></i></span> Clases y pago</li>
+          <li>
+            <span><i class="bi bi-person"></i></span> Datos personales
+          </li>
+          <li>
+            <span><i class="bi bi-envelope"></i></span> Contacto y ubicación
+          </li>
+          <li>
+            <span><i class="bi bi-shield-check"></i></span> Tutor (si es menor)
+          </li>
+          <li>
+            <span><i class="bi bi-calendar2-week"></i></span> Clases y pago
+          </li>
         </ul>
       </div>
       <div class="side-pie">Método Pa-Kua, gestión de academia</div>
@@ -28,37 +36,79 @@
       <div class="reg-cols">
         <!-- ================= COLUMNA IZQUIERDA ================= -->
         <div class="col-izq">
-
           <!-- DATOS PERSONALES -->
           <h5 class="form-grupo"><i class="bi bi-person-vcard"></i> Datos personales</h5>
           <div class="row g-2">
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Nombre" [(ngModel)]="alumno.nombre" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Nombre"
+                  [(ngModel)]="alumno.nombre"
+                  required
+                />
                 <label for="nombre">Nombre</label>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-floating">
-                <input type="text" class="form-control" id="apellido" name="apellido" placeholder="Apellido" [(ngModel)]="alumno.apellido" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="apellido"
+                  name="apellido"
+                  placeholder="Apellido"
+                  [(ngModel)]="alumno.apellido"
+                  required
+                />
                 <label for="apellido">Apellido</label>
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-floating">
-                <input type="text" class="form-control" id="documento" name="documento" placeholder="Documento" [(ngModel)]="alumno.documento" required inputmode="numeric">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="documento"
+                  name="documento"
+                  placeholder="Documento"
+                  [(ngModel)]="alumno.documento"
+                  required
+                  inputmode="numeric"
+                />
                 <label for="documento">Documento</label>
               </div>
             </div>
             <div class="col-md-5">
               <div class="form-floating">
-                <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" placeholder="Fecha de nacimiento" [(ngModel)]="alumno.fechaNacimiento" required>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="fechaNacimiento"
+                  name="fechaNacimiento"
+                  placeholder="Fecha de nacimiento"
+                  [(ngModel)]="alumno.fechaNacimiento"
+                  required
+                />
                 <label for="fechaNacimiento">Fecha de nacimiento</label>
               </div>
             </div>
             <div class="col-md-3">
               <div class="form-floating">
-                <input type="number" class="form-control" id="edad" name="edad" placeholder="Edad" [(ngModel)]="alumno.edad" required min="0" max="120">
+                <input
+                  type="number"
+                  class="form-control"
+                  id="edad"
+                  name="edad"
+                  placeholder="Edad"
+                  [(ngModel)]="alumno.edad"
+                  required
+                  min="0"
+                  max="120"
+                />
                 <label for="edad">Edad</label>
               </div>
             </div>
@@ -69,44 +119,98 @@
           <div class="row g-2">
             <div class="col-md-5">
               <div class="form-floating">
-                <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Teléfono" [(ngModel)]="alumno.celular" required>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telefono"
+                  name="telefono"
+                  placeholder="Teléfono"
+                  [(ngModel)]="alumno.celular"
+                  required
+                />
                 <label for="telefono">Teléfono</label>
               </div>
             </div>
             <div class="col-md-7">
               <div class="form-floating">
-                <input type="email" class="form-control" id="email" name="email" placeholder="Email" [(ngModel)]="alumno.email" required>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  placeholder="Email"
+                  [(ngModel)]="alumno.email"
+                  required
+                />
                 <label for="email">Email</label>
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-floating">
-                <input type="text" class="form-control" id="pais" name="pais" placeholder="País" [(ngModel)]="alumno.pais" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="pais"
+                  name="pais"
+                  placeholder="País"
+                  [(ngModel)]="alumno.pais"
+                  required
+                />
                 <label for="pais">País</label>
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-floating">
-                <input type="text" class="form-control" id="provincia" name="provincia" placeholder="Provincia" [(ngModel)]="alumno.provincia" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="provincia"
+                  name="provincia"
+                  placeholder="Provincia"
+                  [(ngModel)]="alumno.provincia"
+                  required
+                />
                 <label for="provincia">Provincia</label>
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-floating">
-                <input type="text" class="form-control" id="ciudad" name="ciudad" placeholder="Ciudad" [(ngModel)]="alumno.ciudad" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="ciudad"
+                  name="ciudad"
+                  placeholder="Ciudad"
+                  [(ngModel)]="alumno.ciudad"
+                  required
+                />
                 <label for="ciudad">Ciudad</label>
               </div>
             </div>
             <div class="col-12">
               <div class="form-floating">
-                <input type="text" class="form-control" id="direccion" name="direccion" placeholder="Dirección (domicilio)" [(ngModel)]="alumno.direccion" required>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="direccion"
+                  name="direccion"
+                  placeholder="Dirección (domicilio)"
+                  [(ngModel)]="alumno.direccion"
+                  required
+                />
                 <label for="direccion">Dirección (domicilio)</label>
               </div>
             </div>
           </div>
 
           <!-- INTERRUPTOR menor de edad (debe ir justo antes del panel del tutor) -->
-          <input type="checkbox" class="menor-check" id="esMenor" name="esMenor" [(ngModel)]="alumno.esMenor">
+          <input
+            type="checkbox"
+            class="menor-check"
+            id="esMenor"
+            name="esMenor"
+            [(ngModel)]="alumno.esMenor"
+          />
           <label class="menor-switch" for="esMenor">
             <span class="menor-icono"><i class="bi bi-emoji-smile"></i></span>
             <span class="menor-texto">
@@ -118,60 +222,58 @@
 
           <!-- TUTOR -->
           <div class="tutor-panel">
-            <div class="row g-2">
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="tutorNombre" name="tutorNombre" placeholder="Nombre del tutor" [(ngModel)]="tutor.nombre">
-                  <label for="tutorNombre">Nombre del tutor</label>
-                </div>
+            <!-- Dentro de .tutor-panel, agregá ngModel a parentesco y correo -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <select
+                  class="form-select"
+                  id="tutorParentesco"
+                  name="tutorParentesco"
+                  [(ngModel)]="tutor.parentesco"
+                >
+                  <option value="" selected disabled>Elegir...</option>
+                  <option value="Madre">Madre</option>
+                  <option value="Padre">Padre</option>
+                  <option value="Abuelo/a">Abuelo/a</option>
+                  <option value="Tío/a">Tío/a</option>
+                  <option value="Hermano/a mayor">Hermano/a mayor</option>
+                  <option value="Tutor legal">Tutor legal</option>
+                  <option value="Otro">Otro</option>
+                </select>
+                <label for="tutorParentesco">Parentesco</label>
               </div>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="tutorApellido" name="tutorApellido" placeholder="Apellido del tutor" [(ngModel)]="tutor.apellido">
-                  <label for="tutorApellido">Apellido del tutor</label>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="tutorDni" name="tutorDni" placeholder="DNI del tutor" inputmode="numeric" [(ngModel)]="tutor.documento">
-                  <label for="tutorDni">DNI del tutor</label>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input type="tel" class="form-control" id="tutorTelefono" name="tutorTelefono" placeholder="Teléfono del tutor" [(ngModel)]="tutor.celular">
-                  <label for="tutorTelefono">Teléfono del tutor</label>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <select class="form-select" id="tutorParentesco" name="tutorParentesco">
-                    <option value="" selected disabled>Elegir...</option>
-                    <option>Madre</option><option>Padre</option><option>Abuelo/a</option>
-                    <option>Tío/a</option><option>Hermano/a mayor</option><option>Tutor legal</option><option>Otro</option>
-                  </select>
-                  <label for="tutorParentesco">Parentesco</label>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input type="email" class="form-control" id="tutorCorreo" name="tutorCorreo" placeholder="Email (opcional)">
-                  <label for="tutorCorreo">Email (opcional)</label>
-                </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input
+                  type="email"
+                  class="form-control"
+                  id="tutorCorreo"
+                  name="tutorCorreo"
+                  placeholder="Email (opcional)"
+                  [(ngModel)]="tutor.email"
+                />
+                <label for="tutorCorreo">Email (opcional)</label>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- BOTONES (ocupan todo el ancho, debajo de las dos columnas) -->
+      <!-- En la sección de botones, enlazá el evento click -->
       <div class="reg-acciones">
         <button type="button" class="btn btn-cancelar" (click)="volverTabla()">Cancelar</button>
-        <button type="button" class="btn btn-registrar">
-          <i class="bi bi-person-plus-fill me-1"></i> Registrar alumno <i class="bi bi-arrow-right ms-1"></i>
+
+        <!-- Se muestra SOLO cuando accion es 'new' (ruta con id = 0) -->
+        <button *ngIf="accion == 'new'" type="button" class="btn btn-registrar"(click)="agregarAlumno()" >
+          <i class="bi bi-person-plus-fill me-1"></i> Registrar alumno
+          <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+
+        <!-- Se muestra SOLO cuando accion es 'update' (ruta con id distinto de 0) -->
+        <button *ngIf="accion == 'update'" type="button" class="btn btn-registrar" (click)="actualizarAlumno()" >
+          <i class="bi bi-check-circle-fill me-1"></i> Actualizar alumno
         </button>
       </div>
-
     </form>
   </div>
 </div>

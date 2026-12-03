@@ -73,6 +73,15 @@ export class TablaAlumnos {
   modificarAlumno(id: string){
     this.router.navigate(['/gestionAlumnos/registerAlumno', id]);
   }
+  eliminarAlumno(id: string): void{
+    const alumnoToDelete = this.serviceAlumno.getAlumno(id);
+    if (alumnoToDelete) {
+      this.serviceAlumno.deleteAlumno(alumnoToDelete);
+      console.log(this.alumnos);
+    } else {
+      console.error(`Alumno con ID ${id} no encontrado.`);
+    }
+  }
 
 
 }

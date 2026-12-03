@@ -195,12 +195,7 @@
       >
         Agregar Clase
       </button>
-      <button
-        *ngIf="accion == 'update'"
-        type="button"
-        class="btn btn-dark m-1"
-        (click)="actualizarClase()"
-      >
+      <button *ngIf="accion == 'update'" type="button" class="btn btn-dark m-1" (click)="actualizarClase()" >
         Actualizar
       </button>
       <button type="button" class="btn btn-danger m-1" (click)="cancelar()">Cancelar</button>

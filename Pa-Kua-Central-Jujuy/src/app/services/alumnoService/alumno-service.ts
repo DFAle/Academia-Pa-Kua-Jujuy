@@ -138,7 +138,7 @@ export class AlumnoService {
     return this.alumnos;
   }
   getAlumno(id: string) {
-    return this.alumnos.find((c) => c._id === id);
+    return this.alumnos.find((c) => c._id === id)!;
   }
 
   updateAlumno(alumno: Alumno) {
