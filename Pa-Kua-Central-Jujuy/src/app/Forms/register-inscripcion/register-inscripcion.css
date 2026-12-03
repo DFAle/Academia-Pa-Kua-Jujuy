@@ -1,0 +1,65 @@
+.form-inscripcion {
+  max-width: 800px;
+  padding: 1.5rem 2rem;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.form-inscripcion h2 {
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+/* Tarjeta gris, igual que Cronograma y Profesores a cargo */
+.bloque-gris {
+  padding: 1rem;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+}
+
+/* Cada clase que se agrega */
+.clase-item {
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+}
+
+/* Insignias de tipo y plan de la clase */
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-bottom: 0.4rem;
+}
+
+.form-inscripcion .botones {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+/* Interruptor de ficha médica */
+.form-inscripcion .ficha-medica {
+  padding: 0.75rem 0.75rem 0.75rem 3rem;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+}
+
+.form-inscripcion .ficha-medica .form-check-input {
+  cursor: pointer;
+}
+
+.form-inscripcion .ficha-medica .form-check-input:checked {
+  background-color: #198754;
+  border-color: #198754;
+}
+
+.form-inscripcion .ficha-medica .form-check-label {
+  cursor: pointer;
+  font-weight: 500;
+}
