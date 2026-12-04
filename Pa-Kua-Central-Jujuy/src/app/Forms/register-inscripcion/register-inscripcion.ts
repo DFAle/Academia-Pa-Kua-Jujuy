@@ -6,6 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { Clases } from '../../models/clases/clases';
+import { Alumno } from '../../models/alumno/alumno';
+import { AlumnoService } from '../../services/alumnoService/alumno-service';
 
 @Component({
   selector: 'app-register-inscripcion',
@@ -18,14 +20,20 @@ export class RegisterInscripcion {
   accion:string='';
   inscripcion:Inscripcion;
   listaClases:Array<Clases>;
-
-  constructor(private activatedRouter:ActivatedRoute,private inscripcionService:InscripcionService,private clasesServices:ClasesServices, private router:Router){
+  listaAlumnos:Array<Alumno>;
+  constructor(private activatedRouter:ActivatedRoute,private inscripcionService:InscripcionService,private clasesServices:ClasesServices, private router:Router,private alumnoService:AlumnoService){
     this.inscripcion= new Inscripcion();
     this.listaClases = new Array<Clases>();
+    this.listaAlumnos = new Array<Alumno>();
     this.obtenerClases();
     this.agregarClase();
+    this.obtenerAlumnos();
   }
 
+  obtenerAlumnos(){
+    this.listaAlumnos = this.alumnoService.getAlumnos();
+    console.log(this.listaAlumnos);
+  }
   obtenerClases(){
     this.listaClases =this.clasesServices.getClases();
     console.log(this.listaClases);
