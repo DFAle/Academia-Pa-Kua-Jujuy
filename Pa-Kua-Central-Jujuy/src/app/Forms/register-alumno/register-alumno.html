@@ -204,13 +204,7 @@
           </div>
 
           <!-- INTERRUPTOR menor de edad (debe ir justo antes del panel del tutor) -->
-          <input
-            type="checkbox"
-            class="menor-check"
-            id="esMenor"
-            name="esMenor"
-            [(ngModel)]="alumno.esMenor"
-          />
+          <input type="checkbox" class="menor-check" id="esMenor"   name="esMenor" [(ngModel)]="alumno.esMenor" />
           <label class="menor-switch" for="esMenor">
             <span class="menor-icono"><i class="bi bi-emoji-smile"></i></span>
             <span class="menor-texto">
@@ -225,12 +219,7 @@
             <!-- Dentro de .tutor-panel, agregá ngModel a parentesco y correo -->
             <div class="col-md-6">
               <div class="form-floating">
-                <select
-                  class="form-select"
-                  id="tutorParentesco"
-                  name="tutorParentesco"
-                  [(ngModel)]="tutor.parentesco"
-                >
+                <select class="form-select"id="tutorParentesco" name="tutorParentesco"  [(ngModel)]="tutor.parentesco"  >
                   <option value="" selected disabled>Elegir...</option>
                   <option value="Madre">Madre</option>
                   <option value="Padre">Padre</option>
@@ -245,17 +234,30 @@
             </div>
             <div class="col-md-6">
               <div class="form-floating">
-                <input
-                  type="email"
-                  class="form-control"
-                  id="tutorCorreo"
-                  name="tutorCorreo"
-                  placeholder="Email (opcional)"
-                  [(ngModel)]="tutor.email"
-                />
+                <input type="email" class="form-control" id="tutorCorreo" name="tutorCorreo" placeholder="Email (opcional)" [(ngModel)]="tutor.email" />
                 <label for="tutorCorreo">Email (opcional)</label>
               </div>
             </div>
+            <!-- Agregá ngModel a los campos de nombre, apellido y teléfono del tutor -->
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="tutorNombre" name="tutorNombre" placeholder="Nombre" [(ngModel)]="tutor.nombre" />
+                <label for="tutorNombre">Nombre</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="tutorApellido" name="tutorApellido" placeholder="Apellido" [(ngModel)]="tutor.apellido" />
+                <label for="tutorApellido">Apellido</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="tel" class="form-control" id="tutorTelefono" name="tutorTelefono" placeholder="Teléfono (opcional)" [(ngModel)]="tutor.celular" />
+                <label for="tutorTelefono">Teléfono (opcional)</label>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
