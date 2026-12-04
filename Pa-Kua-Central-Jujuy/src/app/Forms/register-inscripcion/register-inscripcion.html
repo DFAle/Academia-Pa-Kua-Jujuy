@@ -6,9 +6,9 @@
     <!-- Alumno -->
     <div class="mb-3">
       <label for="alumno" class="form-label">Alumno</label>
-      <select class="form-select" id="alumno" required [(ngModel)]="inscripcion.alumno" name="alumno">
-        <option  [ngValue]="undefined" selected disabled>Seleccioná un alumno</option>
-        <option value="1">Juan Pérez</option>
+      <select class="form-select" id="alumno" name="alumno" required [(ngModel)]="inscripcion.alumno">
+        <option [ngValue]="undefined" disabled>Seleccioná un alumno</option>
+        <option *ngFor="let a of listaAlumnos" [ngValue]="a">{{ a.nombre }} {{ a.apellido }}</option>
       </select>
     </div>
     

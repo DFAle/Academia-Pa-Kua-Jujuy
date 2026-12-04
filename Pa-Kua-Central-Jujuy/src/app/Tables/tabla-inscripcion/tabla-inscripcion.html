@@ -26,12 +26,12 @@
       <tbody>
         <tr *ngFor="let i of inscripciones">
           <th scope="row" class="centro">{{i._id}}</th>
-          <td><div class="negrita">{{i.alumno?.nombre}}</div></td>
+          <td><div class="negrita">{{ i.alumno?.nombre }} {{ i.alumno?.apellido }}</div></td>
           <td>
             <div class="negrita">{{i.detalle[0]?.clase?.disciplina}}</div>
             <small class="gris">{{i.detalle[0]?.clase?.categoria}}</small>
           </td>
-          <td><span class="badge badge-claro">{{i.detalle[0]?.clase?.profesores?.[0]?.nombre}}</span></td>
+          <td><span class="badge badge-claro">{{ i.detalle[0]?.profesor?.nombre }} {{ i.detalle[0]?.profesor?.apellido }}</span></td>
           <td><span class="badge badge-paquete">{{i.paquete}}</span></td>
           <td><span class="badge badge-paquete">{{i.inscripcionImporte}}</span></td>
            <td class="centro">

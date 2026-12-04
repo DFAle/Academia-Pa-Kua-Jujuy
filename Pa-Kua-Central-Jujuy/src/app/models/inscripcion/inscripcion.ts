@@ -1,3 +1,4 @@
+import { Alumno } from "../alumno/alumno";
 import { Clases } from "../clases/clases";
 import { Profesor } from "../profesor/profesor";
 export class DetalleInscripcion {
@@ -8,7 +9,7 @@ export class DetalleInscripcion {
 }
 export class Inscripcion {
     _id!:string;
-    alumno: any ;
+    alumno?: Alumno ;
     //clases:Array<Clases> = [];
     paquete?: number; // '8','12','16','20','24','Libre' (grupal) | '4','8','12','16' (particular). Vacío si es extraordinaria
     detalle: Array<DetalleInscripcion> = [];   // reemplaza a clases
