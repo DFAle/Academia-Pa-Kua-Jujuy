@@ -95,7 +95,6 @@
   margin: 1.1rem 0 .75rem;
 }
 
-/* la primera línea ("Registrar") en amarillo */
 .side-titulo::first-line {
   color: var(--pk-amarillo);
 }
@@ -204,7 +203,38 @@
   color: var(--pk-rojo);
 }
 
+/* ---------- Validaciones ---------- */
+.reg-form .form-control.is-invalid {
+  border-color: var(--pk-rojo);
+  background-color: #fff5f5;
+  background-image: none;
+  padding-right: 1rem;
+}
+
+.reg-form .form-control.is-invalid:focus {
+  border-color: var(--pk-rojo);
+  box-shadow: 0 0 0 .25rem rgba(232, 34, 46, .2);
+}
+
+.reg-form .form-floating > .form-control.is-invalid ~ label {
+  color: var(--pk-rojo);
+}
+
+.reg-form .invalid-feedback {
+  margin-top: .35rem;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--pk-rojo-oscuro);
+}
+
 /* ---------- Foto del profesor ---------- */
+.foto-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 /* el input real queda oculto pero accesible */
 .foto-input {
   position: absolute;
@@ -300,6 +330,21 @@
   outline-offset: 2px;
 }
 
+/* mensaje de la foto: oculto por defecto */
+.reg-form .msj-error {
+  display: none;
+  margin-top: .4rem;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--pk-rojo-oscuro);
+  text-align: center;
+}
+
+/* se muestra solo mientras falte la foto (modo "nuevo") */
+.reg-form .foto-input:invalid ~ .msj-error {
+  display: block;
+}
+
 /* ---------- Clases (tarjetas) ---------- */
 .clases-pregunta {
   font-size: .85rem;
@@ -335,7 +380,6 @@
   transform: translateY(-1px);
 }
 
-/* cuadrito del emoji */
 .clase-icono {
   flex: 0 0 48px;
   width: 48px;
@@ -380,7 +424,6 @@
   font-size: .8rem;
 }
 
-/* tilde de seleccionado */
 .clase-check {
   position: absolute;
   top: 10px;
@@ -399,24 +442,15 @@
   transition: opacity .15s, transform .15s;
 }
 
-/* seleccionada */
 .btn-check:checked + .clase-card {
   background: var(--pk-negro);
   border-color: var(--pk-negro);
   box-shadow: 4px 4px 0 var(--pk-rojo);
 }
 
-.btn-check:checked + .clase-card .clase-nombre {
-  color: var(--pk-amarillo);
-}
-
-.btn-check:checked + .clase-card .clase-dato {
-  color: rgba(255, 255, 255, .8);
-}
-
-.btn-check:checked + .clase-card .clase-dato i {
-  color: var(--pk-amarillo);
-}
+.btn-check:checked + .clase-card .clase-nombre { color: var(--pk-amarillo); }
+.btn-check:checked + .clase-card .clase-dato { color: rgba(255, 255, 255, .8); }
+.btn-check:checked + .clase-card .clase-dato i { color: var(--pk-amarillo); }
 
 .btn-check:checked + .clase-card .clase-icono {
   background: #fff;
@@ -479,6 +513,17 @@
 .btn-registrar:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--pk-negro);
+}
+
+/* botón deshabilitado */
+.btn-registrar:disabled {
+  background: #d9d9de;
+  color: #8a8a93;
+  border-color: #b9b9c0;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  opacity: 1;
 }
 
 /* ---------- Responsive ---------- */
