@@ -23,8 +23,8 @@ export class InscripcionService {
       paquete: 16,
       detalle: [
         { clase: clases[5], profesor: clases[5].profesores[0], cantidadClases: 8 },
-        { clase: clases[1], profesor: clases[1].profesores[0], cantidadClases: 4 },
-        { clase: clases[4], profesor: clases[4].profesores[0], cantidadClases: 4 },
+        { clase: clases[1],profesor: clases[1].profesores[0], cantidadClases: 4 },
+        { clase: clases[4],profesor: clases[4].profesores[0], cantidadClases: 4 },
       ],
       inscripcionImporte: 21000,
       formaPago: "Transferencia",
@@ -61,15 +61,25 @@ export class InscripcionService {
     return inscripcion;
   }
 
-  addInscripcion(inscripcion:Inscripcion){
-    const maxId = this.inscripcion.reduce(
-     (max, i) => Math.max(max, Number(i._id) || 0),0
-    );
+addInscripcion(inscripcion: Inscripcion) {
+  const maxId = this.inscripcion.reduce(
+    (max, i) => Math.max(max, Number(i._id) || 0), 0
+  );
+  inscripcion._id = String(maxId + 1);
+  this.inscripcion.push(inscripcion);
 
-    inscripcion._id= String(maxId + 1);
-    this.inscripcion.push(inscripcion);
+  this.sincronizarAlumnosEnClases(inscripcion);   // <- esta línea
+}
+  private sincronizarAlumnosEnClases(inscripcion: Inscripcion) {
+    const alumno = inscripcion.alumno;
+    if (!alumno) return;
+
+    inscripcion.detalle.forEach(d => {
+      if (d.clase && !d.clase.alumnos.some(a => a._id === alumno._id)) {
+        d.clase.alumnos.push(alumno);
+      }
+    });
   }
-
   updateInscripcion(inscripcion:Inscripcion){
     this.inscripcion = this.inscripcion.map( i => i._id === inscripcion._id ? inscripcion : i);
   }
