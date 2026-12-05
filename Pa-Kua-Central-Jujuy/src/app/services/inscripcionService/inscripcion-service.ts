@@ -68,27 +68,35 @@ addInscripcion(inscripcion: Inscripcion) {
   inscripcion._id = String(maxId + 1);
   this.inscripcion.push(inscripcion);
 
-  this.sincronizarAlumnosEnClases(inscripcion);   // <- esta línea
+  this.recalcularAlumnosEnClases();
 }
-  private sincronizarAlumnosEnClases(inscripcion: Inscripcion) {
-    const alumno = inscripcion.alumno;
-    if (!alumno) return;
-
-    inscripcion.detalle.forEach(d => {
-      if (d.clase && !d.clase.alumnos.some(a => a._id === alumno._id)) {
-        d.clase.alumnos.push(alumno);
-      }
-    });
-  }
+  
   updateInscripcion(inscripcion:Inscripcion){
     this.inscripcion = this.inscripcion.map( i => i._id === inscripcion._id ? inscripcion : i);
+    this.recalcularAlumnosEnClases();
   }
 
   deleteInscripcion(_id:string){
     this.inscripcion = this.inscripcion.filter(i => i._id !== _id);
+    this.recalcularAlumnosEnClases();
   }
 
 
+  private recalcularAlumnosEnClases() {
+    const clases = this.clasesServices.getClases();
 
+    clases.forEach(c => c.alumnos = []);
 
+    this.inscripcion.forEach(ins => {
+      const alumno = ins.alumno;
+      if (!alumno) return;
+
+      ins.detalle.forEach(d => {
+        const clase = clases.find(c => c._id === d.clase?._id);
+        if (clase && !clase.alumnos.some(a => a._id === alumno._id)) {
+          clase.alumnos.push(alumno);
+        }
+      });
+    });
+  }
 }
