@@ -23,6 +23,7 @@ export class TablaAlumnos {
     console.log(this.alumnosActivosIrregulares());
     console.log(this.alumnosInactivos());
     this.listarProfesores();
+    console.log("Listado de Alumno: ", this.alumnos);
   }
 
   iniciarVariable() {

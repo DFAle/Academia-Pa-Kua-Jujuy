@@ -11,17 +11,17 @@ export class ProfesorService {
     this.profesor = new Array<Profesor>();
     this.profesor = [
       {
-        "_id": "1",
-        "nombre": "Juan",
-        "apellido": "Perez",
+       "_id": "1",
+        "nombre": "Facundo",
+        "apellido": "Lamas",
         "documento": "12345678",
         "celular": "123456789",
-        "email": "test@gmail.com",
+        "email": "mtros@gmail.com",
         "sexo":"M",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
-        "edad":30,
-        "estado": true
+        "edad":25,
+        "estado": true 
       },
       {
         "_id": "2",
@@ -33,9 +33,35 @@ export class ProfesorService {
         "sexo":"M",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
+        "edad":22,
+        "estado":false,
+      },
+      {
+        "_id": "3",
+        "nombre": "Gaston",
+        "apellido": "Gutierres",
+        "documento":"435",
+        "celular": "675757",
+        "email": "enzo@gmail.com",
+        "sexo":"M",
+        "graduacion":"Profesor de Pa-Kua",
+        "foto": "https://www.w3schools.com/howto/img_avatar.png",
+        "edad":38,
+        "estado":false,
+      },
+      {
+        "_id": "4",
+        "nombre": "Jorgue",
+        "apellido": "Gonzales",
+        "documento":"4232",
+        "celular": "123456789",
+        "email": "enzo@gmail.com",
+        "sexo":"M",
+        "graduacion":"Profesor de Pa-Kua",
+        "foto": "https://www.w3schools.com/howto/img_avatar.png",
         "edad":45,
         "estado":false,
-      }
+      },
     ]
   }
 

@@ -41,7 +41,7 @@ export class RegisterAlumno {
 
     // 2. Si aún no conectaste la columna derecha de pagos, le damos un estado por defecto para que no rompa la tabla
     if (!this.alumno.estaPago) {
-      this.alumno.estaPago = new EstadoPago('Activo Regular');
+      this.alumno.estaPago = new EstadoPago('Inactivo');
     }
 
     // 3. Evaluamos si es menor de edad para vincular o limpiar el tutor
