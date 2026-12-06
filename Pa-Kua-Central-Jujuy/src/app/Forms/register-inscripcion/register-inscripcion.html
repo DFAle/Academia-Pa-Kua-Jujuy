@@ -32,7 +32,7 @@
         <label class="form-label">Profesor</label>
         <select class="form-select" [name]="'profesor' + i" [(ngModel)]="d.profesor" [disabled]="!d.clase">
           <option [ngValue]="undefined" disabled>Seleccione un profesor</option>
-          <option *ngFor="let p of d.clase?.profesores" [ngValue]="p">{{ p.nombre }}</option>
+          <option *ngFor="let p of d.clase?.profesores" [ngValue]="p">{{ p.nombre }} {{p.apellido}}</option>
         </select>
       </div>
 
