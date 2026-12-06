@@ -20,7 +20,7 @@ export class ClasesServices {
         estado: true,
         //precioClase: 25000, // 1 8 12 16 20 24
         alumnos: [],
-        profesores: [this.profesores[0]],
+        profesores: [this.profesores[1]],
         cronograma: [
           { dia: 'Martes', horaInicio: '19:00', horaFin: '20:00' },
           { dia: 'Martes', horaInicio: '20:00', horaFin: '21:00' },
@@ -38,7 +38,7 @@ export class ClasesServices {
         categoria: 'Jovenes y Adultos',
         estado: true,
         alumnos: [],
-        profesores: [this.profesores[0]],
+        profesores: [this.profesores[1]],
         cronograma: [
           { dia: 'Martes', horaInicio: '20:00', horaFin: '21:00' },
           { dia: 'Jueves', horaInicio: '20:00', horaFin: '21:00' },
@@ -54,7 +54,7 @@ export class ClasesServices {
         categoria: 'Jovenes y Adultos',
         estado: true,
         alumnos: [],
-        profesores: [this.profesores[0]],
+        profesores: [this.profesores[1]],
         cronograma: [
           { dia: 'Lunes', horaInicio: '18:00', horaFin: '19:00' },
           { dia: 'Miércoles', horaInicio: '18:00', horaFin: '19:00' },
@@ -70,7 +70,7 @@ export class ClasesServices {
         categoria: 'Jovenes y Adultos',
         estado: true,
         alumnos: [],
-        profesores: [this.profesores[0]],
+        profesores: [this.profesores[2]],
         cronograma: [
           { dia: 'Lunes', horaInicio: '09:00', horaFin: '10:00' },
           { dia: 'Miércoles', horaInicio: '09:00', horaFin: '10:00' },
@@ -107,7 +107,7 @@ export class ClasesServices {
         categoria: 'Jovenes y Adultos',
         estado: true,
         alumnos: [],
-        profesores: [this.profesores[0]],
+        profesores: [this.profesores[3]],
         cronograma: [
           { dia: 'Lunes', horaInicio: '11:00', horaFin: '12:00' },
           { dia: 'Lunes', horaInicio: '20:00', horaFin: '21:00' },

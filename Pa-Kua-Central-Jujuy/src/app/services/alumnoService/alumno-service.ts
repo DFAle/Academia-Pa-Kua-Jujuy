@@ -14,23 +14,6 @@ export class AlumnoService {
     this.alumnos = [
       {
         _id: '1',
-        nombre: 'Juan',
-        apellido: 'Perez',
-        edad: 24,
-        sexo: 'Masculino',
-        email: 'juanP@gmial.com',
-        celular: '3888888888',
-        pais: 'Argentina',
-        provincia: 'Jujuy',
-        ciudad: 'San Salvador de Jujuy',
-        direccion: 'Calle Falsa 123',
-        documento: '432423',
-        fechaNacimiento: new Date('2004-6-1'),
-        esMenor: false,
-        estaPago: new EstadoPago('Activo Regular')
-      },
-      {
-        _id: '2',
         nombre: 'Gonzalo',
         apellido: 'Gaspar',
         edad: 15,
@@ -44,10 +27,10 @@ export class AlumnoService {
         documento: '56464564',
         fechaNacimiento: new Date('2000-1-1'),
         esMenor: false,
-        estaPago: new EstadoPago('Activo Irregular')
+        estaPago: new EstadoPago('Inactivo')
       },
       {
-        _id: '3',
+        _id: '2',
         nombre: 'Ale',
         apellido: 'Cuellar',
         edad: 20,
@@ -61,10 +44,10 @@ export class AlumnoService {
         documento: '12345678',
         fechaNacimiento: new Date('2001-3-2'),
         esMenor: false,
-        estaPago: new EstadoPago('Activo Irregular')
+        estaPago: new EstadoPago('Inactivo')
       },
       {
-        _id: '4',
+        _id: '3',
         nombre: 'Maria',
         apellido: 'Garcia',
         edad: 15,
@@ -81,7 +64,7 @@ export class AlumnoService {
         estaPago: new EstadoPago('Inactivo')
       },
       {
-        _id: '5',
+        _id: '4',
         nombre: 'Facu',
         apellido: 'Romero',
         edad: 14,
@@ -95,40 +78,8 @@ export class AlumnoService {
         documento: '432423',
         fechaNacimiento: new Date('2004-6-1'),
         esMenor: false,
-        estaPago: new EstadoPago('Activo Regular')
-      },{
-        _id: '6',
-        nombre: 'Pablo',
-        apellido: 'Morales',
-        edad: 44,
-        sexo: 'Masculino',
-        email: 'juanP@gmial.com',
-        celular: '3888888888',
-        pais: 'Argentina',
-        provincia: 'Jujuy',
-        ciudad: 'San Salvador de Jujuy',
-        direccion: 'Calle Falsa 123',
-        documento: '432423',
-        fechaNacimiento: new Date('2004-6-1'),
-        esMenor: false,
-        estaPago: new EstadoPago('Activo Regular')
-      },{
-        _id: '7',
-        nombre: 'Matias',
-        apellido: 'Maraz',
-        edad: 22,
-        sexo: 'Masculino',
-        email: 'juanP@gmial.com',
-        celular: '3888888888',
-        pais: 'Argentina',
-        provincia: 'Jujuy',
-        ciudad: 'San Salvador de Jujuy',
-        direccion: 'Calle Falsa 123',
-        documento: '432423',
-        fechaNacimiento: new Date('2002-6-1'),
-        esMenor: false,
         estaPago: new EstadoPago('Inactivo')
-      },
+      }
     ];
   }
   addAlumno(alumno: Alumno) {
