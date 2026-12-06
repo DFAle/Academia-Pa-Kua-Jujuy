@@ -162,6 +162,7 @@
             <th>Documento</th>
             <th>Teléfono</th>
             <th>Domicilio</th>
+            <th>Estado</th>
             <th class="text-end">Acciones</th>
           </tr>
         </thead>
@@ -178,10 +179,16 @@
             <td><span class="al-edad">{{a.edad}}</span></td>
             <td>{{a.fechaNacimiento | date}}</td>
             <td>{{a.documento}}</td>
-            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>{{a.celular}}</td>
-          <!-- <td *ngFor="let e of a.estaPago"><span class="al-estado regular"><i class="bi bi-circle-fill"></i> {{e}}</span></td>--> 
+            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>{{a.celular}}</td> 
             <td>{{a.direccion}}</td>
-            
+            <td>
+              <span class="al-estado"
+                    [class.regular]="a.estaPago.nombre === 'Activo Regular'"
+                    [class.irregular]="a.estaPago.nombre === 'Activo Irregular'"
+                    [class.inactivo]="a.estaPago.nombre === 'Inactivo'">
+                <i class="bi bi-circle-fill"></i> {{ a.estaPago.nombre }}
+              </span>
+            </td>
             <td class="text-end">
               <button class="al-accion" title="Editar" (click)="modificarAlumno(a._id)">
                 <i class="bi bi-pencil"></i>
