@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { ProfesorService } from '../../services/profesorService/profesor-service';
 import { Profesor } from '../../models/profesor/profesor';
 import { Route, Router, RouterLink } from '@angular/router';
+import { ClasesServices } from '../../services/clasesServices/clases-services';
 
 @Component({
   selector: 'app-tabla-alumnos',
@@ -15,12 +16,13 @@ import { Route, Router, RouterLink } from '@angular/router';
 export class TablaAlumnos {
   alumnos!: Array<Alumno>;
   profesores!: Array<Profesor>;
-  constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router) {
+  constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router,private serviceClases: ClasesServices,) {
     //this.iniciarVariable();
     this.listarAlumnos();
-    console.log(this.activosRegulares());
-    console.log(this.activosIrregulares());
-    console.log(this.inactivos());
+    console.log(this.alumnosActivosRegulares());
+    console.log(this.alumnosActivosIrregulares());
+    console.log(this.alumnosInactivos());
+    this.listarProfesores();
   }
 
   iniciarVariable() {
@@ -30,29 +32,35 @@ export class TablaAlumnos {
     this.alumnos = this.serviceAlumno.alumnos;
     console.log(this.alumnos);
   }
-  activosRegulares(): number {
+  alumnosActivosRegulares(): number {
     let activosRegulares = 0;
-    for (const alumno of this.alumnos) {
-      if (alumno.estaPago.nombre === 'Activo Regular') {
-        activosRegulares++;
+    for (const alumno of this.serviceClases.getClases()) {
+      for (let i = 0; i < alumno.alumnos.length; i++) {
+        if (alumno.alumnos[i].estaPago.nombre === 'Activo Regular') {
+          activosRegulares++;
+        }
       }
     }
     return activosRegulares;
   }
-  activosIrregulares(): number {
+  alumnosActivosIrregulares(): number {
     let activosIrregulares = 0;
-    for (const alumno of this.alumnos) {
-      if (alumno.estaPago.nombre === 'Activo Irregular') {
-        activosIrregulares++;
+    for (const alumno of this.serviceClases.getClases()) {
+      for (let i = 0; i < alumno.alumnos.length; i++) {
+        if (alumno.alumnos[i].estaPago.nombre === 'Activo Irregular') {
+          activosIrregulares++;
+        }
       }
     }
     return activosIrregulares;
   }
-  inactivos(): number {
+  alumnosInactivos(): number {
     let inactivos = 0;
-    for (const alumno of this.alumnos) {
-      if (alumno.estaPago.nombre === 'Inactivo') {
-        inactivos++;
+    for (const alumno of this.serviceClases.getClases()) {
+      for (let i = 0; i < alumno.alumnos.length; i++) {
+        if (alumno.alumnos[i].estaPago.nombre === 'Inactivo') {
+          inactivos++;
+        }
       }
     }
     return inactivos;
@@ -66,14 +74,15 @@ export class TablaAlumnos {
   }
   listarProfesores() {
     this.profesores = this.serviceProfesor.getProfesores();
+    console.log(this.profesores);
   }
   registrarAlumno() {
     this.router.navigate(['/gestionAlumnos/registerAlumno', '0']);
   }
-  modificarAlumno(id: string){
+  modificarAlumno(id: string) {
     this.router.navigate(['/gestionAlumnos/registerAlumno', id]);
   }
-  eliminarAlumno(id: string): void{
+  eliminarAlumno(id: string): void {
     const alumnoToDelete = this.serviceAlumno.getAlumno(id);
     if (alumnoToDelete) {
       this.serviceAlumno.deleteAlumno(alumnoToDelete);
@@ -82,6 +91,15 @@ export class TablaAlumnos {
       console.error(`Alumno con ID ${id} no encontrado.`);
     }
   }
-
-
+  alumnosTotalesPorProfes(profe: Profesor): number {
+    let total = 0;
+    for(const clase of this.serviceClases.getClases()){
+      for(let i = 0; i < clase.profesores.length; i++){
+          if(clase.profesores[i].nombre === profe.nombre){
+            total= total+clase.alumnos.length;
+          }
+      }
+    }
+    return total;
+  }
 }

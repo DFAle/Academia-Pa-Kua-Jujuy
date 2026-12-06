@@ -14,35 +14,27 @@ export class ProfesorService {
         "_id": "1",
         "nombre": "Juan",
         "apellido": "Perez",
-        "documento": [
-          "12345678",
-        ],
-        "telefono": "123456789",
+        "documento": "12345678",
+        "celular": "123456789",
         "email": "test@gmail.com",
+        "sexo":"M",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
         "edad":30,
-        "clases": [
-          "Clase 1",
-        ],
-        activo:true,
+        "estado": true
       },
       {
         "_id": "2",
         "nombre": "Enzo",
         "apellido": "Fernandez",
-        "documento": [
-          "12345678",
-        ],
-        "telefono": "123456789",
+        "documento":"4232",
+        "celular": "123456789",
         "email": "enzo@gmail.com",
+        "sexo":"M",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
         "edad":45,
-        "clases": [
-          "Clase 2"
-        ],
-        activo:false,
+        "estado":false,
       }
     ]
   }

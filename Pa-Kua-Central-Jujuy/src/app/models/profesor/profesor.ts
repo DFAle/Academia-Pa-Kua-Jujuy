@@ -1,13 +1,13 @@
-export class Profesor {
-    _id!:string;
-    nombre!:string;
-    apellido!:string;
-    documento!:Array<any>;  //cambiar por documento;
-    telefono!:String;
-    email!:string;
+import { Persona } from "../persona/persona";
+
+export class Profesor extends Persona { 
     graduacion!:string;
     foto!:string;
-    edad!:number;
-    clases!:Array<any>;   //cambiar por clase;
-    activo!:boolean;
+   // clases!:Array<any>;   //cambiar por clase;
+    estado!:boolean;
+
+    constructor(){
+        super();
+    }
+
 }
