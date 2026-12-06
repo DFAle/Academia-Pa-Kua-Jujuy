@@ -3,6 +3,7 @@ import { DetalleInscripcion, Inscripcion } from '../../models/inscripcion/inscri
 import { ClasesServices } from '../clasesServices/clases-services';
 import { AlumnoService } from '../alumnoService/alumno-service';
 import { Alumno } from '../../models/alumno/alumno';
+import { EstadoPago } from '../../models/estadoPago/estado-pago';
 
 @Injectable({
   providedIn: 'root',
@@ -61,16 +62,21 @@ export class InscripcionService {
     return inscripcion;
   }
 
-addInscripcion(inscripcion: Inscripcion) {
-  const maxId = this.inscripcion.reduce(
-    (max, i) => Math.max(max, Number(i._id) || 0), 0
-  );
-  inscripcion._id = String(maxId + 1);
-  this.inscripcion.push(inscripcion);
+  addInscripcion(inscripcion: Inscripcion) {
+    const maxId = this.inscripcion.reduce(
+      (max, i) => Math.max(max, Number(i._id) || 0), 0
+    );
+    inscripcion._id = String(maxId + 1);
+    this.inscripcion.push(inscripcion);
 
-  this.recalcularAlumnosEnClases();
-}
-  
+    this.activarAlumno(inscripcion.alumno);
+    this.recalcularAlumnosEnClases();
+
+  }
+  private activarAlumno(alumno?:Alumno){
+    if(!alumno) return;
+    alumno.estaPago = new EstadoPago('Activo Regular')
+  }
   updateInscripcion(inscripcion:Inscripcion){
     this.inscripcion = this.inscripcion.map( i => i._id === inscripcion._id ? inscripcion : i);
     this.recalcularAlumnosEnClases();
