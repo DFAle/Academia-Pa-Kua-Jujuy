@@ -140,18 +140,16 @@
             </td>
             <td><span class="pf-edad">{{p.edad}} años</span></td>
             <td>{{p.documento}}</td>
-            <td><i class="bi bi-telephone me-1 pf-ico-gris"></i>{{p.telefono}}</td>
+            <td><i class="bi bi-telephone me-1 pf-ico-gris"></i>{{p.celular}}</td>
             <td><span class="pf-grado">{{p.graduacion}}</span></td>
             <td>
               <div class="pf-clase">
                 <div>
-                  <div class="pf-clase-nombre">{{p.clases}}</div>
                   <small class="pf-clase-horario"><i class="bi bi-clock"></i> Lun y Mié · 18:00 a 19:30</small>
                 </div>
               </div>
             </td>
             <td><span class="pf-alumnos"><i class="bi bi-people"></i> 12</span></td>
-            <td><span class="pf-estado activo"><i class="bi bi-circle-fill"></i> {{p.activo }}</span></td>
             <td class="text-end">
               <button class="pf-accion" title="Ver"><i class="bi bi-eye"></i></button>
               <button class="pf-accion" title="Editar" (click)="modificarProfesor(p._id)"><i

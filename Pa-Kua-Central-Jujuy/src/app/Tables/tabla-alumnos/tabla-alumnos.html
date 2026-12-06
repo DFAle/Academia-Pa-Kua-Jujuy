@@ -66,9 +66,9 @@
           <span class="al-icono ico-neg"><i class="bi bi-traffic-light-fill"></i></span>
         </div>
         <div class="al-semaforo">
-          <span class="al-sem verde"><strong>{{ activosRegulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
-          <span class="al-sem amarillo"><strong>{{ activosIrregulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
-          <span class="al-sem rojo"><strong>{{ inactivos() }}</strong> <i class="bi bi-circle-fill"></i></span>
+          <span class="al-sem verde"><strong>{{ alumnosActivosRegulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
+          <span class="al-sem amarillo"><strong>{{ alumnosActivosIrregulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
+          <span class="al-sem rojo"><strong>{{ alumnosInactivos() }}</strong> <i class="bi bi-circle-fill"></i></span>
         </div>
         <div class="al-stat-pie">
           <span>Tasa de morosidad:</span>
@@ -110,7 +110,7 @@
           <i class="bi bi-person-badge al-select-ico"></i>
           <select id="fProfesor" class="al-select">
             <option value="">Todos los profesores {{ profesTotales() }}</option>
-            <option selected>Facundo Gómez — Sintonía Yoga Chino / Pa-Kua Chi (48 alumnos a cargo)</option>
+            <option selected *ngFor="let p of profesores">{{ p.nombre }} {{ p.apellido }} — {{ alumnosTotalesPorProfes(p) }} alumnos a cargo</option>
           </select>
         </div>
       </div>
@@ -158,13 +158,9 @@
             <th>ID</th>
             <th>Alumno</th>
             <th>Edad</th>
-            <th>Sexo</th>
             <th>Fecha de nacimiento</th>
             <th>Documento</th>
             <th>Teléfono</th>
-            <th>Menor</th>
-            <th>País</th>
-            <th>Provincia</th>
             <th>Domicilio</th>
             <th class="text-end">Acciones</th>
           </tr>
@@ -180,15 +176,10 @@
               </div>
             </td>
             <td><span class="al-edad">{{a.edad}}</span></td>
-            <td><span class="al-sexo m"><i class="bi bi-gender-male"></i> {{ a.sexo }}</span></td>
             <td>{{a.fechaNacimiento | date}}</td>
             <td>{{a.documento}}</td>
             <td><i class="bi bi-telephone me-1 al-ico-gris"></i>{{a.celular}}</td>
-            
           <!-- <td *ngFor="let e of a.estaPago"><span class="al-estado regular"><i class="bi bi-circle-fill"></i> {{e}}</span></td>--> 
-            <td>{{a.esMenor}}</td>
-            <td>{{a.pais}}</td>
-            <td>{{a.provincia}}</td>
             <td>{{a.direccion}}</td>
             
             <td class="text-end">
