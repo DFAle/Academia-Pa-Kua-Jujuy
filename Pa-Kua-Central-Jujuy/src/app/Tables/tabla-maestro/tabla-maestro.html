@@ -28,7 +28,7 @@
           <span class="pf-stat-label">Total maestros</span>
           <span class="pf-icono ico-neg"><i class="bi bi-person-arms-up"></i></span>
         </div>
-        <div class="pf-valor">{{profesores.length}}</div>
+        <div class="pf-valor">{{ profesores.length }}</div>
         <div class="pf-stat-pie"><span>Plantel docente registrado</span></div>
         <div class="pf-barra neg"><span style="width: 100%"></span></div>
       </div>
@@ -41,7 +41,9 @@
           <span class="pf-icono ico-ok"><i class="bi bi-check-circle-fill"></i></span>
         </div>
         <div class="pf-valor">12</div>
-        <div class="pf-stat-pie"><span>En actividad este ciclo</span><strong class="ok">85.7%</strong></div>
+        <div class="pf-stat-pie">
+          <span>En actividad este ciclo</span><strong class="ok">85.7%</strong>
+        </div>
         <div class="pf-barra ok"><span style="width: 85.7%"></span></div>
       </div>
     </div>
@@ -78,7 +80,9 @@
         <span class="pf-icono ico-neg"><i class="bi bi-person-badge"></i></span>
         <div>
           <h2 class="pf-panel-titulo">Listado de maestros</h2>
-          <p class="pf-panel-sub">Plantel docente de la Liga Internacional Pa-Kua · Central Jujuy</p>
+          <p class="pf-panel-sub">
+            Plantel docente de la Liga Internacional Pa-Kua · Central Jujuy
+          </p>
         </div>
       </div>
 
@@ -93,19 +97,19 @@
     <div class="pf-tools">
       <div class="pf-buscar">
         <i class="bi bi-search"></i>
-        <input type="text" placeholder="Buscar por nombre, documento o email...">
+        <input type="text" placeholder="Buscar por nombre, documento o email..." />
       </div>
 
-      <select class="pf-filtro" aria-label="Filtrar por especialización">
+      <select
+        class="pf-filtro"
+        aria-label="Filtrar por especialización"
+        [(ngModel)]="claseSeleccionada"
+        (change)="filtrarPorClase()"
+      >
         <option value="">Todas las especializaciones</option>
-        <option>Arte Marcial</option>
-        <option>Arquería</option>
-        <option>Acrobacia</option>
-        <option>Armas de corte</option>
-        <option>Pa-Kua Ritmo</option>
-        <option>Pa-Kua Chi</option>
-        <option>Sintonía Yoga chino</option>
-        <option> Cosmodinamia Tai-Chi</option>
+        <option *ngFor="let c of clases" [value]="c._id">
+          {{ c.disciplina }}
+        </option>
       </select>
     </div>
 
@@ -125,28 +129,36 @@
         </thead>
         <tbody>
           <tr *ngFor="let p of profesores">
-            <td class="pf-id">{{p._id}}</td>
+            <td class="pf-id">{{ p._id }}</td>
             <td>
               <div class="d-flex align-items-center gap-3">
                 <!-- Con foto: <span class="pf-avatar"><img src="ruta-de-la-foto.jpg" alt="Martín Quispe"></span> -->
                 <span class="pf-avatar">MQ</span>
                 <div>
-                  <div class="pf-nombre">{{p.nombre}} {{p.apellido}}</div>
-                  <small class="pf-mail">{{p.email}}</small>
+                  <div class="pf-nombre">{{ p.nombre }} {{ p.apellido }}</div>
+                  <small class="pf-mail">{{ p.email }}</small>
                 </div>
               </div>
             </td>
-            <td><span class="pf-edad">{{p.edad}} años</span></td>
-            <td>{{p.documento}}</td>
-            <td><i class="bi bi-telephone me-1 pf-ico-gris"></i>{{p.celular}}</td>
-            <td><span class="pf-grado">{{p.graduacion}}</span></td>
-            <td><span class="pf-alumnos"><i class="bi bi-people"></i> 12</span></td>
+            <td>
+              <span class="pf-edad">{{ p.edad }} años</span>
+            </td>
+            <td>{{ p.documento }}</td>
+            <td><i class="bi bi-telephone me-1 pf-ico-gris"></i>{{ p.celular }}</td>
+            <td>
+              <span class="pf-grado">{{ p.graduacion }}</span>
+            </td>
+            <td>
+              <span class="pf-alumnos"><i class="bi bi-people"></i> 12</span>
+            </td>
             <td class="text-end">
               <button class="pf-accion" title="Ver"><i class="bi bi-eye"></i></button>
-              <button class="pf-accion" title="Editar" (click)="modificarProfesor(p._id)"><i
-                  class="bi bi-pencil"></i></button>
-              <button class="pf-accion peligro" title="Eliminar" (click)="eliminarProfesor(p._id)"><i
-                  class="bi bi-trash"></i></button>
+              <button class="pf-accion" title="Editar" (click)="modificarProfesor(p._id)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="pf-accion peligro" title="Eliminar" (click)="eliminarProfesor(p._id)">
+                <i class="bi bi-trash"></i>
+              </button>
             </td>
           </tr>
         </tbody>
@@ -164,7 +176,5 @@
         <button type="button" aria-label="Siguiente"><i class="bi bi-chevron-right"></i></button>
       </nav>
     </div>
-
   </section>
-
 </div>
