@@ -177,4 +177,7 @@ export class TablaAlumnos implements OnInit {
       console.error(`Alumno con ID ${id} no encontrado.`);
     }
   }
+
+
+  
 }
