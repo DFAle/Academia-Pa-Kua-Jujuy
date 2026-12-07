@@ -7,6 +7,7 @@ import { ProfesorService } from '../../services/profesorService/profesor-service
 import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { Alumno } from '../../models/alumno/alumno';
 import { Profesor } from '../../models/profesor/profesor';
+import { InscripcionService } from '../../services/inscripcionService/inscripcion-service';
 
 @Component({
   selector: 'app-tabla-alumnos',
@@ -27,12 +28,13 @@ export class TablaAlumnos implements OnInit {
   estadoSeleccionado: string = 'TODOS'; // 'TODOS' | 'Activo Regular' | 'Activo Irregular' | 'Inactivo'
   terminoBusqueda: string = '';
 
-  constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router,private serviceClases: ClasesServices,) {
+  constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router,private serviceClases: ClasesServices,private inscripcionService:InscripcionService) {
 
     
   }
 
   ngOnInit(): void {
+    this.inscripcionService.actualizarEstadosAlumnos();
     this.listarAlumnos();
     this.listarProfesores();
   }
@@ -176,5 +178,11 @@ export class TablaAlumnos implements OnInit {
     } else {
       console.error(`Alumno con ID ${id} no encontrado.`);
     }
+  }
+
+  cambiarFechaPrueba(valor: string) {
+    this.inscripcionService.fechaSimulada = valor ? new Date(valor + 'T12:00:00') : undefined;
+    this.inscripcionService.actualizarEstadosAlumnos();
+    this.listarAlumnos();
   }
 }

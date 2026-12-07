@@ -198,7 +198,10 @@
         </div>
       </div>
     </div>
-
+    <div class="mb-3 p-2 border rounded">
+      <label class="form-label fw-bold">Fecha simulada (solo prueba)</label>
+      <input type="date" class="form-control" (change)="cambiarFechaPrueba($any($event.target).value)">
+    </div>
     <div class="table-responsive">
       <table class="table align-middle mb-0 al-tabla">
         <thead>
