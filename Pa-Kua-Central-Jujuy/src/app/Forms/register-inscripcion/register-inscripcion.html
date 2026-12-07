@@ -106,7 +106,7 @@
       </div>
       <div class="col-md-6 mb-3" *ngIf="accion == 'update'">
         <label class="form-label">Fecha de vencimiento</label>
-        <input type="text" class="form-control"  [value]="inscripcion.fechaVencimiento | date:'dd/MM/yyyy'">
+        <input type="text" class="form-control" readonly [value]="inscripcion.fechaVencimiento | date:'dd/MM/yyyy'">
       </div>
     </div>
     <div class="form-text mb-3" *ngIf="accion == 'new'">La fecha de pago es la de hoy y el vencimiento es el último día de este mes.</div>
