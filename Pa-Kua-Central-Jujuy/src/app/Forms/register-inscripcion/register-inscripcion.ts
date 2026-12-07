@@ -32,6 +32,7 @@ export class RegisterInscripcion {
 
   obtenerAlumnos(){
     this.listaAlumnos = this.alumnoService.getAlumnos();
+    this.listaAlumnos = this.listaAlumnos.filter(a => !this.inscripcionService.alumnoYaInscripto(a._id));
     console.log(this.listaAlumnos);
   }
   obtenerClases(){
@@ -48,12 +49,12 @@ export class RegisterInscripcion {
     this.inscripcion.detalle.splice(index, 1);
   }
 
- onClaseChange(d: DetalleInscripcion) {
-  const sigueValido = d.clase?.profesores.some(p => p._id === d.profesor?._id);
-  if (!sigueValido) {
-    d.profesor = undefined;
+  onClaseChange(d: DetalleInscripcion) {
+    const sigueValido = d.clase?.profesores.some(p => p._id === d.profesor?._id);
+    if (!sigueValido) {
+      d.profesor = undefined;
+    } 
   }
-}
   ngOnInit():void{
     this.activatedRouter.params.subscribe(params => {
       if(params['id'] == "0"){
@@ -63,21 +64,36 @@ export class RegisterInscripcion {
         this.cargarInscripcion(params['id']);
       }
     })
+    const dia = new Date();
+    console.log('probando: ',dia);
   }
+
   volver() {
     this.router.navigate(['/gestionInscripcion']);
   }
+
   registrarInscripcion(){
-    this.inscripcionService.addInscripcion(this.inscripcion);
+    const validar = this.inscripcionService.addInscripcion(this.inscripcion);
+    if(!validar){
+      alert('Este alumno ya está inscripto.');
+      return;
+    }
     this.router.navigate(['/gestionInscripcion']);
   }
+
   cargarInscripcion(_id:string){
     this.inscripcion = this.inscripcionService.getInscripcion(_id)!;
+    const todos = this.alumnoService.getAlumnos();
+    this.listaAlumnos = todos.filter(a =>!this.inscripcionService.alumnoYaInscripto(a._id) || a._id === this.inscripcion.alumno?._id);
     console.log(this.inscripcion);
   }
+
   actualizarInscripcion(){
     this.inscripcionService.updateInscripcion(this.inscripcion);
     this.router.navigate(['/gestionInscripcion']);
   }
- 
+
+  compararPorId(a: any, b: any): boolean {
+    return a && b ? a._id === b._id : a === b;
+  }
 }

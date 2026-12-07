@@ -32,7 +32,10 @@ export class InscripcionService {
     return inscripcion;
   }
 
-  addInscripcion(inscripcion: Inscripcion) {
+  addInscripcion(inscripcion: Inscripcion) :boolean{
+    if (inscripcion.alumno && this.alumnoYaInscripto(inscripcion.alumno._id)) {
+      return false;   // ya inscripto, no se guarda
+    }
     const maxId = this.inscripcion.reduce(
       (max, i) => Math.max(max, Number(i._id) || 0), 0
     );
@@ -42,6 +45,7 @@ export class InscripcionService {
     this.activarAlumno(inscripcion.alumno);
     this.recalcularAlumnosEnClases();
 
+    return true;
   }
   private activarAlumno(alumno?:Alumno){
     if(!alumno) return;
@@ -74,5 +78,10 @@ export class InscripcionService {
         }
       });
     });
+  }
+
+  alumnoYaInscripto(alumnoId: string): boolean {
+    const hoy = new Date();
+    return this.inscripcion.some(i =>i.alumno?._id === alumnoId && new Date(i.fechaVencimiento) >= hoy);
   }
 }
