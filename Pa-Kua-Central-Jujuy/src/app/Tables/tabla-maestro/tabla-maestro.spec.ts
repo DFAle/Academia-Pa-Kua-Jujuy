@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TablaProfesores } from './tabla-profesores';
+import { TablaProfesores } from './tabla-maestro';
 
 describe('TablaProfesores', () => {
   let component: TablaProfesores;

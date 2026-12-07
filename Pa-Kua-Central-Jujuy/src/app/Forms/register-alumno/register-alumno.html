@@ -11,9 +11,7 @@
           <i class="bi bi-person-plus-fill me-1"></i>
           {{ accion == 'new' ? 'Nuevo ingreso' : 'Modo edición' }}
         </span>
-        <h2 class="side-titulo">
-          {{ accion == 'new' ? 'Registrar' : 'Editar' }}<br />alumno
-        </h2>
+        <h2 class="side-titulo">{{ accion == 'new' ? 'Registrar' : 'Editar' }}<br />alumno</h2>
         <p class="side-texto">
           Sumá un nuevo alumno a la academia, inscribilo en una o más clases y registrá cuándo y
           cómo pagó.
@@ -39,9 +37,8 @@
     <!-- Formulario con referencia ngForm para validaciones -->
     <form class="reg-form" #alumnoForm="ngForm" novalidate>
       <!-- Se ajusta a 1 columna mientras no esté la columna derecha -->
-      <div class="reg-cols" style="grid-template-columns: 1fr;">
+      <div class="reg-cols" style="grid-template-columns: 1fr">
         <div class="col-izq">
-          
           <!-- ================= DATOS PERSONALES ================= -->
           <h5 class="form-grupo"><i class="bi bi-person-vcard"></i> Datos personales</h5>
           <div class="row g-3">
@@ -64,7 +61,10 @@
                 />
                 <label for="nombre">Nombre *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)"
+              >
                 <span *ngIf="nombre.errors?.['required']">El nombre es obligatorio.</span>
                 <span *ngIf="nombre.errors?.['minlength']">Mínimo 2 caracteres.</span>
                 <span *ngIf="nombre.errors?.['pattern']">Solo se permiten letras.</span>
@@ -90,7 +90,10 @@
                 />
                 <label for="apellido">Apellido *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="apellido.invalid && (apellido.dirty || apellido.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="apellido.invalid && (apellido.dirty || apellido.touched)"
+              >
                 <span *ngIf="apellido.errors?.['required']">El apellido es obligatorio.</span>
                 <span *ngIf="apellido.errors?.['minlength']">Mínimo 2 caracteres.</span>
                 <span *ngIf="apellido.errors?.['pattern']">Solo se permiten letras.</span>
@@ -107,19 +110,36 @@
                   name="documento"
                   placeholder="Documento"
                   [(ngModel)]="alumno.documento"
+                  (input)="verificarDni()"
                   #documento="ngModel"
                   required
                   inputmode="numeric"
                   pattern="^[0-9]{7,8}$"
                   maxlength="8"
-                  [class.is-invalid]="documento.invalid && (documento.dirty || documento.touched)"
-                  [class.is-valid]="documento.valid && (documento.dirty || documento.touched)"
+                  [class.is-invalid]="
+                    (documento.invalid && (documento.dirty || documento.touched)) || dniRepetido
+                  "
+                  [class.is-valid]="
+                    documento.valid && !dniRepetido && (documento.dirty || documento.touched)
+                  "
                 />
                 <label for="documento">Documento (DNI) *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="documento.invalid && (documento.dirty || documento.touched)">
+
+              <!-- Errores normales de formato -->
+              <div
+                class="text-danger small mt-1"
+                *ngIf="documento.invalid && (documento.dirty || documento.touched)"
+              >
                 <span *ngIf="documento.errors?.['required']">El DNI es obligatorio.</span>
-                <span *ngIf="documento.errors?.['pattern']">Ingresá entre 7 y 8 números sin puntos.</span>
+                <span *ngIf="documento.errors?.['pattern']"
+                  >Ingresá entre 7 y 8 números sin puntos.</span
+                >
+              </div>
+
+              <!-- Nuevo mensaje cuando el DNI ya existe -->
+              <div class="text-danger small mt-1" *ngIf="dniRepetido">
+                <span>Este DNI ya está registrado en la academia.</span>
               </div>
             </div>
 
@@ -140,7 +160,10 @@
                 />
                 <label for="fechaNacimiento">Fecha de nacimiento *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)"
+              >
                 <span *ngIf="fechaNac.errors?.['required']">Seleccioná una fecha válida.</span>
               </div>
             </div>
@@ -164,9 +187,14 @@
                 />
                 <label for="edad">Edad *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="edad.invalid && (edad.dirty || edad.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="edad.invalid && (edad.dirty || edad.touched)"
+              >
                 <span *ngIf="edad.errors?.['required']">Obligatoria.</span>
-                <span *ngIf="edad.errors?.['min'] || edad.errors?.['max']">Entre 3 y 110 años.</span>
+                <span *ngIf="edad.errors?.['min'] || edad.errors?.['max']"
+                  >Entre 3 y 110 años.</span
+                >
               </div>
             </div>
           </div>
@@ -192,9 +220,14 @@
                 />
                 <label for="telefono">Teléfono / Celular *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="telefono.invalid && (telefono.dirty || telefono.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="telefono.invalid && (telefono.dirty || telefono.touched)"
+              >
                 <span *ngIf="telefono.errors?.['required']">El teléfono es obligatorio.</span>
-                <span *ngIf="telefono.errors?.['pattern']">Ingresá un número válido (8 a 15 dígitos).</span>
+                <span *ngIf="telefono.errors?.['pattern']"
+                  >Ingresá un número válido (8 a 15 dígitos).</span
+                >
               </div>
             </div>
 
@@ -216,9 +249,14 @@
                 />
                 <label for="email">Email *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="email.invalid && (email.dirty || email.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="email.invalid && (email.dirty || email.touched)"
+              >
                 <span *ngIf="email.errors?.['required']">El correo es obligatorio.</span>
-                <span *ngIf="email.errors?.['email']">Formato de correo inválido (ej: nombre&#64;mail.com).</span>
+                <span *ngIf="email.errors?.['email']"
+                  >Formato de correo inválido (ej: nombre&#64;mail.com).</span
+                >
               </div>
             </div>
 
@@ -239,7 +277,10 @@
                 />
                 <label for="pais">País *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="pais.invalid && (pais.dirty || pais.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="pais.invalid && (pais.dirty || pais.touched)"
+              >
                 <span>El país es obligatorio.</span>
               </div>
             </div>
@@ -261,7 +302,10 @@
                 />
                 <label for="provincia">Provincia *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="provincia.invalid && (provincia.dirty || provincia.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="provincia.invalid && (provincia.dirty || provincia.touched)"
+              >
                 <span>La provincia es obligatoria.</span>
               </div>
             </div>
@@ -283,7 +327,10 @@
                 />
                 <label for="ciudad">Ciudad *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="ciudad.invalid && (ciudad.dirty || ciudad.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="ciudad.invalid && (ciudad.dirty || ciudad.touched)"
+              >
                 <span>La ciudad es obligatoria.</span>
               </div>
             </div>
@@ -306,15 +353,26 @@
                 />
                 <label for="direccion">Dirección (domicilio) *</label>
               </div>
-              <div class="text-danger small mt-1" *ngIf="direccion.invalid && (direccion.dirty || direccion.touched)">
+              <div
+                class="text-danger small mt-1"
+                *ngIf="direccion.invalid && (direccion.dirty || direccion.touched)"
+              >
                 <span *ngIf="direccion.errors?.['required']">La dirección es obligatoria.</span>
-                <span *ngIf="direccion.errors?.['minlength']">Ingresá una dirección más detallada.</span>
+                <span *ngIf="direccion.errors?.['minlength']"
+                  >Ingresá una dirección más detallada.</span
+                >
               </div>
             </div>
           </div>
 
           <!-- INTERRUPTOR menor de edad (NO mover de lugar para conservar tu CSS ~) -->
-          <input type="checkbox" class="menor-check" id="esMenor" name="esMenor" [(ngModel)]="alumno.esMenor" />
+          <input
+            type="checkbox"
+            class="menor-check"
+            id="esMenor"
+            name="esMenor"
+            [(ngModel)]="alumno.esMenor"
+          />
           <label class="menor-switch mt-3" for="esMenor">
             <span class="menor-icono"><i class="bi bi-emoji-smile"></i></span>
             <span class="menor-texto">
@@ -337,7 +395,11 @@
                     [(ngModel)]="tutor.parentesco"
                     #tutorParentesco="ngModel"
                     [required]="alumno.esMenor"
-                    [class.is-invalid]="alumno.esMenor && tutorParentesco.invalid && (tutorParentesco.dirty || tutorParentesco.touched)"
+                    [class.is-invalid]="
+                      alumno.esMenor &&
+                      tutorParentesco.invalid &&
+                      (tutorParentesco.dirty || tutorParentesco.touched)
+                    "
                   >
                     <option value="" disabled selected>Elegir...</option>
                     <option value="Madre">Madre</option>
@@ -350,7 +412,14 @@
                   </select>
                   <label for="tutorParentesco">Parentesco *</label>
                 </div>
-                <div class="text-danger small mt-1" *ngIf="alumno.esMenor && tutorParentesco.invalid && (tutorParentesco.dirty || tutorParentesco.touched)">
+                <div
+                  class="text-danger small mt-1"
+                  *ngIf="
+                    alumno.esMenor &&
+                    tutorParentesco.invalid &&
+                    (tutorParentesco.dirty || tutorParentesco.touched)
+                  "
+                >
                   <span>Seleccioná el parentesco.</span>
                 </div>
               </div>
@@ -367,11 +436,16 @@
                     [(ngModel)]="tutor.email"
                     #tutorCorreo="ngModel"
                     email
-                    [class.is-invalid]="tutorCorreo.invalid && (tutorCorreo.dirty || tutorCorreo.touched)"
+                    [class.is-invalid]="
+                      tutorCorreo.invalid && (tutorCorreo.dirty || tutorCorreo.touched)
+                    "
                   />
                   <label for="tutorCorreo">Email del tutor (opcional)</label>
                 </div>
-                <div class="text-danger small mt-1" *ngIf="tutorCorreo.invalid && (tutorCorreo.dirty || tutorCorreo.touched)">
+                <div
+                  class="text-danger small mt-1"
+                  *ngIf="tutorCorreo.invalid && (tutorCorreo.dirty || tutorCorreo.touched)"
+                >
                   <span>Formato de email inválido.</span>
                 </div>
               </div>
@@ -389,12 +463,25 @@
                     #tutorNombre="ngModel"
                     [required]="alumno.esMenor"
                     pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
-                    [class.is-invalid]="alumno.esMenor && tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched)"
+                    [class.is-invalid]="
+                      alumno.esMenor &&
+                      tutorNombre.invalid &&
+                      (tutorNombre.dirty || tutorNombre.touched)
+                    "
                   />
                   <label for="tutorNombre">Nombre del tutor *</label>
                 </div>
-                <div class="text-danger small mt-1" *ngIf="alumno.esMenor && tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched)">
-                  <span *ngIf="tutorNombre.errors?.['required']">El nombre del tutor es obligatorio.</span>
+                <div
+                  class="text-danger small mt-1"
+                  *ngIf="
+                    alumno.esMenor &&
+                    tutorNombre.invalid &&
+                    (tutorNombre.dirty || tutorNombre.touched)
+                  "
+                >
+                  <span *ngIf="tutorNombre.errors?.['required']"
+                    >El nombre del tutor es obligatorio.</span
+                  >
                   <span *ngIf="tutorNombre.errors?.['pattern']">Solo se permiten letras.</span>
                 </div>
               </div>
@@ -412,12 +499,25 @@
                     #tutorApellido="ngModel"
                     [required]="alumno.esMenor"
                     pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
-                    [class.is-invalid]="alumno.esMenor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched)"
+                    [class.is-invalid]="
+                      alumno.esMenor &&
+                      tutorApellido.invalid &&
+                      (tutorApellido.dirty || tutorApellido.touched)
+                    "
                   />
                   <label for="tutorApellido">Apellido del tutor *</label>
                 </div>
-                <div class="text-danger small mt-1" *ngIf="alumno.esMenor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched)">
-                  <span *ngIf="tutorApellido.errors?.['required']">El apellido del tutor es obligatorio.</span>
+                <div
+                  class="text-danger small mt-1"
+                  *ngIf="
+                    alumno.esMenor &&
+                    tutorApellido.invalid &&
+                    (tutorApellido.dirty || tutorApellido.touched)
+                  "
+                >
+                  <span *ngIf="tutorApellido.errors?.['required']"
+                    >El apellido del tutor es obligatorio.</span
+                  >
                   <span *ngIf="tutorApellido.errors?.['pattern']">Solo se permiten letras.</span>
                 </div>
               </div>
@@ -438,26 +538,27 @@
                   />
                   <label for="tutorTelefono">Teléfono del tutor (opcional)</label>
                 </div>
-                <div class="text-danger small mt-1" *ngIf="tutorTel.invalid && (tutorTel.dirty || tutorTel.touched)">
+                <div
+                  class="text-danger small mt-1"
+                  *ngIf="tutorTel.invalid && (tutorTel.dirty || tutorTel.touched)"
+                >
                   <span>Ingresá entre 8 y 15 dígitos.</span>
                 </div>
               </div>
             </div>
           </div>
-
         </div>
       </div>
 
       <!-- ================= BOTONES ================= -->
       <div class="reg-acciones">
         <button type="button" class="btn btn-cancelar" (click)="volverTabla()">Cancelar</button>
-
         <!-- Se muestra SOLO cuando accion es 'new' -->
         <button
           *ngIf="accion == 'new'"
           type="button"
           class="btn btn-registrar"
-          [disabled]="alumnoForm.invalid"
+          [disabled]="alumnoForm.invalid || dniRepetido"
           (click)="agregarAlumno()"
         >
           <i class="bi bi-person-plus-fill me-1"></i> Registrar alumno
@@ -469,7 +570,7 @@
           *ngIf="accion == 'update'"
           type="button"
           class="btn btn-registrar"
-          [disabled]="alumnoForm.invalid"
+          [disabled]="alumnoForm.invalid || dniRepetido"
           (click)="actualizarAlumno()"
         >
           <i class="bi bi-check-circle-fill me-1"></i> Actualizar alumno

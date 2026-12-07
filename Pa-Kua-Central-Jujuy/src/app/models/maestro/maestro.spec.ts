@@ -1,4 +1,4 @@
-import { Profesor } from './profesor';
+import { Profesor } from './maestro';
 
 describe('Profesor', () => {
   it('should create an instance', () => {

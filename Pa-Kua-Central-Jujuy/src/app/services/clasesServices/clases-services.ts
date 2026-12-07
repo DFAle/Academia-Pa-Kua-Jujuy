@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Clases } from '../../models/clases/clases';
-import { ProfesorService } from '../profesorService/profesor-service';
-import { Profesor } from '../../models/profesor/profesor';
+import { ProfesorService } from '../MaestroService/maestro-service';
+import { Profesor } from '../../models/maestro/maestro';
 
 @Injectable({
   providedIn: 'root',

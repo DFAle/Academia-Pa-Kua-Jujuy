@@ -14,10 +14,12 @@ import { CommonModule } from '@angular/common';
   templateUrl: './register-alumno.html',
   styleUrl: './register-alumno.css',
 })
+
 export class RegisterAlumno {
   accion!: string;
   alumno!: Alumno;
   tutor!: Tutor;
+  dniRepetido: boolean = false;
   constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceAlumno: AlumnoService,
   ) {
     this.alumno = new Alumno();
@@ -34,8 +36,19 @@ export class RegisterAlumno {
       }
     });
   }
+  verificarDni(): void {
+    const listaAlumnos = this.serviceAlumno.getAlumnos();
+
+    // Buscamos si algún alumno tiene el mismo documento (ignorando al mismo alumno si estamos editando)
+    const encontrado = listaAlumnos.find((a) => a.documento === this.alumno.documento && a._id !== this.alumno._id);
+
+    // Si lo encontró, dniRepetido pasa a true. Si no, false.
+    this.dniRepetido = encontrado != undefined;
+  }
 
   agregarAlumno(): void {
+    // Doble seguridad: si está repetido, frenamos la función acá
+    if (this.dniRepetido) return;
     // 1. Generamos un ID temporal (ya que estás trabajando con un array en memoria)
     this.alumno._id = (this.serviceAlumno.getAlumnos().length + 1).toString();
 

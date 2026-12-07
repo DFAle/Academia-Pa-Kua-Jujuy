@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Login } from './auth/login/login';
 import { Home } from './home/home/home';
-import { TablaProfesores } from './Tables/tabla-profesores/tabla-profesores';
+import { TablaProfesores } from './Tables/tabla-maestro/tabla-maestro';
 import { RegisterProfesor } from './Forms/register-profesor/register-profesor';
 import { TablaAlumnos } from './Tables/tabla-alumnos/tabla-alumnos';
 import { TablaClases } from './Tables/tabla-clases/tabla-clases';

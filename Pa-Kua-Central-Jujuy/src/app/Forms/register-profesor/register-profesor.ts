@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Route, Router } from '@angular/router';
-import { ProfesorService } from '../../services/profesorService/profesor-service';
-import { Profesor } from '../../models/profesor/profesor';
+import { ProfesorService } from '../../services/MaestroService/maestro-service';
+import { Profesor } from '../../models/maestro/maestro';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -14,7 +14,7 @@ import { CommonModule } from '@angular/common';
 export class RegisterProfesor {
   accion:string="new";
   profesor:Profesor;
-
+  dniRepetido: boolean = false;
   constructor(private router: Router,private activatedRouter:ActivatedRoute,private serviceProfesor:ProfesorService) {
     this.profesor= new Profesor();
   }
@@ -28,6 +28,17 @@ export class RegisterProfesor {
         this.cargarProfesor(params['id']);
       }
     })
+  }
+  verificarDni(): void {
+    const listaProfesores = this.serviceProfesor.getProfesores();
+
+    // Buscamos si algún profesor tiene el mismo documento (ignorando al mismo profesor si estamos editando)
+    const encontrado = listaProfesores.find(
+      (p) => p.documento === this.profesor.documento && p._id !== this.profesor._id
+    );
+
+    // Si lo encontró, dniRepetido pasa a true. Si no, false.
+    this.dniRepetido = encontrado != undefined;
   }
 
   volver() {
