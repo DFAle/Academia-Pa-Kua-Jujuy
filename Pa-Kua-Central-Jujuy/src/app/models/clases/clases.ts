@@ -1,5 +1,5 @@
 import { Alumno } from "../alumno/alumno";
-import { Profesor } from "../profesor/profesor";
+import { Profesor } from "../maestro/maestro";
 
 export interface HorarioClase {
   dia: string; // Ej: "Lunes"

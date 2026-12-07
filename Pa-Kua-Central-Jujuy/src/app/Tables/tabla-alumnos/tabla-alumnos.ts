@@ -3,10 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; // <-- Necesario para [(ngModel)]
 import { Router } from '@angular/router';
 import { AlumnoService } from '../../services/alumnoService/alumno-service';
-import { ProfesorService } from '../../services/profesorService/profesor-service';
+import { ProfesorService } from '../../services/MaestroService/maestro-service';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { Alumno } from '../../models/alumno/alumno';
-import { Profesor } from '../../models/profesor/profesor';
+import { Profesor } from '../../models/maestro/maestro';
 
 @Component({
   selector: 'app-tabla-alumnos',

@@ -1,22 +1,26 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { ProfesorService } from '../../services/profesorService/profesor-service';
-import { Profesor } from '../../models/profesor/profesor';
+import { ProfesorService } from '../../services/MaestroService/maestro-service';
+import { Profesor } from '../../models/maestro/maestro';
 import { CommonModule } from '@angular/common';
+import { ClasesServices } from '../../services/clasesServices/clases-services';
+import { Clases } from '../../models/clases/clases';
 
 @Component({
   selector: 'app-tabla-profesores',
   imports: [CommonModule],
-  templateUrl: './tabla-profesores.html',
-  styleUrl: './tabla-profesores.css',
+  templateUrl: './tabla-maestro.html',
+  styleUrl: './tabla-maestro.css',
 })
 export class TablaProfesores {
 
   profesores:Array<Profesor>
-  
-  constructor(private profesorService : ProfesorService,private router:Router){   //inyecto el service para usarlo 
+  clases: Array<Clases>  
+  constructor(private profesorService : ProfesorService,private router:Router, private serviceClases: ClasesServices){   //inyecto el service para usarlo 
+    this.clases = new Array<Clases>;
     this.profesores = new Array<Profesor>();
     this.listarProfesores();
+    this.listarClases();
      
   }
   listarProfesores(){
@@ -36,5 +40,7 @@ export class TablaProfesores {
     this.profesorService.deleteProfesor(_id);
     this.listarProfesores();
   }
-  
+  listarClases(){
+    this.clases = this.serviceClases.getClases();
+  }
 }
