@@ -32,32 +32,28 @@ export class InscripcionService {
   }
 
   addInscripcion(inscripcion: Inscripcion) :boolean{
-    if (inscripcion.alumno && this.alumnoYaInscripto(inscripcion.alumno._id)) {
-      return false;   // ya inscripto, no se guarda
-    }
+    if (inscripcion.alumno && this.alumnoYaInscripto(inscripcion.alumno._id)) return false;
+    
     const maxId = this.inscripcion.reduce(
       (max, i) => Math.max(max, Number(i._id) || 0), 0
     );
     inscripcion._id = String(maxId + 1);
     this.inscripcion.push(inscripcion);
-
-    this.activarAlumno(inscripcion.alumno);
     this.recalcularAlumnosEnClases();
-
+    this.actualizarEstadosAlumnos();
     return true;
   }
-  private activarAlumno(alumno?:Alumno){
-    if(!alumno) return;
-    alumno.estaPago = new EstadoPago('Activo Regular')
-  }
+ 
   updateInscripcion(inscripcion:Inscripcion){
     this.inscripcion = this.inscripcion.map( i => i._id === inscripcion._id ? inscripcion : i);
     this.recalcularAlumnosEnClases();
+    this.actualizarEstadosAlumnos();
   }
 
   deleteInscripcion(_id:string){
     this.inscripcion = this.inscripcion.filter(i => i._id !== _id);
     this.recalcularAlumnosEnClases();
+    this.actualizarEstadosAlumnos();
   }
 
 
@@ -70,8 +66,7 @@ export class InscripcionService {
       const alumno = ins.alumno;
       if (!alumno) return;
 
-      ins.detalle.forEach(d => {
-        const clase = clases.find(c => c._id === d.clase?._id);
+      ins.detalle.forEach(d => {const clase = clases.find(c => c._id === d.clase?._id);
         if (clase && !clase.alumnos.some(a => a._id === alumno._id)) {
           clase.alumnos.push(alumno);
         }
@@ -80,7 +75,51 @@ export class InscripcionService {
   }
 
   alumnoYaInscripto(alumnoId: string): boolean {
-    const hoy = new Date();
+    //const hoy = new Date(); //cambiar
+    const hoy = this.ahora();   // <- antes: new Date() /////////////////////////////////////////////
     return this.inscripcion.some(i =>i.alumno?._id === alumnoId && new Date(i.fechaVencimiento) >= hoy);
+  }
+  // Convierte la fecha (Date o texto "2026-12-31") al final de ese día, 23:59:59
+  private finDelDia(fecha: Date | string): Date {
+    const d = typeof fecha === 'string' ? new Date(fecha + 'T00:00:00') : new Date(fecha);
+    d.setHours(23, 59, 59, 999);
+    return d;
+  }
+  private calcularEstado(alumnoId: string): string | null {
+    const suyas = this.inscripcion.filter(i => i.alumno?._id === alumnoId && i.fechaVencimiento);
+    if (suyas.length === 0) return null;   // sin inscripciones, no se toca
+    // usamos el vencimiento más lejano
+    const vence = suyas.map(i => this.finDelDia(i.fechaVencimiento)).reduce((a, b) => (a > b ? a : b));
+    const limiteIrregular = new Date(vence);
+    limiteIrregular.setDate(limiteIrregular.getDate() + 7);   // 7 días 
+
+    //const hoy = new Date(); cambiar //////////////////////////////////////////
+    const hoy = this.ahora(); 
+    if (hoy <= vence) return 'Activo Regular';
+    if (hoy <= limiteIrregular) return 'Activo Irregular';
+    return 'Inactivo';
+  }
+  actualizarEstadosAlumnos() {
+    this.alumnoService.getAlumnos().forEach(alumno => {
+      const nuevo = this.calcularEstado(alumno._id);
+      if (nuevo && alumno.estaPago?.nombre !== nuevo) {
+        alumno.estaPago = new EstadoPago(nuevo);
+      }
+      
+    });
+    
+  }
+
+
+
+
+
+
+
+
+  fechaSimulada?: Date;   // SOLO PARA PRUEBAS
+
+  private ahora(): Date {
+    return this.fechaSimulada ? new Date(this.fechaSimulada) : new Date();
   }
 }
