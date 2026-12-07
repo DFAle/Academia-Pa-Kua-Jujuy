@@ -56,7 +56,12 @@ export class InscripcionService {
     this.actualizarEstadosAlumnos();
   }
 
-
+  private ocupaCupo(ins: Inscripcion): boolean {
+  if (!ins.fechaVencimiento) return false;
+    const limite = this.finDelDia(ins.fechaVencimiento);
+    limite.setDate(limite.getDate() + 7);   // fin de la semana de gracia
+    return this.ahora() <= limite;
+  }
   private recalcularAlumnosEnClases() {
     const clases = this.clasesServices.getClases();
 
@@ -64,7 +69,7 @@ export class InscripcionService {
 
     this.inscripcion.forEach(ins => {
       const alumno = ins.alumno;
-      if (!alumno) return;
+      if (!alumno || !this.ocupaCupo(ins)) return;
 
       ins.detalle.forEach(d => {const clase = clases.find(c => c._id === d.clase?._id);
         if (clase && !clase.alumnos.some(a => a._id === alumno._id)) {
@@ -107,7 +112,7 @@ export class InscripcionService {
       }
       
     });
-    
+    this.recalcularAlumnosEnClases();
   }
 
 

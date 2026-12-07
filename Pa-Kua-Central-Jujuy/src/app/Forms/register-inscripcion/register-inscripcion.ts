@@ -64,8 +64,6 @@ export class RegisterInscripcion {
         this.cargarInscripcion(params['id']);
       }
     })
-    const dia = new Date();
-    console.log('probando: ',dia);
   }
 
   volver() {
@@ -75,7 +73,7 @@ export class RegisterInscripcion {
   registrarInscripcion(){
     const hoy = new Date();
     this.inscripcion.fechaPago = hoy;
-    this.inscripcion.fechaPago = new Date();
+   
     // último día del mes de hoy, a las 23:59:59
     this.inscripcion.fechaVencimiento = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0, 23, 59, 59, 999);  
     //this.inscripcion.fechaVencimiento = new Date(2026, 11, 4, 23, 59, 59);
