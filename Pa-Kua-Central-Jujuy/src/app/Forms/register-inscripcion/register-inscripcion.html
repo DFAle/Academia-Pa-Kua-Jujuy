@@ -5,7 +5,7 @@
     <!-- Alumno -->
     <div class="mb-3">
       <label for="alumno" class="form-label">Alumno</label>
-      <select class="form-select" id="alumno" name="alumno" required [(ngModel)]="inscripcion.alumno">
+      <select class="form-select" id="alumno" name="alumno" required [(ngModel)]="inscripcion.alumno"  [compareWith]="compararPorId" >
         <option [ngValue]="undefined" disabled>Seleccioná un alumno</option>
         <option *ngFor="let a of listaAlumnos" [ngValue]="a">{{ a.nombre }} {{ a.apellido }}</option>
       </select>
