@@ -17,13 +17,8 @@ export class TablaAlumnos {
   alumnos!: Array<Alumno>;
   profesores!: Array<Profesor>;
   constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router,private serviceClases: ClasesServices,) {
-    //this.iniciarVariable();
     this.listarAlumnos();
-    console.log(this.alumnosActivosRegulares());
-    console.log(this.alumnosActivosIrregulares());
-    console.log(this.alumnosInactivos());
-    this.listarProfesores();
-    console.log("Listado de Alumno: ", this.alumnos);
+    console.log("Listado de Alumno: ",this.listarAlumnos);
   }
 
   iniciarVariable() {
@@ -35,38 +30,32 @@ export class TablaAlumnos {
   }
   alumnosActivosRegulares(): number {
     let activosRegulares = 0;
-    for (const alumno of this.serviceClases.getClases()) {
-      for (let i = 0; i < alumno.alumnos.length; i++) {
-        if (alumno.alumnos[i].estaPago.nombre === 'Activo Regular') {
+    for(const alumno2 of this.alumnos){
+      if(alumno2.estaPago.nombre === 'Activo Regular'){
           activosRegulares++;
-        }
-      }
+      }  
     }
     return activosRegulares;
   }
   alumnosActivosIrregulares(): number {
     let activosIrregulares = 0;
-    for (const alumno of this.serviceClases.getClases()) {
-      for (let i = 0; i < alumno.alumnos.length; i++) {
-        if (alumno.alumnos[i].estaPago.nombre === 'Activo Irregular') {
+    for(const alumno2 of this.alumnos){
+      if(alumno2.estaPago.nombre === 'Activo Irregular'){
           activosIrregulares++;
-        }
-      }
+      }  
     }
+
     return activosIrregulares;
   }
   alumnosInactivos(): number {
     let inactivos = 0;
-    for (const alumno of this.serviceClases.getClases()) {
-      for (let i = 0; i < alumno.alumnos.length; i++) {
-        if (alumno.alumnos[i].estaPago.nombre === 'Inactivo') {
+    for(const alumno2 of this.alumnos){
+      if(alumno2.estaPago.nombre === 'Inactivo'){
           inactivos++;
-        }
-      }
+      }  
     }
     return inactivos;
   }
-
   profesTotales(): number {
     let profesTotales = 0;
     this.profesores = this.serviceProfesor.getProfesores();
