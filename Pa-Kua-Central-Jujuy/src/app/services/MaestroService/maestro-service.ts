@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Profesor } from '../../models/profesor/profesor';
+import { Profesor } from '../../models/maestro/maestro';
 
 @Injectable({
   providedIn: 'root',

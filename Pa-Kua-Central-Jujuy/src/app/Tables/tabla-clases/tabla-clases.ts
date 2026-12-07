@@ -3,7 +3,7 @@ import { Clases } from '../../models/clases/clases';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { ProfesorService } from '../../services/profesorService/profesor-service';
+import { ProfesorService } from '../../services/MaestroService/maestro-service';
 
 
 @Component({

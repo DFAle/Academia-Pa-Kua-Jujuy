@@ -4,8 +4,8 @@ import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { Clases, HorarioClase } from '../../models/clases/clases';
 import { FormsModule, NgModel } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { ProfesorService } from '../../services/profesorService/profesor-service';
-import { Profesor } from '../../models/profesor/profesor';
+import { ProfesorService } from '../../services/MaestroService/maestro-service';
+import { Profesor } from '../../models/maestro/maestro';
 
 @Component({
   selector: 'app-register-clases',
