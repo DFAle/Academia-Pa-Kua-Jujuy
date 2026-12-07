@@ -1,4 +1,4 @@
-  <div class="container-fluid al-wrap">
+<div class="container-fluid al-wrap">
   <!-- ===== Encabezado ===== -->
   <header class="al-head">
     <div>
@@ -12,22 +12,23 @@
 
       <div class="al-titulo-fila">
         <h1>Gestión de Alumnos</h1>
-        <span class="al-ciclo"><i class="bi bi-circle-fill"></i> Ciclo Lectivo Activo • Noviembre 2026</span>
+        <span class="al-ciclo"
+          ><i class="bi bi-circle-fill"></i> Ciclo Lectivo Activo • Noviembre 2026</span
+        >
       </div>
     </div>
 
     <div class="al-acciones">
       <button class="btn al-btn-sec"><i class="bi bi-download me-1"></i> Exportar Padrón</button>
-      <button class="btn al-btn-sec"><i class="bi bi-arrow-left-right me-1"></i> Reasignación Rápida</button>
-      <a class="btn al-btn-main" (click)="registrarAlumno()">
-        Nuevo Alumno
-      </a>
+      <button class="btn al-btn-sec">
+        <i class="bi bi-arrow-left-right me-1"></i> Reasignación Rápida
+      </button>
+      <a class="btn al-btn-main" (click)="registrarAlumno()"> Nuevo Alumno </a>
     </div>
   </header>
 
   <!-- ===== Tarjetas ===== -->
   <div class="row g-3 mb-4">
-
     <!-- Total -->
     <div class="col-12 col-sm-6 col-xl-3">
       <div class="al-stat">
@@ -66,9 +67,15 @@
           <span class="al-icono ico-neg"><i class="bi bi-traffic-light-fill"></i></span>
         </div>
         <div class="al-semaforo">
-          <span class="al-sem verde"><strong>{{ alumnosActivosRegulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
-          <span class="al-sem amarillo"><strong>{{ alumnosActivosIrregulares() }}</strong> <i class="bi bi-circle-fill"></i></span>
-          <span class="al-sem rojo"><strong>{{ alumnosInactivos() }}</strong> <i class="bi bi-circle-fill"></i></span>
+          <span class="al-sem verde"
+            ><strong>{{ alumnosActivosRegulares() }}</strong> <i class="bi bi-circle-fill"></i
+          ></span>
+          <span class="al-sem amarillo"
+            ><strong>{{ alumnosActivosIrregulares() }}</strong> <i class="bi bi-circle-fill"></i
+          ></span>
+          <span class="al-sem rojo"
+            ><strong>{{ alumnosInactivos() }}</strong> <i class="bi bi-circle-fill"></i
+          ></span>
         </div>
         <div class="al-stat-pie">
           <span>Tasa de morosidad:</span>
@@ -91,12 +98,10 @@
         </div>
       </div>
     </div>
-
   </div>
 
   <!-- ===== Panel de filtros ===== -->
   <section class="al-filtros">
-
     <div class="row g-3 align-items-end">
       <!-- Profesor a cargo -->
       <div class="col-12 col-lg-6">
@@ -104,13 +109,20 @@
           <label class="al-campo-label" for="fProfesor">
             <i class="bi bi-person-badge-fill"></i> Filtrar por Profesor a Cargo
           </label>
-          <a href="javascript:void(0)" class="al-link">Mostrar Todos</a>
+          <a href="javascript:void(0)" class="al-link" (click)="mostrarTodos()">Mostrar Todos</a>
         </div>
         <div class="al-select-wrap">
           <i class="bi bi-person-badge al-select-ico"></i>
-          <select id="fProfesor" class="al-select">
-            <option value="">Todos los profesores {{ profesTotales() }}</option>
-            <option selected *ngFor="let p of profesores">{{ p.nombre }} {{ p.apellido }} — {{ alumnosTotalesPorProfes(p) }} alumnos a cargo</option>
+          <select
+            id="fProfesor"
+            class="al-select"
+            [(ngModel)]="profesorSeleccionadoId"
+            (change)="onCambioProfesor()"
+          >
+            <option value="">Todos los profesores ({{ profesTotales() }})</option>
+            <option *ngFor="let p of profesores" [value]="p._id || p.nombre">
+              {{ p.nombre }} {{ p.apellido }} — {{ alumnosTotalesPorProfes(p) }} alumnos a cargo
+            </option>
           </select>
         </div>
       </div>
@@ -122,7 +134,13 @@
         </div>
         <div class="al-buscar">
           <i class="bi bi-search"></i>
-          <input id="fBuscar" type="text" placeholder="Buscar por Nombre, Apellido o DNI ">
+          <input
+            id="fBuscar"
+            type="text"
+            placeholder="Buscar por Nombre, Apellido o DNI "
+            [(ngModel)]="terminoBusqueda"
+            (input)="aplicarFiltros()"
+          />
         </div>
       </div>
     </div>
@@ -130,17 +148,47 @@
     <!-- Estado de alumnos -->
     <div class="al-grupo">
       <span class="al-grupo-label">ALUMNOS:</span>
-      <button type="button" class="al-chip activa">Todos (142)</button>
-      <button type="button" class="al-chip c-verde"><i class="punto"></i> Activos (118)</button>
-      <button type="button" class="al-chip c-amarillo"><i class="punto"></i> Irregulares (16)</button>
-      <button type="button" class="al-chip c-rojo"><i class="punto"></i> Inactivos (8)</button>
-    </div>
 
+      <button
+        type="button"
+        class="al-chip"
+        [class.activa]="estadoSeleccionado === 'TODOS'"
+        (click)="filtrarPorEstado('TODOS')"
+      >
+        Todos ({{ totalAlumnosFiltrados() }})
+      </button>
+
+      <button
+        type="button"
+        class="al-chip c-verde"
+        [class.activa]="estadoSeleccionado === 'Activo Regular'"
+        (click)="filtrarPorEstado('Activo Regular')"
+      >
+        <i class="punto"></i> Activos ({{ alumnosActivosRegulares() }})
+      </button>
+
+      <button
+        type="button"
+        class="al-chip c-amarillo"
+        [class.activa]="estadoSeleccionado === 'Activo Irregular'"
+        (click)="filtrarPorEstado('Activo Irregular')"
+      >
+        <i class="punto"></i> Irregulares ({{ alumnosActivosIrregulares() }})
+      </button>
+
+      <button
+        type="button"
+        class="al-chip c-rojo"
+        [class.activa]="estadoSeleccionado === 'Inactivo'"
+        (click)="filtrarPorEstado('Inactivo')"
+      >
+        <i class="punto"></i> Inactivos ({{ alumnosInactivos() }})
+      </button>
+    </div>
   </section>
 
   <!-- ===== Tabla ===== -->
   <section class="al-panel">
-
     <div class="al-panel-head">
       <div class="d-flex align-items-center gap-3">
         <span class="al-icono ico-neg"><i class="bi bi-person-lines-fill"></i></span>
@@ -167,7 +215,6 @@
           </tr>
         </thead>
         <tbody>
-
           <tr *ngFor="let a of alumnos">
             <td class="al-id">#{{ a._id }}</td>
             <td>
@@ -176,16 +223,20 @@
                 <span class="al-persona-mail">{{ a.email }}</span>
               </div>
             </td>
-            <td><span class="al-edad">{{a.edad}}</span></td>
-            <td>{{a.fechaNacimiento | date}}</td>
-            <td>{{a.documento}}</td>
-            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>{{a.celular}}</td> 
-            <td>{{a.direccion}}</td>
             <td>
-              <span class="al-estado"
-                    [class.regular]="a.estaPago.nombre === 'Activo Regular'"
-                    [class.irregular]="a.estaPago.nombre === 'Activo Irregular'"
-                    [class.inactivo]="a.estaPago.nombre === 'Inactivo'">
+              <span class="al-edad">{{ a.edad }}</span>
+            </td>
+            <td>{{ a.fechaNacimiento | date }}</td>
+            <td>{{ a.documento }}</td>
+            <td><i class="bi bi-telephone me-1 al-ico-gris"></i>{{ a.celular }}</td>
+            <td>{{ a.direccion }}</td>
+            <td>
+              <span
+                class="al-estado"
+                [class.regular]="a.estaPago.nombre === 'Activo Regular'"
+                [class.irregular]="a.estaPago.nombre === 'Activo Irregular'"
+                [class.inactivo]="a.estaPago.nombre === 'Inactivo'"
+              >
                 <i class="bi bi-circle-fill"></i> {{ a.estaPago.nombre }}
               </span>
             </td>
@@ -204,16 +255,8 @@
 
     <!-- Pie / paginación -->
     <div class="al-pie">
-      <small>Mostrando 1 a 4 de 142 alumnos</small>
-      <nav class="al-paginas" aria-label="Paginación">
-        <button type="button" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button>
-        <button type="button" class="activa">1</button>
-        <button type="button">2</button>
-        <button type="button">3</button>
-        <button type="button" aria-label="Siguiente"><i class="bi bi-chevron-right"></i></button>
-      </nav>
+      <small>Mostrando {{ alumnos.length }} de {{ totalAlumnosFiltrados() }} alumnos</small>
+      ...
     </div>
-
   </section>
-
 </div>
