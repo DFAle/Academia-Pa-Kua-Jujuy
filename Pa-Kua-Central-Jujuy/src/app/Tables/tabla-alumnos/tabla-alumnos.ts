@@ -1,106 +1,180 @@
-import { Component } from '@angular/core';
-import { AlumnoService } from '../../services/alumnoService/alumno-service';
-import { Alumno } from '../../models/alumno/alumno';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms'; // <-- Necesario para [(ngModel)]
+import { Router } from '@angular/router';
+import { AlumnoService } from '../../services/alumnoService/alumno-service';
 import { ProfesorService } from '../../services/profesorService/profesor-service';
-import { Profesor } from '../../models/profesor/profesor';
-import { Route, Router, RouterLink } from '@angular/router';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
+import { Alumno } from '../../models/alumno/alumno';
+import { Profesor } from '../../models/profesor/profesor';
 
 @Component({
   selector: 'app-tabla-alumnos',
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule], // <-- Agregamos FormsModule
   templateUrl: './tabla-alumnos.html',
   styleUrl: './tabla-alumnos.css',
 })
-export class TablaAlumnos {
-  alumnos!: Array<Alumno>;
-  profesores!: Array<Profesor>;
+export class TablaAlumnos implements OnInit {
+  // Listados
+  todosLosAlumnos: Array<Alumno> = []; // Respaldo completo sin filtrar
+  alumnosPorProfesor: Array<Alumno> = []; // Alumnos del profesor seleccionado (base para contadores)
+  alumnos: Array<Alumno> = []; // Alumnos finales que se renderizan en la tabla
+
+  profesores: Array<Profesor> = [];
+
+  // Estados de los filtros
+  profesorSeleccionadoId: string = ''; // '' significa "Todos los profesores"
+  estadoSeleccionado: string = 'TODOS'; // 'TODOS' | 'Activo Regular' | 'Activo Irregular' | 'Inactivo'
+  terminoBusqueda: string = '';
+
   constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router,private serviceClases: ClasesServices,) {
-    //this.iniciarVariable();
-    this.listarAlumnos();
-    console.log(this.alumnosActivosRegulares());
-    console.log(this.alumnosActivosIrregulares());
-    console.log(this.alumnosInactivos());
-    this.listarProfesores();
-    console.log("Listado de Alumno: ", this.alumnos);
+
+    
   }
 
-  iniciarVariable() {
-    this.alumnos = new Array<Alumno>();
+  ngOnInit(): void {
+    this.listarAlumnos();
+    this.listarProfesores();
   }
+
   listarAlumnos() {
-    this.alumnos = this.serviceAlumno.alumnos;
-    console.log(this.alumnos);
+    this.todosLosAlumnos = this.serviceAlumno.alumnos || [];
+    this.aplicarFiltros();
   }
+
+  listarProfesores() {
+    this.profesores = this.serviceProfesor.getProfesores() || [];
+  }
+
+  // ===== LÓGICA DE FILTRADO =====
+
+  aplicarFiltros() {
+    // 1. Filtramos por profesor (define la base para los contadores)
+    if (!this.profesorSeleccionadoId) {
+      this.alumnosPorProfesor = [...this.todosLosAlumnos];
+    } else {
+      const idsAlumnosDelProfe = new Set<string>();
+
+      for (const clase of this.serviceClases.getClases()) {
+        const dictaLaClase = clase.profesores.some(
+          (p: any) =>
+            p._id === this.profesorSeleccionadoId || p.nombre === this.profesorSeleccionadoId,
+        );
+
+        if (dictaLaClase) {
+          for (const al of clase.alumnos) {
+            idsAlumnosDelProfe.add(al._id);
+          }
+        }
+      }
+
+      this.alumnosPorProfesor = this.todosLosAlumnos.filter((a) => idsAlumnosDelProfe.has(a._id));
+    }
+
+    // 2. Filtramos por estado (Todos, Activos, Irregulares, Inactivos)
+    let resultado = [...this.alumnosPorProfesor];
+
+    if (this.estadoSeleccionado !== 'TODOS') {
+      resultado = resultado.filter((a) => a.estaPago?.nombre === this.estadoSeleccionado);
+    }
+
+    // 3. Filtramos por búsqueda inteligente (Nombre, Apellido o DNI)
+    const texto = this.terminoBusqueda.trim().toLowerCase();
+
+    if (texto !== '') {
+      resultado = resultado.filter((a: any) => {
+        const nombre = (a.nombre || '').toLowerCase();
+        const apellido = (a.apellido || '').toLowerCase();
+        const nombreCompleto = `${nombre} ${apellido}`; // Por si escriben "Gonzalo Perez"
+        const dni = String(a.documento || '').toLowerCase();
+
+        return (
+          nombre.includes(texto) ||
+          apellido.includes(texto) ||
+          nombreCompleto.includes(texto) ||
+          dni.includes(texto)
+        );
+      });
+    }
+
+    // Asignamos el resultado final a la tabla
+    this.alumnos = resultado;
+  }
+
+  // Actualizamos Mostrar Todos para que también vacíe el buscador
+  mostrarTodos() {
+    this.profesorSeleccionadoId = '';
+    this.estadoSeleccionado = 'TODOS';
+    this.terminoBusqueda = ''; // <-- Limpia la caja de texto
+    this.aplicarFiltros();
+  }
+
+  // Se ejecuta al cambiar el <select> de profesores
+  onCambioProfesor() {
+    this.aplicarFiltros();
+  }
+
+  // Se ejecuta al hacer clic en los chips de estado
+  filtrarPorEstado(estado: string) {
+    this.estadoSeleccionado = estado;
+    this.aplicarFiltros();
+  }
+
+  // ===== CONTADORES DINÁMICOS (se calculan sobre alumnosPorProfesor) =====
+
+  totalAlumnosFiltrados(): number {
+    return this.alumnosPorProfesor.length;
+  }
+
   alumnosActivosRegulares(): number {
-    let activosRegulares = 0;
-    for (const alumno of this.serviceClases.getClases()) {
-      for (let i = 0; i < alumno.alumnos.length; i++) {
-        if (alumno.alumnos[i].estaPago.nombre === 'Activo Regular') {
-          activosRegulares++;
-        }
-      }
-    }
-    return activosRegulares;
+    return this.alumnosPorProfesor.filter((a) => a.estaPago?.nombre === 'Activo Regular').length;
   }
+
   alumnosActivosIrregulares(): number {
-    let activosIrregulares = 0;
-    for (const alumno of this.serviceClases.getClases()) {
-      for (let i = 0; i < alumno.alumnos.length; i++) {
-        if (alumno.alumnos[i].estaPago.nombre === 'Activo Irregular') {
-          activosIrregulares++;
-        }
-      }
-    }
-    return activosIrregulares;
+    return this.alumnosPorProfesor.filter((a) => a.estaPago?.nombre === 'Activo Irregular').length;
   }
+
   alumnosInactivos(): number {
-    let inactivos = 0;
-    for (const alumno of this.serviceClases.getClases()) {
-      for (let i = 0; i < alumno.alumnos.length; i++) {
-        if (alumno.alumnos[i].estaPago.nombre === 'Inactivo') {
-          inactivos++;
-        }
-      }
-    }
-    return inactivos;
+    return this.alumnosPorProfesor.filter((a) => a.estaPago?.nombre === 'Inactivo').length;
   }
 
   profesTotales(): number {
-    let profesTotales = 0;
-    this.profesores = this.serviceProfesor.getProfesores();
-    profesTotales = this.profesores.length;
-    return profesTotales;
+    return this.profesores.length;
   }
-  listarProfesores() {
-    this.profesores = this.serviceProfesor.getProfesores();
-    console.log(this.profesores);
+
+  // Cuenta alumnos únicos a cargo de un profesor (evita duplicados si un alumno va a 2 clases del mismo profe)
+  alumnosTotalesPorProfes(profe: Profesor): number {
+    const idsUnicos = new Set<string>();
+    for (const clase of this.serviceClases.getClases()) {
+      const estaElProfe = clase.profesores.some(
+        (p: any) => p._id === (profe as any)._id || p.nombre === profe.nombre,
+      );
+      if (estaElProfe) {
+        for (const al of clase.alumnos) {
+          idsUnicos.add(al._id);
+        }
+      }
+    }
+    return idsUnicos.size;
   }
+
+  // ===== ACCIONES CRUD =====
+
   registrarAlumno() {
     this.router.navigate(['/gestionAlumnos/registerAlumno', '0']);
   }
+
   modificarAlumno(id: string) {
     this.router.navigate(['/gestionAlumnos/registerAlumno', id]);
   }
+
   eliminarAlumno(id: string): void {
     const alumnoToDelete = this.serviceAlumno.getAlumno(id);
     if (alumnoToDelete) {
       this.serviceAlumno.deleteAlumno(alumnoToDelete);
-      console.log(this.alumnos);
+      this.listarAlumnos(); // Refresca los listados y contadores tras eliminar
     } else {
       console.error(`Alumno con ID ${id} no encontrado.`);
     }
-  }
-  alumnosTotalesPorProfes(profe: Profesor): number {
-    let total = 0;
-    for(const clase of this.serviceClases.getClases()){
-      for(let i = 0; i < clase.profesores.length; i++){
-          if(clase.profesores[i].nombre === profe.nombre){
-            total= total+clase.alumnos.length;
-          }
-      }
-    }
-    return total;
   }
 }

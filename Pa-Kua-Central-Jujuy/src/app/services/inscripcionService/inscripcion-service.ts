@@ -18,7 +18,6 @@ export class InscripcionService {
     const clases = this.clasesServices.getClases();
     const alumnos = this.alumnoService.getAlumnos();
     this.inscripcion = [
-     
     ]
     this.getInscripciones();
   }
