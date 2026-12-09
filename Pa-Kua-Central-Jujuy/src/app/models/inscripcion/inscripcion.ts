@@ -13,6 +13,7 @@ export class Inscripcion {
     //clases:Array<Clases> = [];
     paquete?: number; // '8','12','16','20','24','Libre' (grupal) | '4','8','12','16' (particular). Vacío si es extraordinaria
     detalle: Array<DetalleInscripcion> = [];   // reemplaza a clases
+    modalidad?:'Unitario' | 'Paquete';
     inscripcionImporte!:number;
     formaPago!:string;
     importe!:number;

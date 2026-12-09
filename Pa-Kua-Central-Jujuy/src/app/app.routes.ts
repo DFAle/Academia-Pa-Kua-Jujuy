@@ -10,16 +10,22 @@ import { RegisterAlumno } from './Forms/register-alumno/register-alumno';
 import { TablaInscripcion } from './Tables/tabla-inscripcion/tabla-inscripcion';
 import { RegisterInscripcion } from './Forms/register-inscripcion/register-inscripcion';
 export const routes: Routes = [
+
     {path:"",redirectTo:"home",pathMatch:"full"},   //cambiar por home
-    {path:"gestionprofesores",component:TablaProfesores},
-    {path:"gestionprofesores/registerProfesor/:id",component:RegisterProfesor},   
-    {path:'Login',component: Login},
     {path:'home',component: Home},
-    {path: "gestionClases", component: TablaClases},  
-    {path: "registrarClases/:id", component: RegisterClases},
+    {path:'Login',component: Login},
+
+    {path:"gestionprofesores",component:TablaProfesores},
+    {path:"gestionprofesores/registerProfesor/:id",component:RegisterProfesor},
+
     {path:"gestionAlumnos",component:TablaAlumnos},
     {path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno},       //registerAlumno/:id
-//  {path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno}  
+    //{path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno}  
+    
+    {path:"gestionClases", component: TablaClases},  
+    {path:"registrarClases/:id", component: RegisterClases},
+    
+
     {path:"gestionInscripcion",component:TablaInscripcion},
     {path:"gestionInscripcion/registerInscripcion/:id",component:RegisterInscripcion},
       

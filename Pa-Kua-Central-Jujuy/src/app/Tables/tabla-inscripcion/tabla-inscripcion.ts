@@ -22,14 +22,17 @@ export class TablaInscripcion {
    this.inscripciones = this.inscripcionService.getInscripciones();
    console.log(this.inscripciones);
   }
+
   nuevaInscripcion(){
     console.log("ir a formulario de inscripcion");
     this.router.navigate(['/gestionInscripcion/registerInscripcion',"0"])
   }
+
   modificarInscripcion(_id:string){
     this.router.navigate(['/gestionInscripcion/registerInscripcion',_id])
   }
-   eliminarInscripcion(_id:string){
+
+  eliminarInscripcion(_id:string){
     this.inscripcionService.deleteInscripcion(_id);
     this.listarInscripciones();
     console.log('borrado')
