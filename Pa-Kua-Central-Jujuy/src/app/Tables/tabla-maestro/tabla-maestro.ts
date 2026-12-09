@@ -28,6 +28,7 @@ export class TablaProfesores {
   listarProfesores(){
     //llamo al service
     this.profesores = this.profesorService.getProfesores();
+    console.log(this.profesores);
   }
   // <-- 4. Método muy simple para filtrar la tabla según la clase elegida
   filtrarPorClase(): void {

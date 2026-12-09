@@ -42,6 +42,7 @@ export class TablaAlumnos implements OnInit {
   listarAlumnos() {
     this.todosLosAlumnos = this.serviceAlumno.alumnos || [];
     this.aplicarFiltros();
+    console.log(this.todosLosAlumnos);
   }
 
   listarProfesores() {
