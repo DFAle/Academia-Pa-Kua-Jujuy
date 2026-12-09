@@ -45,19 +45,9 @@
             <!-- Nombre -->
             <div class="col-md-6">
               <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="nombre"
-                  name="nombre"
-                  placeholder="Nombre"
-                  [(ngModel)]="alumno.nombre"
-                  #nombre="ngModel"
-                  required
-                  minlength="2"
-                  pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
-                  [class.is-invalid]="nombre.invalid && (nombre.dirty || nombre.touched)"
-                  [class.is-valid]="nombre.valid && (nombre.dirty || nombre.touched)"
+                <input type="text" class="form-control" id="nombre" name="nombre"
+                  placeholder="Nombre" [(ngModel)]="alumno.nombre" #nombre="ngModel"  required  minlength="2"
+                  pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$" [class.is-invalid]="nombre.invalid && (nombre.dirty || nombre.touched)" [class.is-valid]="nombre.valid && (nombre.dirty || nombre.touched)"
                 />
                 <label for="nombre">Nombre *</label>
               </div>
@@ -74,19 +64,7 @@
             <!-- Apellido -->
             <div class="col-md-6">
               <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="apellido"
-                  name="apellido"
-                  placeholder="Apellido"
-                  [(ngModel)]="alumno.apellido"
-                  #apellido="ngModel"
-                  required
-                  minlength="2"
-                  pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
-                  [class.is-invalid]="apellido.invalid && (apellido.dirty || apellido.touched)"
-                  [class.is-valid]="apellido.valid && (apellido.dirty || apellido.touched)"
+                <input type="text" class="form-control" id="apellido" name="apellido" placeholder="Apellido" [(ngModel)]="alumno.apellido" #apellido="ngModel" required minlength="2" pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$" [class.is-invalid]="apellido.invalid && (apellido.dirty || apellido.touched)" [class.is-valid]="apellido.valid && (apellido.dirty || apellido.touched)"
                 />
                 <label for="apellido">Apellido *</label>
               </div>
@@ -103,26 +81,9 @@
             <!-- Documento -->
             <div class="col-md-4">
               <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="documento"
-                  name="documento"
-                  placeholder="Documento"
-                  [(ngModel)]="alumno.documento"
-                  (input)="verificarDni()"
-                  #documento="ngModel"
-                  required
-                  inputmode="numeric"
-                  pattern="^[0-9]{7,8}$"
-                  maxlength="8"
-                  [class.is-invalid]="
-                    (documento.invalid && (documento.dirty || documento.touched)) || dniRepetido
-                  "
-                  [class.is-valid]="
-                    documento.valid && !dniRepetido && (documento.dirty || documento.touched)
-                  "
-                />
+                <input type="text"class="form-control" id="documento" name="documento" placeholder="Documento"  [(ngModel)]="alumno.documento"  (input)="verificarDni()"  #documento="ngModel"
+                  required inputmode="numeric" pattern="^[0-9]{7,8}$"  maxlength="8" [class.is-invalid]="    (documento.invalid && (documento.dirty || documento.touched)) || dniRepetido"
+                  [class.is-valid]=" documento.valid && !dniRepetido && (documento.dirty || documento.touched) " />
                 <label for="documento">Documento (DNI) *</label>
               </div>
 
@@ -146,18 +107,7 @@
             <!-- Fecha de nacimiento -->
             <div class="col-md-5">
               <div class="form-floating">
-                <input
-                  type="date"
-                  class="form-control"
-                  id="fechaNacimiento"
-                  name="fechaNacimiento"
-                  placeholder="Fecha de nacimiento"
-                  [(ngModel)]="alumno.fechaNacimiento"
-                  #fechaNac="ngModel"
-                  required
-                  [class.is-invalid]="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)"
-                  [class.is-valid]="fechaNac.valid && (fechaNac.dirty || fechaNac.touched)"
-                />
+                <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" placeholder="Fecha de nacimiento" [(ngModel)]="alumno.fechaNacimiento" #fechaNac="ngModel" required [class.is-invalid]="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)" [class.is-valid]="fechaNac.valid && (fechaNac.dirty || fechaNac.touched)" />
                 <label for="fechaNacimiento">Fecha de nacimiento *</label>
               </div>
               <div
@@ -171,20 +121,8 @@
             <!-- Edad -->
             <div class="col-md-3">
               <div class="form-floating">
-                <input
-                  type="number"
-                  class="form-control"
-                  id="edad"
-                  name="edad"
-                  placeholder="Edad"
-                  [(ngModel)]="alumno.edad"
-                  #edad="ngModel"
-                  required
-                  min="3"
-                  max="110"
-                  [class.is-invalid]="edad.invalid && (edad.dirty || edad.touched)"
-                  [class.is-valid]="edad.valid && (edad.dirty || edad.touched)"
-                />
+                <input type="number" class="form-control" id="edad" name="edad" placeholder="Edad" [(ngModel)]="alumno.edad" #edad="ngModel" required min="3" max="110"
+                  [class.is-invalid]="edad.invalid && (edad.dirty || edad.touched)" [class.is-valid]="edad.valid && (edad.dirty || edad.touched)" />
                 <label for="edad">Edad *</label>
               </div>
               <div
@@ -205,18 +143,8 @@
             <!-- Teléfono -->
             <div class="col-md-5">
               <div class="form-floating">
-                <input
-                  type="tel"
-                  class="form-control"
-                  id="telefono"
-                  name="telefono"
-                  placeholder="Teléfono"
-                  [(ngModel)]="alumno.celular"
-                  #telefono="ngModel"
-                  required
-                  pattern="^[0-9+\-\s]{8,15}$"
-                  [class.is-invalid]="telefono.invalid && (telefono.dirty || telefono.touched)"
-                  [class.is-valid]="telefono.valid && (telefono.dirty || telefono.touched)"
+                <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Teléfono" [(ngModel)]="alumno.celular" #telefono="ngModel" required
+                  pattern="^[0-9+\-\s]{8,15}$" [class.is-invalid]="telefono.invalid && (telefono.dirty || telefono.touched)" [class.is-valid]="telefono.valid && (telefono.dirty || telefono.touched)"
                 />
                 <label for="telefono">Teléfono / Celular *</label>
               </div>
@@ -234,19 +162,8 @@
             <!-- Email -->
             <div class="col-md-7">
               <div class="form-floating">
-                <input
-                  type="email"
-                  class="form-control"
-                  id="email"
-                  name="email"
-                  placeholder="Email"
-                  [(ngModel)]="alumno.email"
-                  #email="ngModel"
-                  required
-                  email
-                  [class.is-invalid]="email.invalid && (email.dirty || email.touched)"
-                  [class.is-valid]="email.valid && (email.dirty || email.touched)"
-                />
+                <input type="email" class="form-control" id="email" name="email" placeholder="Email" [(ngModel)]="alumno.email" #email="ngModel" required email
+                  [class.is-invalid]="email.invalid && (email.dirty || email.touched)"  [class.is-valid]="email.valid && (email.dirty || email.touched)" />
                 <label for="email">Email *</label>
               </div>
               <div
@@ -263,15 +180,7 @@
             <!-- País -->
             <div class="col-md-4">
               <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="pais"
-                  name="pais"
-                  placeholder="País"
-                  [(ngModel)]="alumno.pais"
-                  #pais="ngModel"
-                  required
+                <input type="text" class="form-control"id="pais" name="pais" placeholder="País" [(ngModel)]="alumno.pais"  #pais="ngModel"  required
                   [class.is-invalid]="pais.invalid && (pais.dirty || pais.touched)"
                   [class.is-valid]="pais.valid && (pais.dirty || pais.touched)"
                 />
@@ -288,18 +197,8 @@
             <!-- Provincia -->
             <div class="col-md-4">
               <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="provincia"
-                  name="provincia"
-                  placeholder="Provincia"
-                  [(ngModel)]="alumno.provincia"
-                  #provincia="ngModel"
-                  required
-                  [class.is-invalid]="provincia.invalid && (provincia.dirty || provincia.touched)"
-                  [class.is-valid]="provincia.valid && (provincia.dirty || provincia.touched)"
-                />
+                <input type="text"class="form-control"id="provincia" name="provincia" placeholder="Provincia"[(ngModel)]="alumno.provincia"#provincia="ngModel"required
+                  [class.is-invalid]="provincia.invalid && (provincia.dirty || provincia.touched)"  [class.is-valid]="provincia.valid && (provincia.dirty || provincia.touched)"/>
                 <label for="provincia">Provincia *</label>
               </div>
               <div
@@ -313,18 +212,8 @@
             <!-- Ciudad -->
             <div class="col-md-4">
               <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="ciudad"
-                  name="ciudad"
-                  placeholder="Ciudad"
-                  [(ngModel)]="alumno.ciudad"
-                  #ciudad="ngModel"
-                  required
-                  [class.is-invalid]="ciudad.invalid && (ciudad.dirty || ciudad.touched)"
-                  [class.is-valid]="ciudad.valid && (ciudad.dirty || ciudad.touched)"
-                />
+                <input  type="text"  class="form-control"  id="ciudad"  name="ciudad"  placeholder="Ciudad"  [(ngModel)]="alumno.ciudad"  #ciudad="ngModel"  required
+                  [class.is-invalid]="ciudad.invalid && (ciudad.dirty || ciudad.touched)"  [class.is-valid]="ciudad.valid && (ciudad.dirty || ciudad.touched)"/>
                 <label for="ciudad">Ciudad *</label>
               </div>
               <div
@@ -338,19 +227,8 @@
             <!-- Dirección -->
             <div class="col-12">
               <div class="form-floating">
-                <input
-                  type="text"
-                  class="form-control"
-                  id="direccion"
-                  name="direccion"
-                  placeholder="Dirección (domicilio)"
-                  [(ngModel)]="alumno.direccion"
-                  #direccion="ngModel"
-                  required
-                  minlength="4"
-                  [class.is-invalid]="direccion.invalid && (direccion.dirty || direccion.touched)"
-                  [class.is-valid]="direccion.valid && (direccion.dirty || direccion.touched)"
-                />
+                <input type="text" class="form-control" id="direccion" name="direccion" placeholder="Dirección (domicilio)" [(ngModel)]="alumno.direccion" #direccion="ngModel" required
+                  minlength="4" [class.is-invalid]="direccion.invalid && (direccion.dirty || direccion.touched)" [class.is-valid]="direccion.valid && (direccion.dirty || direccion.touched)" />
                 <label for="direccion">Dirección (domicilio) *</label>
               </div>
               <div
@@ -366,13 +244,7 @@
           </div>
 
           <!-- INTERRUPTOR menor de edad (NO mover de lugar para conservar tu CSS ~) -->
-          <input
-            type="checkbox"
-            class="menor-check"
-            id="esMenor"
-            name="esMenor"
-            [(ngModel)]="alumno.esMenor"
-          />
+          <input type="checkbox" class="menor-check" id="esMenor" name="esMenor" [(ngModel)]="alumno.esMenor" />
           <label class="menor-switch mt-3" for="esMenor">
             <span class="menor-icono"><i class="bi bi-emoji-smile"></i></span>
             <span class="menor-texto">
@@ -388,19 +260,8 @@
               <!-- Parentesco -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <select
-                    class="form-select"
-                    id="tutorParentesco"
-                    name="tutorParentesco"
-                    [(ngModel)]="tutor.parentesco"
-                    #tutorParentesco="ngModel"
-                    [required]="alumno.esMenor"
-                    [class.is-invalid]="
-                      alumno.esMenor &&
-                      tutorParentesco.invalid &&
-                      (tutorParentesco.dirty || tutorParentesco.touched)
-                    "
-                  >
+                  <select class="form-select" id="tutorParentesco" name="tutorParentesco" [(ngModel)]="tutor.parentesco" #tutorParentesco="ngModel" [required]="alumno.esMenor" [class.is-invalid]="
+                      alumno.esMenor && tutorParentesco.invalid && (tutorParentesco.dirty || tutorParentesco.touched) " >
                     <option value="" disabled selected>Elegir...</option>
                     <option value="Madre">Madre</option>
                     <option value="Padre">Padre</option>
@@ -427,19 +288,8 @@
               <!-- Email Tutor (opcional, valida formato si escribe algo) -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input
-                    type="email"
-                    class="form-control"
-                    id="tutorCorreo"
-                    name="tutorCorreo"
-                    placeholder="Email (opcional)"
-                    [(ngModel)]="tutor.email"
-                    #tutorCorreo="ngModel"
-                    email
-                    [class.is-invalid]="
-                      tutorCorreo.invalid && (tutorCorreo.dirty || tutorCorreo.touched)
-                    "
-                  />
+                  <input type="email" class="form-control" id="tutorCorreo" name="tutorCorreo" placeholder="Email (opcional)" [(ngModel)]="tutor.email"
+                    #tutorCorreo="ngModel" email [class.is-invalid]=" tutorCorreo.invalid && (tutorCorreo.dirty || tutorCorreo.touched) " />
                   <label for="tutorCorreo">Email del tutor (opcional)</label>
                 </div>
                 <div
@@ -453,35 +303,11 @@
               <!-- Nombre Tutor -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="tutorNombre"
-                    name="tutorNombre"
-                    placeholder="Nombre"
-                    [(ngModel)]="tutor.nombre"
-                    #tutorNombre="ngModel"
-                    [required]="alumno.esMenor"
-                    pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
-                    [class.is-invalid]="
-                      alumno.esMenor &&
-                      tutorNombre.invalid &&
-                      (tutorNombre.dirty || tutorNombre.touched)
-                    "
-                  />
+                  <input type="text" class="form-control" id="tutorNombre" name="tutorNombre" placeholder="Nombre" [(ngModel)]="tutor.nombre" #tutorNombre="ngModel" [required]="alumno.esMenor" pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$" [class.is-invalid]="  alumno.esMenor &&  tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched)"  />
                   <label for="tutorNombre">Nombre del tutor *</label>
                 </div>
-                <div
-                  class="text-danger small mt-1"
-                  *ngIf="
-                    alumno.esMenor &&
-                    tutorNombre.invalid &&
-                    (tutorNombre.dirty || tutorNombre.touched)
-                  "
-                >
-                  <span *ngIf="tutorNombre.errors?.['required']"
-                    >El nombre del tutor es obligatorio.</span
-                  >
+                <div  class="text-danger small mt-1" *ngIf="  alumno.esMenor && tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched) " >
+                  <span *ngIf="tutorNombre.errors?.['required']" >El nombre del tutor es obligatorio.</span>
                   <span *ngIf="tutorNombre.errors?.['pattern']">Solo se permiten letras.</span>
                 </div>
               </div>
@@ -489,32 +315,10 @@
               <!-- Apellido Tutor -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input
-                    type="text"
-                    class="form-control"
-                    id="tutorApellido"
-                    name="tutorApellido"
-                    placeholder="Apellido"
-                    [(ngModel)]="tutor.apellido"
-                    #tutorApellido="ngModel"
-                    [required]="alumno.esMenor"
-                    pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
-                    [class.is-invalid]="
-                      alumno.esMenor &&
-                      tutorApellido.invalid &&
-                      (tutorApellido.dirty || tutorApellido.touched)
-                    "
-                  />
+                  <input type="text" class="form-control" id="tutorApellido" name="tutorApellido"placeholder="Apellido" [(ngModel)]="tutor.apellido" #tutorApellido="ngModel" [required]="alumno.esMenor" pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"  [class.is-invalid]=" alumno.esMenor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched) "/>
                   <label for="tutorApellido">Apellido del tutor *</label>
                 </div>
-                <div
-                  class="text-danger small mt-1"
-                  *ngIf="
-                    alumno.esMenor &&
-                    tutorApellido.invalid &&
-                    (tutorApellido.dirty || tutorApellido.touched)
-                  "
-                >
+                <div class="text-danger small mt-1" *ngIf=" alumno.esMenor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched) " >
                   <span *ngIf="tutorApellido.errors?.['required']"
                     >El apellido del tutor es obligatorio.</span
                   >
@@ -525,23 +329,10 @@
               <!-- Teléfono Tutor (opcional, valida formato si escribe algo) -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input
-                    type="tel"
-                    class="form-control"
-                    id="tutorTelefono"
-                    name="tutorTelefono"
-                    placeholder="Teléfono (opcional)"
-                    [(ngModel)]="tutor.celular"
-                    #tutorTel="ngModel"
-                    pattern="^[0-9+\-\s]{8,15}$"
-                    [class.is-invalid]="tutorTel.invalid && (tutorTel.dirty || tutorTel.touched)"
-                  />
+                  <input type="tel" class="form-control" id="tutorTelefono" name="tutorTelefono" placeholder="Teléfono (opcional)" [(ngModel)]="tutor.celular" #tutorTel="ngModel" pattern="^[0-9+\-\s]{8,15}$" [class.is-invalid]="tutorTel.invalid && (tutorTel.dirty || tutorTel.touched)" />
                   <label for="tutorTelefono">Teléfono del tutor (opcional)</label>
                 </div>
-                <div
-                  class="text-danger small mt-1"
-                  *ngIf="tutorTel.invalid && (tutorTel.dirty || tutorTel.touched)"
-                >
+                <div class="text-danger small mt-1" *ngIf="tutorTel.invalid && (tutorTel.dirty || tutorTel.touched)" >
                   <span>Ingresá entre 8 y 15 dígitos.</span>
                 </div>
               </div>
@@ -554,25 +345,13 @@
       <div class="reg-acciones">
         <button type="button" class="btn btn-cancelar" (click)="volverTabla()">Cancelar</button>
         <!-- Se muestra SOLO cuando accion es 'new' -->
-        <button
-          *ngIf="accion == 'new'"
-          type="button"
-          class="btn btn-registrar"
-          [disabled]="alumnoForm.invalid || dniRepetido"
-          (click)="agregarAlumno()"
-        >
+        <button *ngIf="accion == 'new'" type="button" class="btn btn-registrar" [disabled]="alumnoForm.invalid || dniRepetido" (click)="agregarAlumno()" >
           <i class="bi bi-person-plus-fill me-1"></i> Registrar alumno
           <i class="bi bi-arrow-right ms-1"></i>
         </button>
 
         <!-- Se muestra SOLO cuando accion es 'update' -->
-        <button
-          *ngIf="accion == 'update'"
-          type="button"
-          class="btn btn-registrar"
-          [disabled]="alumnoForm.invalid || dniRepetido"
-          (click)="actualizarAlumno()"
-        >
+        <button *ngIf="accion == 'update'" type="button" class="btn btn-registrar"[disabled]="alumnoForm.invalid || dniRepetido" (click)="actualizarAlumno()" >
           <i class="bi bi-check-circle-fill me-1"></i> Actualizar alumno
         </button>
       </div>

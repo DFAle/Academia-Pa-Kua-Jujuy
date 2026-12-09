@@ -100,12 +100,7 @@
         <input type="text" placeholder="Buscar por nombre, documento o email..." />
       </div>
 
-      <select
-        class="pf-filtro"
-        aria-label="Filtrar por especialización"
-        [(ngModel)]="claseSeleccionada"
-        (change)="filtrarPorClase()"
-      >
+      <select class="pf-filtro" aria-label="Filtrar por especialización" [(ngModel)]="claseSeleccionada" (change)="filtrarPorClase()" >
         <option value="">Todas las especializaciones</option>
         <option *ngFor="let c of clases" [value]="c._id">
           {{ c.disciplina }}
@@ -149,7 +144,7 @@
               <span class="pf-grado">{{ p.graduacion }}</span>
             </td>
             <td>
-              <span class="pf-alumnos"><i class="bi bi-people"></i> 12</span>
+              <span class="pf-alumnos"><i class="bi bi-people"></i> {{ alumnosTotalesPorProfes(p) }}</span>
             </td>
             <td class="text-end">
               <button class="pf-accion" title="Ver"><i class="bi bi-eye"></i></button>

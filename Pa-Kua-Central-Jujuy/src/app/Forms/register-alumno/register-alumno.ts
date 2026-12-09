@@ -7,7 +7,6 @@ import { Tutor } from '../../models/tutor/tutor';
 import { EstadoPago } from '../../models/estadoPago/estado-pago';
 import { CommonModule } from '@angular/common';
 
-
 @Component({
   selector: 'app-register-alumno',
   imports: [FormsModule, CommonModule],
@@ -20,8 +19,7 @@ export class RegisterAlumno {
   alumno!: Alumno;
   tutor!: Tutor;
   dniRepetido: boolean = false;
-  constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceAlumno: AlumnoService,
-  ) {
+  constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceAlumno: AlumnoService,) {
     this.alumno = new Alumno();
     this.alumno.esMenor = false; // Inicializamos en false por defecto
     this.tutor = new Tutor();
@@ -38,7 +36,6 @@ export class RegisterAlumno {
   }
   verificarDni(): void {
     const listaAlumnos = this.serviceAlumno.getAlumnos();
-
     // Buscamos si algún alumno tiene el mismo documento (ignorando al mismo alumno si estamos editando)
     const encontrado = listaAlumnos.find((a) => a.documento === this.alumno.documento && a._id !== this.alumno._id);
 
@@ -70,12 +67,28 @@ export class RegisterAlumno {
   }
   volverTabla() {
     this.router.navigate(['/gestionAlumnos']);
+    
   }
 
   cargarAlumno(id: string) {
-    this.alumno = this.serviceAlumno.getAlumno(id);
-  }
+    const alumnoOriginal = this.serviceAlumno.getAlumno(id);
+    this.alumno = { ...alumnoOriginal }; // Los tres puntos (...) crean una copia nueva
+    // Si ya tenía un tutor guardado, lo cargamos en el formulario (en copia también)
+    if (alumnoOriginal.tutor) {
+      this.tutor = { ...alumnoOriginal.tutor };
+    } else {
+      this.tutor = new Tutor();
+    }
+}
+
   actualizarAlumno() {
+    // Vinculamos o limpiamos el tutor igual que al crear
+    if (this.alumno.esMenor) {
+      this.alumno.tutor = { ...this.tutor };
+    } else {
+      this.alumno.tutor = undefined;
+    }
+
     this.serviceAlumno.updateAlumno(this.alumno);
     this.router.navigate(['/gestionAlumnos']);
   }

@@ -60,8 +60,19 @@ export class AlumnoService {
         direccion: 'Calle Falsa 123',
         documento: '12345678',
         fechaNacimiento: new Date('2004-5-1'),
-        esMenor: false,
-        estaPago: new EstadoPago('Inactivo')
+        esMenor: true,
+        estaPago: new EstadoPago('Inactivo'),
+        tutor: {
+          parentesco: "Padre",
+          _id: '2132',
+          nombre: 'Marcelo',
+          apellido: 'Gomez',
+          documento: '342342',
+          edad: 22,
+          sexo: 'M',
+          email: 'mgomez@gmial.com',
+          celular: '3423424'
+        }
       },
       {
         _id: '4',

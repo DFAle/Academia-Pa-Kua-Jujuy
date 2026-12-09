@@ -27,9 +27,9 @@ export class TablaAlumnos implements OnInit {
   profesorSeleccionadoId: string = ''; // '' significa "Todos los profesores"
   estadoSeleccionado: string = 'TODOS'; // 'TODOS' | 'Activo Regular' | 'Activo Irregular' | 'Inactivo'
   terminoBusqueda: string = '';
-
+  alumnoSeleccionadoTutor: Alumno | null = null;
   constructor(private serviceAlumno: AlumnoService,private serviceProfesor: ProfesorService,private router: Router,private serviceClases: ClasesServices,private inscripcionService:InscripcionService) {
-
+    
     
   }
 
@@ -42,7 +42,7 @@ export class TablaAlumnos implements OnInit {
   listarAlumnos() {
     this.todosLosAlumnos = this.serviceAlumno.alumnos || [];
     this.aplicarFiltros();
-    console.log(this.todosLosAlumnos);
+    console.log(this.todosLosAlumnos)
   }
 
   listarProfesores() {
@@ -186,4 +186,11 @@ export class TablaAlumnos implements OnInit {
     this.inscripcionService.actualizarEstadosAlumnos();
     this.listarAlumnos();
   }
+  verTutor(alumno: Alumno) {
+  this.alumnoSeleccionadoTutor = alumno;
+}
+
+cerrarModalTutor() {
+  this.alumnoSeleccionadoTutor = null;
+}
 }
