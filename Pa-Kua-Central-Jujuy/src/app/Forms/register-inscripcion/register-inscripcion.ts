@@ -27,6 +27,7 @@ export class RegisterInscripcion {
     this.listaAlumnos = new Array<Alumno>();
     this.obtenerClases();
     this.agregarClase();
+    this.inscripcion.detalle[0].cantidadClases = 0;
     this.obtenerAlumnos();
   }
 
@@ -36,12 +37,16 @@ export class RegisterInscripcion {
     console.log(this.listaAlumnos);
   }
   obtenerClases(){
+    this.inscripcionService.actualizarEstadosAlumnos();  
     this.listaClases =this.clasesServices.getClases();
     console.log(this.listaClases);
   }
+  cupoLleno(c: Clases): boolean {
+    return this.inscripcionService.cupoLleno(c, this.inscripcion.alumno?._id);
+  }
   agregarClase() {
     const detalle = new DetalleInscripcion();
-    detalle.cantidadClases = 0;
+    detalle.cantidadClases = this.BLOQUE;
     this.inscripcion.detalle.push(detalle);
   }
 
@@ -49,11 +54,16 @@ export class RegisterInscripcion {
     this.inscripcion.detalle.splice(index, 1);
   }
 
-  onClaseChange(d: DetalleInscripcion) {
+  onClaseChange(d: DetalleInscripcion, index: number) {
     const sigueValido = d.clase?.profesores.some(p => p._id === d.profesor?._id);
-    if (!sigueValido) {
-      d.profesor = undefined;
-    } 
+    if (!sigueValido) d.profesor = undefined;
+    if (index === 0) {
+      // cambió la clase principal: se reinicia todo lo que depende del plan
+      this.inscripcion.detalle.splice(1);
+      this.inscripcion.modalidad = undefined;
+      this.inscripcion.paquete = undefined;
+      d.cantidadClases = this.esOrdinaria ? 0 : 1;
+    }
   }
   ngOnInit():void{
     this.activatedRouter.params.subscribe(params => {
@@ -68,8 +78,7 @@ export class RegisterInscripcion {
 
   volver() {
     this.router.navigate(['/gestionInscripcion']);
-  }
-
+  } 
   registrarInscripcion(){
     const hoy = new Date();
     this.inscripcion.fechaPago = hoy;
@@ -77,9 +86,15 @@ export class RegisterInscripcion {
     // último día del mes de hoy, a las 23:59:59
     this.inscripcion.fechaVencimiento = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0, 23, 59, 59, 999);  
     //this.inscripcion.fechaVencimiento = new Date(2026, 11, 4, 23, 59, 59);
+    
+    const sinCupo = this.inscripcionService.claseSinCupo(this.inscripcion);
+      if (sinCupo) {
+      alert(`La clase ${sinCupo.disciplina} no tiene cupo disponible.`);
+      return;
+    }
     const validar = this.inscripcionService.addInscripcion(this.inscripcion);
-    if(!validar){
-      alert('Este alumno ya está inscripto.');
+    if (!validar) {
+      alert('No se pudo registrar: el alumno ya está inscripto o falta cupo.');
       return;
     }
     this.router.navigate(['/gestionInscripcion']);
@@ -100,4 +115,80 @@ export class RegisterInscripcion {
   compararPorId(a: any, b: any): boolean {
     return a && b ? a._id === b._id : a === b;
   }
+
+  readonly PAQUETES: Record<string, number[]> = {
+    Grupal: [8, 12, 16, 20, 24],
+    Particular: [4, 8, 12, 16],
+  };
+  // Clases obligatorias 
+  
+  OBLIGATORIAS = 8;
+  readonly BLOQUE = 4;
+  get principal(): DetalleInscripcion | undefined {
+    return this.inscripcion.detalle[0];
+  }
+  get plan(): string {
+    return this.principal?.clase?.plan ?? '';
+  }
+  get esOrdinaria(): boolean {
+    return this.principal?.clase?.tipo === 'Ordinaria';
+  }
+  get paquetesDisponibles(): number[] {
+   return this.PAQUETES[this.plan] ?? [];
+  }
+  get obligatorias(): number {
+    const p = this.inscripcion.paquete;
+    if (!p) return 0;
+    return Math.min(p, this.OBLIGATORIAS);
+  }
+  get asignadas(): number {
+    return this.inscripcion.detalle.reduce((s, d) => s + (Number(d.cantidadClases) || 0), 0);
+  }
+  get restantes(): number {
+    return (this.inscripcion.paquete ?? 0) - this.asignadas;
+  }
+  // Qué clases ofrece el select en cada fila
+  clasesDisponibles(index: number): Clases[] {
+    if (index === 0) return this.listaClases;
+    const usadas = this.inscripcion.detalle.filter((_, i) => i !== index).map(d => d.clase?._id);
+    return this.listaClases.filter(c =>c.tipo === 'Ordinaria' && c.plan === this.plan && !usadas.includes(c._id));
+  }
+
+  onModalidadChange() {
+    this.inscripcion.paquete = undefined;
+    this.inscripcion.detalle.splice(1);
+    if (this.principal) {
+      this.principal.cantidadClases = this.inscripcion.modalidad === 'Unitario' ? 1 : 0;
+    }
+  }
+  onPaqueteChange() {
+    this.inscripcion.detalle.splice(1);
+    if (this.principal) this.principal.cantidadClases = this.obligatorias;
+  }
+  get puedeAgregarClase(): boolean {
+    return this.inscripcion.modalidad === 'Paquete' && !!this.inscripcion.paquete && this.restantes >= this.BLOQUE;
+  }
+  get puedeGuardar(): boolean {
+    const i = this.inscripcion;
+    if (!i.alumno || !this.principal?.clase) return false;
+    if (i.detalle.some(d => d.clase && this.cupoLleno(d.clase))) return false;
+    if (!i.detalle.every(d => d.clase && d.profesor && d.cantidadClases >= 1)) return false;
+    if (!this.esOrdinaria) return true;
+    if (i.modalidad === 'Unitario') return i.detalle.length === 1 && this.principal.cantidadClases === 1;
+
+    if (i.modalidad === 'Paquete') {
+      if (!i.paquete || this.restantes !== 0) return false;
+      return i.detalle.slice(1).every(d => d.cantidadClases % this.BLOQUE === 0);
+    }
+    return false;
+  }
+  // Opciones de cantidad para una fila extra: 4, 8, 12... sin pasarse de lo que falta
+  opcionesCantidad(index: number): number[] {
+    const actual = Number(this.inscripcion.detalle[index]?.cantidadClases) || 0;
+    const maximo = this.restantes + actual;          // lo que puede tomar esta fila
+    const opciones: number[] = [];
+    for (let n = this.BLOQUE; n <= maximo; n += this.BLOQUE) opciones.push(n);
+    return opciones;
+  }
+  
 }

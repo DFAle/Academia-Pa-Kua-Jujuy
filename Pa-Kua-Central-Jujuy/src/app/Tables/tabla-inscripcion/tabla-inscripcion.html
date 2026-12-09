@@ -32,12 +32,14 @@
             <small class="gris">{{i.detalle[0]?.clase?.categoria}}</small>
           </td>
           <td><span class="badge badge-claro">{{ i.detalle[0]?.profesor?.nombre }} {{ i.detalle[0]?.profesor?.apellido }}</span></td>
-          <td><span class="badge badge-paquete">{{i.paquete}}</span></td>
+          <td>
+            <span class="badge badge-paquete" *ngIf="i.modalidad === 'Paquete'">{{ i.paquete }}</span>
+            <span class="badge badge-paquete" *ngIf="i.modalidad === 'Unitario'">Unitario</span>
+            <span class="gris" *ngIf="!i.modalidad">Extraordinaria</span>
+          </td>
           <td><span class="badge badge-paquete">{{i.inscripcionImporte}}</span></td>
            <td class="centro">
-            <span class="badge" [ngClass]="i.fichaMedica ? 'badge-si' : 'badge-no'">
-                {{ i.fichaMedica ? 'Presentada' : 'Pendiente' }}
-            </span>
+            <span class="badge" [ngClass]="i.fichaMedica ? 'badge-si' : 'badge-no'"> {{ i.fichaMedica ? 'Presentada' : 'Pendiente' }}</span>
            </td>
           <td><span class="badge badge-gris">{{i.formaPago}}</span></td>
           <td class="derecha">${{i.importe}}</td>
