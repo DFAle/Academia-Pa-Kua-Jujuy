@@ -48,9 +48,11 @@ export class RegisterProfesor {
     this.serviceProfesor.addProfesor(this.profesor);
     this.router.navigate(["/gestionprofesores"])
   }
-  cargarProfesor(id:string){
-    this.profesor = this.serviceProfesor.getProfesor(id)!;
-  }
+  cargarProfesor(id: string) {
+  const profesorOriginal = this.serviceProfesor.getProfesor(id)!;
+  this.profesor = { ...profesorOriginal }; // Creamos una copia con los tres puntos
+}
+  
   actualizarProfesor(){
     this.serviceProfesor.updateProfesor(this.profesor);
     this.router.navigate(["/gestionprofesores"])

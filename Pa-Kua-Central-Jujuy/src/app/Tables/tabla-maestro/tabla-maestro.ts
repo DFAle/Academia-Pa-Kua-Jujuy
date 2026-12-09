@@ -61,4 +61,18 @@ export class TablaProfesores {
   listarClases(){
     this.clases = this.serviceClases.getClases();
   }
+  alumnosTotalesPorProfes(profe: Profesor): number {
+    const idsUnicos = new Set<string>();
+    for (const clase of this.serviceClases.getClases()) {
+      const estaElProfe = clase.profesores.some(
+        (p: any) => p._id === (profe as any)._id || p.nombre === profe.nombre,
+      );
+      if (estaElProfe) {
+        for (const al of clase.alumnos) {
+          idsUnicos.add(al._id);
+        }
+      }
+    }
+    return idsUnicos.size;
+  }
 }
