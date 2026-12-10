@@ -33,6 +33,7 @@ export class InscripcionService {
   }
 
   addInscripcion(inscripcion: Inscripcion) :boolean{
+    if (this.claseIncompatible(inscripcion)) return false;  
     if (this.claseSinCupo(inscripcion)) return false;
     if (inscripcion.alumno && this.alumnoYaInscripto(inscripcion.alumno._id)) return false;
     
@@ -44,11 +45,13 @@ export class InscripcionService {
     return true;
   }
  
-  updateInscripcion(inscripcion:Inscripcion){
-    if (this.claseSinCupo(inscripcion)) return;
-    this.inscripcion = this.inscripcion.map( i => i._id === inscripcion._id ? inscripcion : i);
+  updateInscripcion(inscripcion: Inscripcion): boolean {
+    if (this.claseIncompatible(inscripcion)) return false;
+    if (this.claseSinCupo(inscripcion)) return false;
+    this.inscripcion = this.inscripcion.map(i => i._id === inscripcion._id ? inscripcion : i);
     this.recalcularAlumnosEnClases();
     this.actualizarEstadosAlumnos();
+    return true;
   }
 
   deleteInscripcion(_id:string){
@@ -130,5 +133,15 @@ export class InscripcionService {
   }
   claseSinCupo(inscripcion: Inscripcion): Clases | undefined {
     return inscripcion.detalle.map(d => d.clase).find(c => c && this.cupoLleno(c, inscripcion.alumno?._id));
+  }
+  // Un menor no puede ir a clases de Jóvenes y Adultos
+  claseCompatible(clase: Clases, alumno?: Alumno): boolean {
+    if (!alumno) return true;
+    const esDeAdultos = clase.categoria?.toLowerCase().includes('adulto') ?? false;
+    return alumno.esMenor ? !esDeAdultos : esDeAdultos;
+  }
+
+  claseIncompatible(inscripcion: Inscripcion): Clases | undefined {
+    return inscripcion.detalle.map(d => d.clase).find(c => c && !this.claseCompatible(c, inscripcion.alumno));
   }
 }

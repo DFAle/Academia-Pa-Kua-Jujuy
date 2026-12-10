@@ -19,9 +19,9 @@ export class RegisterAlumno {
   alumno!: Alumno;
   tutor!: Tutor;
   dniRepetido: boolean = false;
+  fechaTexto: string = '';   // lo que muestra el input de fecha ("2012-06-01")
   constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceAlumno: AlumnoService,) {
     this.alumno = new Alumno();
-    this.alumno.esMenor = false; // Inicializamos en false por defecto
     this.tutor = new Tutor();
   }
   ngOnInit(): void {
@@ -46,22 +46,24 @@ export class RegisterAlumno {
   agregarAlumno(): void {
     // Doble seguridad: si está repetido, frenamos la función acá
     if (this.dniRepetido) return;
-    // 1. Generamos un ID temporal (ya que estás trabajando con un array en memoria)
-    this.alumno._id = (this.serviceAlumno.getAlumnos().length + 1).toString();
 
-    // 2. Si aún no conectaste la columna derecha de pagos, le damos un estado por defecto para que no rompa la tabla
+    // 1. ID nuevo: el más alto que existe + 1 (no se repite aunque borres alumnos)
+    const maxId = this.serviceAlumno.getAlumnos().reduce((m, a) => Math.max(m, Number(a._id) || 0), 0);
+    this.alumno._id = String(maxId + 1);
+
+    // 2. Fecha como Date y edad calculada
+    this.alumno.fechaNacimiento = new Date(this.fechaTexto + 'T00:00:00');
+    this.alumno.edad = this.alumno.edadActual;
+
+    // 3. Estado por defecto hasta que esté conectada la parte de pagos
     if (!this.alumno.estaPago) {
       this.alumno.estaPago = new EstadoPago('Inactivo');
     }
 
-    // 3. Evaluamos si es menor de edad para vincular o limpiar el tutor
-    if (this.alumno.esMenor) {
-      this.alumno.tutor = this.tutor;
-    } else {
-      this.alumno.tutor = undefined;
-    }
+    // 4. Si es menor se guarda el tutor, si no se limpia
+    this.alumno.tutor = this.alumno.esMenor ? this.tutor : undefined;
 
-    // 4. Hacemos el push a través del servicio y volvemos a la tabla
+    // 5. Guardamos y volvemos a la tabla
     this.serviceAlumno.addAlumno(this.alumno);
     this.router.navigate(['/gestionAlumnos']);
   }
@@ -72,15 +74,14 @@ export class RegisterAlumno {
 
   cargarAlumno(id: string) {
     const alumnoOriginal = this.serviceAlumno.getAlumno(id);
-    this.alumno = { ...alumnoOriginal }; // Los tres puntos (...) crean una copia nueva
-    // Si ya tenía un tutor guardado, lo cargamos en el formulario (en copia también)
+    this.alumno = Object.assign(new Alumno(), alumnoOriginal);   // copia, pero con getters
+    this.fechaTexto = this.formatearFecha(this.alumno.fechaNacimiento);
     if (alumnoOriginal.tutor) {
       this.tutor = { ...alumnoOriginal.tutor };
     } else {
       this.tutor = new Tutor();
     }
-}
-
+  }
   actualizarAlumno() {
     // Vinculamos o limpiamos el tutor igual que al crear
     if (this.alumno.esMenor) {
@@ -88,8 +89,17 @@ export class RegisterAlumno {
     } else {
       this.alumno.tutor = undefined;
     }
-
+    this.alumno.edad = this.alumno.edadActual;
+    this.alumno.fechaNacimiento = new Date(this.fechaTexto + 'T00:00:00');
     this.serviceAlumno.updateAlumno(this.alumno);
     this.router.navigate(['/gestionAlumnos']);
+  }
+  private formatearFecha(f?: Date | string): string {
+    if (!f) return '';
+    if (typeof f === 'string') return f.substring(0, 10);
+    const d = new Date(f);
+    const mes = String(d.getMonth() + 1).padStart(2, '0');
+    const dia = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${mes}-${dia}`;
   }
 }
