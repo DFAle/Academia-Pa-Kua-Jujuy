@@ -3,13 +3,36 @@
   <h2 class="mb-4">Registrar Inscripción</h2>
   <form>
     <!-- Alumno -->
-    <div class="mb-3">
-      <label for="alumno" class="form-label">Alumno</label>
-      <select class="form-select" id="alumno" name="alumno" required [(ngModel)]="inscripcion.alumno"  [compareWith]="compararPorId" >
-        <option [ngValue]="undefined" disabled>Seleccioná un alumno</option>
-        <option *ngFor="let a of listaAlumnos" [ngValue]="a">{{ a.nombre }} {{ a.apellido }}</option>
-      </select>
+    <div class="mb-3 position-relative">
+      <label for="busquedaAlumno" class="form-label">Alumno</label>
+
+      <input type="text" class="form-control" id="busquedaAlumno" name="busquedaAlumno"autocomplete="off" placeholder="Buscá por nombre, apellido o DNI..."
+        [(ngModel)]="terminoBusquedaAlumno"
+        (input)="onBuscarAlumno()"
+        (focus)="mostrarLista = true"
+        (blur)="mostrarLista = false">
+
+      <ul class="list-group mt-1 border rounded"style="max-height: 200px; overflow-y: auto;"*ngIf="mostrarLista">
+        <li class="list-group-item list-group-item-action" style="cursor: pointer;"*ngFor="let a of alumnosFiltrados"(mousedown)="seleccionarAlumno(a)">
+          <strong>{{ a.nombre }} {{ a.apellido }}</strong>
+          <span class="text-muted"> - DNI {{ a.documento }}</span>
+          <span class="badge ms-2" [ngClass]="a.esMenor ? 'bg-info text-dark' : 'bg-secondary'">
+            {{ a.esMenor ? 'Niño' : 'Joven/Adulto' }}
+          </span>
+        </li>
+        <li class="list-group-item text-danger" *ngIf="alumnosFiltrados.length === 0">
+          No se encontraron alumnos.
+        </li>
+      </ul>
+
+      <div class="form-text" *ngIf="inscripcion.alumno">{{ inscripcion.alumno.esMenor? 'Es menor de edad: solo puede inscribirse a clases de Niños.'
+            : 'Es mayor de edad: solo puede inscribirse a clases de Jóvenes y Adultos.' }}
+      </div>
+      <div class="form-text" *ngIf="!inscripcion.alumno">
+        Elegí un alumno de la lista para poder seleccionar su clase.
+      </div>
     </div>
+
     <div class="bloque-gris mb-3">
     <h6 class="fw-bold mb-3">Clases del alumno</h6>
 
@@ -22,7 +45,7 @@
 
       <div class="col-md-6">
         <label class="form-label">Clase</label>
-        <select class="form-select" [name]="'clase' + i" [(ngModel)]="d.clase"(ngModelChange)="onClaseChange(d, i)">
+        <select class="form-select" [name]="'clase' + i" [(ngModel)]="d.clase"(ngModelChange)="onClaseChange(d, i)" [disabled]="!inscripcion.alumno" >
           <option [ngValue]="undefined" disabled>Seleccione una clase</option>
           <option *ngFor="let c of clasesDisponibles(i)" [ngValue]="c" [disabled]="cupoLleno(c)">
             {{ c.disciplina }} - {{ c.categoria }} ({{ c.alumnos.length }}/{{ c.cupoMaximo }}){{ cupoLleno(c) ? ' - COMPLETA' : '' }}

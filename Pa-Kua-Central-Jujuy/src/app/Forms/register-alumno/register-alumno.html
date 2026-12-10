@@ -107,32 +107,26 @@
             <!-- Fecha de nacimiento -->
             <div class="col-md-5">
               <div class="form-floating">
-                <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento" placeholder="Fecha de nacimiento" [(ngModel)]="alumno.fechaNacimiento" #fechaNac="ngModel" required [class.is-invalid]="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)" [class.is-valid]="fechaNac.valid && (fechaNac.dirty || fechaNac.touched)" />
+                <input type="date" class="form-control" id="fechaNacimiento" name="fechaNacimiento"
+                  placeholder="Fecha de nacimiento"
+                  [(ngModel)]="fechaTexto"
+                  (ngModelChange)="alumno.fechaNacimiento = $event"
+                  #fechaNac="ngModel" required
+                  [class.is-invalid]="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)"
+                  [class.is-valid]="fechaNac.valid && (fechaNac.dirty || fechaNac.touched)" />
                 <label for="fechaNacimiento">Fecha de nacimiento *</label>
               </div>
-              <div
-                class="text-danger small mt-1"
-                *ngIf="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)"
-              >
+              <div class="text-danger small mt-1" *ngIf="fechaNac.invalid && (fechaNac.dirty || fechaNac.touched)" >
                 <span *ngIf="fechaNac.errors?.['required']">Seleccioná una fecha válida.</span>
               </div>
             </div>
 
-            <!-- Edad -->
+          <!-- Edad (se calcula sola) -->
             <div class="col-md-3">
               <div class="form-floating">
-                <input type="number" class="form-control" id="edad" name="edad" placeholder="Edad" [(ngModel)]="alumno.edad" #edad="ngModel" required min="3" max="110"
-                  [class.is-invalid]="edad.invalid && (edad.dirty || edad.touched)" [class.is-valid]="edad.valid && (edad.dirty || edad.touched)" />
-                <label for="edad">Edad *</label>
-              </div>
-              <div
-                class="text-danger small mt-1"
-                *ngIf="edad.invalid && (edad.dirty || edad.touched)"
-              >
-                <span *ngIf="edad.errors?.['required']">Obligatoria.</span>
-                <span *ngIf="edad.errors?.['min'] || edad.errors?.['max']"
-                  >Entre 3 y 110 años.</span
-                >
+                <input type="text" class="form-control" id="edad" placeholder="Edad" readonly
+                      [value]="alumno.fechaNacimiento ? alumno.edadActual + ' años' : ''" />
+                <label for="edad">Edad</label>
               </div>
             </div>
           </div>
@@ -244,16 +238,15 @@
           </div>
 
           <!-- INTERRUPTOR menor de edad (NO mover de lugar para conservar tu CSS ~) -->
-          <input type="checkbox" class="menor-check" id="esMenor" name="esMenor" [(ngModel)]="alumno.esMenor" />
+          <input type="checkbox" class="menor-check" id="esMenor" [checked]="alumno.esMenor" disabled />
           <label class="menor-switch mt-3" for="esMenor">
             <span class="menor-icono"><i class="bi bi-emoji-smile"></i></span>
             <span class="menor-texto">
               <strong>El alumno es menor de edad</strong>
-              <small>Vamos a pedir los datos de un tutor responsable</small>
+              <small>Se calcula solo con la fecha de nacimiento. Si es menor, pedimos los datos de un tutor</small>
             </span>
             <span class="menor-track"><span class="menor-thumb"></span></span>
           </label>
-
           <!-- ================= TUTOR (Obligatorio solo si alumno.esMenor es true) ================= -->
           <div class="tutor-panel">
             <div class="row g-3 pb-2">
