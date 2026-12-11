@@ -1,6 +1,6 @@
 <div class="container-fluid pf-wrap clases-wrap mt-5">
   <!-- ENCABEZADO -->
-  <div class="pf-head">
+  <div class="pf-head mb-4">
     <div>
       <div class="pf-migas">
         SEDE CENTRAL JUJUY
@@ -17,114 +17,116 @@
     </div>
 
     <div class="pf-acciones">
-      <button type="button" class="pf-btn-main" (click)="registrarClase()"> + Registrar Clase </button>
+      <button type="button" class="pf-btn-main" (click)="registrarClase()">
+        <i class="bi bi-plus-lg me-1"></i> Registrar Clase
+      </button>
     </div>
   </div>
-  <!-- PANEL DE TABLA -->
-  <div class="pf-panel">
-    <div class="pf-panel-head">
-      <div class="d-flex align-items-center gap-3">
-        <span class="pf-icono ico-neg"><i class="bi bi-person-badge"></i></span>
-        <div>
-          <h2 class="pf-panel-titulo">Listado de clases</h2>
 
+  <!-- GRILLA DE CARDS -->
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-xl-4" *ngFor="let c of clases">
+      <article class="clase-card" [class.inactiva]="!c.estado">
+        <!-- Franja superior decorativa -->
+        <div class="clase-card-banner">
+          <div class="d-flex align-items-center gap-2">
+            <span class="clase-tag-plan">{{ c.plan }}</span>
+            <span class="pf-estado" [ngClass]="c.estado ? 'clase-activa' : 'clase-inactiva'">
+              <i class="bi" [ngClass]="c.estado ? 'bi-circle-fill' : 'bi-circle'"></i>
+              {{ c.estado ? 'Activa' : 'Inactiva' }}
+            </span>
+          </div>
+
+          <span class="clase-turnos-pill">
+            <i class="bi bi-calendar3"></i>
+            {{ c.cronograma.length }} {{ c.cronograma.length === 1 ? 'turno' : 'turnos' }}
+          </span>
         </div>
-      </div>
-    </div>
 
-    <!-- Barra de herramientas -->
-    <div class="pf-tools">
-      <div class="pf-buscar">
-        <i class="bi bi-search"></i>
-        <input type="text" placeholder="Buscar por disciplina, categoría o profesor...">
-      </div>
-    </div>
+        <!-- Cabecera: Título + Cupo Total -->
+        <div class="clase-card-head">
+          <div class="d-flex align-items-start gap-3">
+            <div class="clase-disc-ico">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <div>
+              <h3 class="clase-card-titulo">{{ c.disciplina }}</h3>
+              <span class="clase-card-cat">{{ c.categoria }}</span>
+            </div>
+          </div>
 
-    <!-- TABLA -->
-    <div class="table-responsive">
-      <table class="table table-bordered pf-tabla align-middle">
-        <thead>
-          <tr>
-            <th class="text-center">ID</th>
-            <th>DISCIPLINA / CATEGORÍA</th>
-            <th>HORARIOS</th>
-            <th class="text-center">CUPO</th>
-            <th class="text-center">PLAN</th>
-            <th>MAESTROS</th>
-            <th class="text-center">ESTADO</th>
-            <th class="text-center">ACCIONES</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let c of clases; let i = index">
-            <td class="text-center"> <span class="pf-id">#{{ i + 1 }}</span> </td>
-            <td>
-              <div class="pf-nombre">
-                {{ c.disciplina }}
-              </div>
-              <small class="text-muted">
-                {{ c.categoria }}
-              </small>
-            </td>
-            <td>
-              <div class="clases-horarios">
-                <span *ngFor="let h of c.cronograma" class="clase-horario">
-                  <strong>{{ h.dia }}:</strong>
-                  {{ h.horaInicio }} - {{ h.horaFin }}
-                  <span
-                    class="horario-cupo"
-                    [class.lleno]="(h.inscriptos || 0) >= h.cupoPorHorario"
-                  >
-                    {{ h.inscriptos || 0 }}/{{ h.cupoPorHorario }}
-                  </span>
-                </span>
-              </div>
-            </td>
-            <td class="text-center">
-              <span class="pf-alumnos">
-                {{ getInscriptosTotales(c) }} / {{ getCupoTotal(c) }}
+          <div class="clase-cupo-box" title="Inscriptos / Cupo Total">
+            <span class="clase-cupo-label">CUPO TOTAL</span>
+            <div class="clase-cupo-num">
+              <span>{{ getInscriptosTotales(c) }}</span>
+              <small>/ {{ getCupoTotal(c) }}</small>
+            </div>
+            <div class="clase-cupo-bar">
+              <span
+                [style.width.%]="
+                  getCupoTotal(c) > 0 ? (getInscriptosTotales(c) / getCupoTotal(c)) * 100 : 0
+                "
+              ></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maestro a cargo -->
+        <div class="clase-card-profe">
+          <div class="clase-profe-avatar" *ngIf="c.profesores.length > 0">
+            {{ c.profesores[0].nombre.charAt(0) }}{{ c.profesores[0].apellido.charAt(0) }}
+          </div>
+          <div class="clase-profe-info">
+            <span class="clase-profe-rol">Maestro a cargo</span>
+            <strong class="clase-profe-nombre">
+              <span *ngFor="let p of c.profesores; let last = last">
+                {{ p.nombre }} {{ p.apellido }}{{ !last ? ' · ' : '' }}
               </span>
-            </td>
-            
-            <!-- PLAN -->
-            <td class="text-center">
-              <span class="pf-esp">
-                {{ c.plan }}
-              </span>
-            </td>
+            </strong>
+          </div>
+        </div>
 
-            <!-- PROFESORES -->
-            <td>
-              <div *ngFor="let p of c.profesores" class="pf-nombre">
-                {{ p.nombre }} {{p.apellido}}
+        <!-- Grilla de Horarios -->
+        <div class="clase-card-body">
+          <div class="clase-sec-head">
+            <span class="clase-sec-label">CRONOGRAMA SEMANAL</span>
+            <span class="clase-sec-hint">Cupo por turno</span>
+          </div>
+
+          <div class="clases-horarios">
+            <div *ngFor="let h of c.cronograma" class="clase-horario">
+              <div class="clase-horario-data">
+                <strong class="clase-horario-dia">{{ h.dia }}</strong>
+                <span class="clase-horario-hora">{{ h.horaInicio }} – {{ h.horaFin }}</span>
               </div>
-            </td>
-
-            <!-- ESTADO -->
-            <td class="text-center">
-              <span class="pf-estado" [ngClass]="c.estado ? 'clase-activa' : 'clase-inactiva'">
-                <i class="bi" [ngClass]="c.estado ? 'bi-circle-fill' : 'bi-circle'">
-                </i>
-                {{ c.estado ? 'Activa' : 'Inactiva' }}
+              <span
+                class="horario-cupo"
+                [class.lleno]="(h.inscriptos || 0) >= h.cupoPorHorario"
+              >
+                {{ h.inscriptos || 0 }}/{{ h.cupoPorHorario }}
               </span>
-            </td>
+            </div>
+          </div>
+        </div>
 
-            <!-- ACCIONES -->
-            <td class="text-center text-nowrap">
-              <button type="button" class="btn btn-sm btn-warning me-1" (click)="modificiarClase(c._id)">
-                Editar
-              </button>
-
-              <button type="button" class="btn btn-sm btn-danger" (click)="eliminarClase(c._id)">
-                Eliminar
-              </button>
-            </td>
-
-          </tr>
-
-        </tbody>
-      </table>
-
+        <!-- Pie con Acciones -->
+        <div class="clase-card-foot">
+          <button
+            type="button"
+            class="clase-btn-foot editar"
+            (click)="modificiarClase(c._id)"
+          >
+            <i class="bi bi-pencil-square"></i> Editar
+          </button>
+          <button
+            type="button"
+            class="clase-btn-foot eliminar"
+            (click)="eliminarClase(c._id)"
+          >
+            <i class="bi bi-trash3"></i> Eliminar
+          </button>
+        </div>
+      </article>
     </div>
   </div>
 </div>

@@ -1,82 +1,146 @@
-<br /><br /><br />
-<div class="container reg-wrap">
-  <div class="reg-card">
-    <!-- Panel lateral -->
-    <aside class="reg-side">
-      <div class="side-contenido">
-        <div class="side-logo">
-          <img src="logo-pakua.png" alt="Pa-Kua Liga Internacional Central Jujuy" />
-        </div>
-        <span class="side-etiqueta"><i class="bi bi-person-plus-fill me-1"></i>Nuevo ingreso</span>
-        <h2 class="side-titulo">Registrar<br />Profesor</h2>
-        <p class="side-texto">
-          Sumá un nuevo maestro al plantel docente de la academia y asignale la clase que va a dar.
-        </p>
-
-        <ul class="side-pasos">
-          <li>
-            <span><i class="bi bi-person"></i></span> Datos personales y foto
-          </li>
-          <li>
-            <span><i class="bi bi-envelope"></i></span> Contacto
-          </li>
-          <li>
-            <span><i class="bi bi-award"></i></span> Graduación
-          </li>
-          <li>
-            <span><i class="bi bi-diagram-3"></i></span> Clase a cargo
-          </li>
-        </ul>
+<div class="container-fluid fp-wrap">
+  <!-- ENCABEZADO -->
+  <header class="fp-head">
+    <div>
+      <div class="fp-migas">
+        <span>SEDE CENTRAL JUJUY</span>
+        <i class="bi bi-chevron-right"></i>
+        <span>GESTIÓN DE MAESTROS</span>
+        <i class="bi bi-chevron-right"></i>
+        <strong>{{ accion === 'update' ? 'EDITAR MAESTRO' : 'NUEVO INGRESO' }}</strong>
       </div>
 
-      <div class="side-pie">Método Pa-Kua · Gestión de academia</div>
-    </aside>
+      <h1 class="fp-titulo">
+        {{ accion === 'update' ? 'Editar Maestro' : 'Registrar Nuevo Maestro' }}
+      </h1>
+      <p class="fp-sub">
+        Completá la ficha del instructor para sumarlo al plantel docente de la academia.
+      </p>
+    </div>
 
-    <!-- Formulario -->
-    <form class="reg-form" #formProfesor="ngForm" novalidate>
-      <h5 class="form-grupo"><i class="bi bi-person-vcard"></i> Datos personales</h5>
-      <div class="row g-3 mb-4">
-        <!-- Foto -->
-        <div class="col-md-4 d-flex flex-column">
-          <div class="foto-wrap">
-            <input
-              type="file"
-              class="foto-input"
-              id="foto"
-              accept="image/png, image/jpeg"
-              name="foto"
-              [required]="accion == 'new'"
-              (change)="(0)"
-              #fotoInput
-            />
-            <label class="foto-drop" for="foto">
-              <span class="foto-icono"><i class="bi bi-camera-fill"></i></span>
+    <div>
+      <button type="button" class="fp-btn-sec" (click)="volver()">
+        <i class="bi bi-arrow-left me-1"></i> Volver al listado
+      </button>
+    </div>
+  </header>
 
-              <span class="foto-vacio">
-                <strong>Subir foto</strong>
-                <small>JPG o PNG</small>
-              </span>
-
-              <span class="foto-listo">
-                <strong><i class="bi bi-check-circle-fill me-1"></i>Foto cargada</strong>
-                <small>Tocá para cambiarla</small>
-              </span>
-            </label>
-            <div class="msj-error">La foto es obligatoria</div>
+  <form #formProfesor="ngForm" novalidate>
+    <div class="row g-4 align-items-start">
+      <!-- COLUMNA IZQUIERDA: FOTO Y PERFIL MARCIAL -->
+      <div class="col-12 col-lg-4">
+        <!-- Card Foto de Perfil -->
+        <section class="fp-card mb-4">
+          <div class="fp-card-head">
+            <span class="fp-ico"><i class="bi bi-camera-fill"></i></span>
+            <div>
+              <h2 class="fp-card-titulo">Foto del Maestro</h2>
+              <p class="fp-card-sub">Imagen de identificación (JPG o PNG)</p>
+            </div>
           </div>
-        </div>
 
-        <!-- Datos -->
-        <div class="col-md-8">
-          <div class="row g-3">
-            <!-- Nombre -->
-            <div class="col-md-6">
-              <div class="form-floating">
+          <div class="fp-card-body text-center">
+            <div class="fp-foto-box">
+              <input
+                type="file"
+                class="fp-foto-input"
+                id="foto"
+                accept="image/png, image/jpeg"
+                name="foto"
+                [required]="accion == 'new'"
+                (change)="onFileSelected($event)"
+                #fotoInput
+              />
+
+              <label
+                class="fp-foto-drop"
+                for="foto"
+                [class.con-foto]="fotoPreview"
+                [class.invalido]="accion == 'new' && fotoInput.validity.valueMissing"
+              >
+                <img *ngIf="fotoPreview" [src]="fotoPreview" alt="Vista previa" class="fp-foto-img" />
+
+                <div class="fp-foto-overlay" *ngIf="!fotoPreview">
+                  <span class="fp-foto-circulo"><i class="bi bi-cloud-arrow-up-fill"></i></span>
+                  <strong>Subir fotografía</strong>
+                  <small>Hacé clic para seleccionar archivo</small>
+                </div>
+
+                <div class="fp-foto-badge" *ngIf="fotoPreview">
+                  <i class="bi bi-pencil-fill me-1"></i> Cambiar foto
+                </div>
+              </label>
+            </div>
+
+            <div
+              class="fp-error justify-content-center mt-2"
+              *ngIf="accion == 'new' && !fotoPreview"
+            >
+              <i class="bi bi-info-circle"></i> La foto es obligatoria para nuevos ingresos
+            </div>
+          </div>
+        </section>
+
+        <!-- Card Perfil Marcial -->
+        <section class="fp-card">
+          <div class="fp-card-head">
+            <span class="fp-ico"><i class="bi bi-award-fill"></i></span>
+            <div>
+              <h2 class="fp-card-titulo">Perfil Marcial</h2>
+              <p class="fp-card-sub">Jerarquía y titulación Pa-Kua</p>
+            </div>
+          </div>
+
+          <div class="fp-card-body">
+            <label for="graduacion" class="fp-label">Graduación / Rango</label>
+            <input
+              type="text"
+              class="fp-input"
+              id="graduacion"
+              placeholder="Ej: Cinturón negro 3° Dan / Profesor de Pa-Kua"
+              [(ngModel)]="profesor.graduacion"
+              name="graduacion"
+              required
+              minlength="3"
+              maxlength="60"
+              #graduacionInput="ngModel"
+              [class.is-invalid]="
+                graduacionInput.invalid && (graduacionInput.dirty || graduacionInput.touched)
+              "
+            />
+            <div
+              class="fp-error"
+              *ngIf="graduacionInput.invalid && (graduacionInput.dirty || graduacionInput.touched)"
+            >
+              <span *ngIf="graduacionInput.errors?.['required']">La graduación es requerida</span>
+              <span *ngIf="graduacionInput.errors?.['minlength']">Debe tener al menos 3 caracteres</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- COLUMNA DERECHA: DATOS PERSONALES + CONTACTO + ACCIONES -->
+      <div class="col-12 col-lg-8">
+        <!-- Card Datos Personales -->
+        <section class="fp-card mb-4">
+          <div class="fp-card-head">
+            <span class="fp-ico"><i class="bi bi-person-vcard-fill"></i></span>
+            <div>
+              <h2 class="fp-card-titulo">Datos Personales</h2>
+              <p class="fp-card-sub">Nombre completo, edad y documento de identidad</p>
+            </div>
+          </div>
+
+          <div class="fp-card-body">
+            <div class="row g-3">
+              <!-- Nombre -->
+              <div class="col-12 col-md-6">
+                <label for="nombre" class="fp-label">Nombre</label>
                 <input
                   type="text"
-                  class="form-control"
+                  class="fp-input"
                   id="nombre"
-                  placeholder="Nombre"
+                  placeholder="Ingresá el nombre"
                   [(ngModel)]="profesor.nombre"
                   name="nombre"
                   required
@@ -88,25 +152,24 @@
                     nombreInput.invalid && (nombreInput.dirty || nombreInput.touched)
                   "
                 />
-                <label for="nombre">Nombre</label>
-                <div class="invalid-feedback">
-                  <div *ngIf="nombreInput.errors?.['required']">El nombre es requerido</div>
-                  <div *ngIf="nombreInput.errors?.['minlength']">
-                    Debe tener al menos 2 caracteres
-                  </div>
-                  <div *ngIf="nombreInput.errors?.['pattern']">Solo puede contener letras</div>
+                <div
+                  class="fp-error"
+                  *ngIf="nombreInput.invalid && (nombreInput.dirty || nombreInput.touched)"
+                >
+                  <span *ngIf="nombreInput.errors?.['required']">El nombre es requerido</span>
+                  <span *ngIf="nombreInput.errors?.['minlength']">Debe tener al menos 2 caracteres</span>
+                  <span *ngIf="nombreInput.errors?.['pattern']">Solo puede contener letras</span>
                 </div>
               </div>
-            </div>
 
-            <!-- Apellido -->
-            <div class="col-md-6">
-              <div class="form-floating">
+              <!-- Apellido -->
+              <div class="col-12 col-md-6">
+                <label for="apellido" class="fp-label">Apellido</label>
                 <input
                   type="text"
-                  class="form-control"
+                  class="fp-input"
                   id="apellido"
-                  placeholder="Apellido"
+                  placeholder="Ingresá el apellido"
                   [(ngModel)]="profesor.apellido"
                   name="apellido"
                   required
@@ -118,26 +181,25 @@
                     apellidoInput.invalid && (apellidoInput.dirty || apellidoInput.touched)
                   "
                 />
-                <label for="apellido">Apellido</label>
-                <div class="invalid-feedback">
-                  <div *ngIf="apellidoInput.errors?.['required']">El apellido es requerido</div>
-                  <div *ngIf="apellidoInput.errors?.['minlength']">
-                    Debe tener al menos 2 caracteres
-                  </div>
-                  <div *ngIf="apellidoInput.errors?.['pattern']">Solo puede contener letras</div>
+                <div
+                  class="fp-error"
+                  *ngIf="apellidoInput.invalid && (apellidoInput.dirty || apellidoInput.touched)"
+                >
+                  <span *ngIf="apellidoInput.errors?.['required']">El apellido es requerido</span>
+                  <span *ngIf="apellidoInput.errors?.['minlength']">Debe tener al menos 2 caracteres</span>
+                  <span *ngIf="apellidoInput.errors?.['pattern']">Solo puede contener letras</span>
                 </div>
               </div>
-            </div>
 
-            <!-- Edad -->
-            <div class="col-md-4">
-              <div class="form-floating">
+              <!-- Edad -->
+              <div class="col-12 col-md-4">
+                <label for="edad" class="fp-label">Edad</label>
                 <input
                   type="number"
                   inputmode="numeric"
-                  class="form-control"
+                  class="fp-input"
                   id="edad"
-                  placeholder="Edad"
+                  placeholder="Ej: 28"
                   [(ngModel)]="profesor.edad"
                   name="edad"
                   required
@@ -146,25 +208,25 @@
                   #edadInput="ngModel"
                   [class.is-invalid]="edadInput.invalid && (edadInput.dirty || edadInput.touched)"
                 />
-                <label for="edad">Edad</label>
-                <div class="invalid-feedback">
-                  <div *ngIf="edadInput.errors?.['required']">La edad es requerida</div>
-                  <div *ngIf="edadInput.errors?.['min']">Debe tener al menos 18 años</div>
-                  <div *ngIf="edadInput.errors?.['max']">La edad máxima es 100</div>
+                <div
+                  class="fp-error"
+                  *ngIf="edadInput.invalid && (edadInput.dirty || edadInput.touched)"
+                >
+                  <span *ngIf="edadInput.errors?.['required']">La edad es requerida</span>
+                  <span *ngIf="edadInput.errors?.['min']">Debe tener al menos 18 años</span>
+                  <span *ngIf="edadInput.errors?.['max']">La edad máxima es 100</span>
                 </div>
               </div>
-            </div>
 
-            <!-- Documento -->
-            <!-- Documento -->
-            <div class="col-md-8">
-              <div class="form-floating">
+              <!-- Documento -->
+              <div class="col-12 col-md-8">
+                <label for="documento" class="fp-label">Documento (sin puntos)</label>
                 <input
                   type="text"
                   inputmode="numeric"
-                  class="form-control"
+                  class="fp-input"
                   id="documento"
-                  placeholder="Documento"
+                  placeholder="Ej: 38456123"
                   [(ngModel)]="profesor.documento"
                   name="documento"
                   (input)="verificarDni()"
@@ -176,124 +238,126 @@
                     dniRepetido
                   "
                 />
-                <label for="documento">Documento (sin puntos)</label>
-                <div class="invalid-feedback">
-                  <div *ngIf="documentoInput.errors?.['required']">El documento es requerido</div>
-                  <div *ngIf="documentoInput.errors?.['pattern']">
+                <div
+                  class="fp-error"
+                  *ngIf="
+                    (documentoInput.invalid && (documentoInput.dirty || documentoInput.touched)) ||
+                    dniRepetido
+                  "
+                >
+                  <span *ngIf="documentoInput.errors?.['required']">El documento es requerido</span>
+                  <span *ngIf="documentoInput.errors?.['pattern']">
                     Solo números, entre 7 y 8 dígitos
-                  </div>
-                  <div *ngIf="dniRepetido">Este DNI ya está registrado en otro maestro</div>
+                  </span>
+                  <span *ngIf="dniRepetido">Este DNI ya está registrado en otro maestro</span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <h5 class="form-grupo"><i class="bi bi-chat-dots"></i> Contacto</h5>
-      <div class="row g-3 mb-4">
-        <!-- Teléfono -->
-        <div class="col-md-5">
-          <div class="form-floating">
-            <input
-              type="tel"
-              class="form-control"
-              id="telefono"
-              placeholder="Teléfono"
-              [(ngModel)]="profesor.celular"
-              name="telefono"
-              required
-              pattern="^[0-9]{10,13}$"
-              #telefonoInput="ngModel"
-              [class.is-invalid]="
-                telefonoInput.invalid && (telefonoInput.dirty || telefonoInput.touched)
-              "
-            />
-            <label for="telefono">Teléfono</label>
-            <div class="invalid-feedback">
-              <div *ngIf="telefonoInput.errors?.['required']">El teléfono es requerido</div>
-              <div *ngIf="telefonoInput.errors?.['pattern']">
-                Solo números, entre 10 y 13 dígitos
+        <!-- Card Contacto + Pie de Acción -->
+        <section class="fp-card">
+          <div class="fp-card-head">
+            <span class="fp-ico"><i class="bi bi-chat-dots-fill"></i></span>
+            <div>
+              <h2 class="fp-card-titulo">Información de Contacto</h2>
+              <p class="fp-card-sub">Medios de comunicación directa con el instructor</p>
+            </div>
+          </div>
+
+          <div class="fp-card-body">
+            <div class="row g-3">
+              <!-- Teléfono -->
+              <div class="col-12 col-md-5">
+                <label for="telefono" class="fp-label">Teléfono / Celular</label>
+                <div class="fp-input-ico">
+                  <i class="bi bi-telephone"></i>
+                  <input
+                    type="tel"
+                    class="fp-input"
+                    id="telefono"
+                    placeholder="Ej: 3884123456"
+                    [(ngModel)]="profesor.celular"
+                    name="telefono"
+                    required
+                    pattern="^[0-9]{10,13}$"
+                    #telefonoInput="ngModel"
+                    [class.is-invalid]="
+                      telefonoInput.invalid && (telefonoInput.dirty || telefonoInput.touched)
+                    "
+                  />
+                </div>
+                <div
+                  class="fp-error"
+                  *ngIf="telefonoInput.invalid && (telefonoInput.dirty || telefonoInput.touched)"
+                >
+                  <span *ngIf="telefonoInput.errors?.['required']">El teléfono es requerido</span>
+                  <span *ngIf="telefonoInput.errors?.['pattern']">
+                    Solo números, entre 10 y 13 dígitos
+                  </span>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-12 col-md-7">
+                <label for="email" class="fp-label">Correo Electrónico</label>
+                <div class="fp-input-ico">
+                  <i class="bi bi-envelope"></i>
+                  <input
+                    type="email"
+                    class="fp-input"
+                    id="email"
+                    placeholder="Ej: maestro@pakua.com"
+                    [(ngModel)]="profesor.email"
+                    name="email"
+                    required
+                    email
+                    #emailInput="ngModel"
+                    [class.is-invalid]="
+                      emailInput.invalid && (emailInput.dirty || emailInput.touched)
+                    "
+                  />
+                </div>
+                <div
+                  class="fp-error"
+                  *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)"
+                >
+                  <span *ngIf="emailInput.errors?.['required']">El email es requerido</span>
+                  <span *ngIf="emailInput.errors?.['email']">
+                    Ingresá un email válido (ej: nombre@correo.com)
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Email -->
-        <div class="col-md-7">
-          <div class="form-floating">
-            <input
-              type="email"
-              class="form-control"
-              id="email"
-              placeholder="Email"
-              [(ngModel)]="profesor.email"
-              name="email"
-              required
-              email
-              #emailInput="ngModel"
-              [class.is-invalid]="emailInput.invalid && (emailInput.dirty || emailInput.touched)"
-            />
-            <label for="email">Email</label>
-            <div class="invalid-feedback">
-              <div *ngIf="emailInput.errors?.['required']">El email es requerido</div>
-              <div *ngIf="emailInput.errors?.['email']">
-                Ingresá un email válido (ej: nombre@correo.com)
-              </div>
-            </div>
+          <!-- Botones -->
+          <div class="fp-card-foot">
+            <button type="button" class="fp-btn-sec" (click)="volver()">Cancelar</button>
+
+            <button
+              *ngIf="accion == 'update'"
+              type="button"
+              class="fp-btn-main"
+              [disabled]="formProfesor.invalid || dniRepetido"
+              (click)="actualizarProfesor()"
+            >
+              <i class="bi bi-check2-circle me-1"></i> Guardar Cambios
+            </button>
+
+            <button
+              *ngIf="accion == 'new'"
+              type="button"
+              class="fp-btn-main"
+              [disabled]="formProfesor.invalid || !fotoInput.validity.valid || dniRepetido"
+              (click)="agregarProfesor()"
+            >
+              <i class="bi bi-check2-circle me-1"></i> Guardar Maestro
+            </button>
           </div>
-        </div>
+        </section>
       </div>
-
-      <h5 class="form-grupo"><i class="bi bi-award"></i> Perfil marcial</h5>
-      <div class="form-floating mb-4">
-        <input
-          type="text"
-          class="form-control"
-          id="graduacion"
-          placeholder="Graduación"
-          [(ngModel)]="profesor.graduacion"
-          name="graduacion"
-          required
-          minlength="3"
-          maxlength="60"
-          #graduacionInput="ngModel"
-          [class.is-invalid]="
-            graduacionInput.invalid && (graduacionInput.dirty || graduacionInput.touched)
-          "
-        />
-        <label for="graduacion">Graduación (ej: Cinturón negro 3° Dan)</label>
-        <div class="invalid-feedback">
-          <div *ngIf="graduacionInput.errors?.['required']">La graduación es requerida</div>
-          <div *ngIf="graduacionInput.errors?.['minlength']">Debe tener al menos 3 caracteres</div>
-        </div>
-      </div>
-
-      <!-- Botones -->
-      <div class="reg-acciones">
-        <button type="button" class="btn btn-cancelar" (click)="volver()">Cancelar</button>
-
-        <button
-          *ngIf="accion == 'update'"
-          type="button"
-          class="btn btn-registrar"
-          [disabled]="formProfesor.invalid || dniRepetido"
-          (click)="actualizarProfesor()"
-        >
-          Actualizar
-        </button>
-
-        <button
-          *ngIf="accion == 'new'"
-          type="button"
-          class="btn btn-registrar"
-          [disabled]="formProfesor.invalid || !fotoInput.validity.valid || dniRepetido"
-          (click)="agregarProfesor()"
-        >
-          Guardar profesor <i class="bi bi-arrow-right ms-1"></i>
-        </button>
-      </div>
-    </form>
-  </div>
+    </div>
+  </form>
 </div>
-<br />
