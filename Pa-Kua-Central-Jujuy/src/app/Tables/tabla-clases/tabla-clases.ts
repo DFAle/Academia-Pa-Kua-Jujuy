@@ -3,8 +3,6 @@ import { Clases } from '../../models/clases/clases';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { ProfesorService } from '../../services/MaestroService/maestro-service';
-
 
 @Component({
   selector: 'app-tabla-clases',
@@ -13,30 +11,28 @@ import { ProfesorService } from '../../services/MaestroService/maestro-service';
   styleUrl: './tabla-clases.css',
 })
 export class TablaClases {
-  clases!: Array<Clases>;
-  
-  constructor(private serviceClases: ClasesServices, private router:Router,private profesorService: ProfesorService) {
-    this.clases = new Array<Clases>();  
+  clases: Array<Clases> = [];
+
+  constructor(private serviceClases: ClasesServices, private router: Router) {
     this.listarClases();
-  //  this.iniciarVariable();
   }
-  iniciarVariable() {
-    this.clases = new Array<Clases>();
-  } 
-  listarClases() {
+
+  listarClases(): void {
     this.clases = this.serviceClases.getClases();
-    console.log(this.clases);
   }
-  registrarClase(){
-    this.router.navigate(['registrarClases',"0"]); 
+
+  registrarClase(): void {
+    this.router.navigate(['registrarClases', '0']);
   }
-  modificiarClase(id: string){
-    this.router.navigate(['registrarClases',id]);   
+
+  modificiarClase(id: string): void {
+    this.router.navigate(['registrarClases', id]);
   }
-  eliminarClase(id: string): void{
+
+  eliminarClase(id: string): void {
     this.serviceClases.deleteClase(id);
-    console.log(this.clases);
   }
+
   getCupoTotal(clase: Clases): number {
     if (!clase.cronograma || clase.cronograma.length === 0) {
       return clase.cupoMaximo || 0;
@@ -56,5 +52,4 @@ export class TablaClases {
     }
     return clase.alumnos?.length || 0;
   }
-
 }

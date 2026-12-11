@@ -15,6 +15,7 @@ export class RegisterProfesor {
   accion:string="new";
   profesor:Profesor;
   dniRepetido: boolean = false;
+  fotoPreview: string | ArrayBuffer | null = null;
   constructor(private router: Router,private activatedRouter:ActivatedRoute,private serviceProfesor:ProfesorService) {
     this.profesor= new Profesor();
   }
@@ -28,6 +29,18 @@ export class RegisterProfesor {
         this.cargarProfesor(params['id']);
       }
     })
+  }
+ onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.fotoPreview = reader.result;
+        // Si tu modelo Profesor tiene campo foto, podés guardarlo acá también:
+        // (this.profesor as any).foto = this.fotoPreview;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
   }
   verificarDni(): void {
     const listaProfesores = this.serviceProfesor.getProfesores();
@@ -49,10 +62,10 @@ export class RegisterProfesor {
     this.router.navigate(["/gestionprofesores"])
   }
   cargarProfesor(id: string) {
-  const profesorOriginal = this.serviceProfesor.getProfesor(id)!;
-  this.profesor = { ...profesorOriginal }; // Creamos una copia con los tres puntos
-}
-  
+    const profesorOriginal = this.serviceProfesor.getProfesor(id)!;
+    this.profesor = { ...profesorOriginal };
+    this.fotoPreview = (this.profesor as any).foto || null;
+  }
   actualizarProfesor(){
     this.serviceProfesor.updateProfesor(this.profesor);
     this.router.navigate(["/gestionprofesores"])

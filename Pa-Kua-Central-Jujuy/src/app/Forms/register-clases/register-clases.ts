@@ -29,14 +29,19 @@ export class RegisterClases {
     dia: '',
     horaInicio: '',
     horaFin: '',
-    cupoPorHorario:0
+    cupoPorHorario: 15,
   };
 
-  constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceClases: ClasesServices,private profeService: ProfesorService,) {
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private router: Router,
+    private serviceClases: ClasesServices,
+    private profeService: ProfesorService,
+  ) {
     this.inicarVariable();
     this.clase = new Clases();
     this.listaProfesores = this.profeService.getProfesores();
-  //  this.clase.estado = true;
+    //  this.clase.estado = true;
   }
   ngOnInit(): void {
     this.activatedRoute.params.subscribe((params) => {
@@ -47,6 +52,14 @@ export class RegisterClases {
         this.cargarClase(params['id']);
       }
     });
+  }
+  calcularCupoTotal(): number {
+    const total = this.clase.cronograma.reduce(
+      (acc, h) => acc + (Number(h.cupoPorHorario) || 0),
+      0,
+    );
+    this.clase.cupoMaximo = total;
+    return total;
   }
 
   agregarProfesor(): void {
@@ -65,26 +78,35 @@ export class RegisterClases {
   }
 
   agregarHorario(): void {
-    // Validación básica para no agregar vacíos
     if (!this.nuevoHorario.dia || !this.nuevoHorario.horaInicio) {
       alert('Por favor selecciona al menos el día y la hora de inicio.');
       return;
     }
-    // Agregamos una COPIA ({ ... }) al array de la clase
-    this.clase.cronograma.push({ ...this.nuevoHorario });
 
-    // Limpiamos los inputs para cargar el siguiente día
+    if (!this.nuevoHorario.cupoPorHorario || this.nuevoHorario.cupoPorHorario <= 0) {
+      alert('Por favor ingresa un cupo válido mayor a 0.');
+      return;
+    }
+
+    this.clase.cronograma.push({
+      ...this.nuevoHorario,
+      cupoPorHorario: Number(this.nuevoHorario.cupoPorHorario),
+      inscriptos: 0,
+    });
+
+    this.calcularCupoTotal();
+
     this.nuevoHorario = {
       dia: '',
       horaInicio: '',
       horaFin: '',
-      cupoPorHorario:0
+      cupoPorHorario: 15,
     };
   }
   eliminarHorario(index: number): void {
     this.clase.cronograma.splice(index, 1);
+    this.calcularCupoTotal();
   }
-
   inicarVariable() {
     this.clase = new Clases();
   }

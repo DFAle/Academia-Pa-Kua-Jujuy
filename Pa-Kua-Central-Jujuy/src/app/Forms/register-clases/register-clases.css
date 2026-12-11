@@ -1,0 +1,389 @@
+/* =========================================
+   PA-KUA - FORMULARIO DE CLASES
+   Modo Claro y Oscuro automático
+========================================= */
+
+:host {
+  --header-height: 64px;
+  display: block;
+}
+
+.fc-wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + 1.25rem) 16px 3.5rem;
+  color: var(--text-primary);
+}
+
+/* ENCABEZADO */
+
+.fc-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.fc-migas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fc-migas strong {
+  color: var(--brand-red);
+}
+
+.fc-migas .bi-chevron-right {
+  font-size: .6rem;
+}
+
+.fc-titulo {
+  margin: .4rem 0 .25rem;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--text-primary);
+}
+
+.fc-sub {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--text-secondary);
+}
+
+/* TARJETAS CONTENEDORAS */
+
+.fc-card {
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+}
+
+.fc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem;
+  padding: 1.15rem 1.35rem;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--primary-rgb), .07) 0%,
+    rgba(var(--primary-rgb), .01) 100%
+  );
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.fc-ico {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: .7rem;
+  font-size: 1.1rem;
+  color: var(--primary-text);
+  background: linear-gradient(135deg, var(--primary-color), var(--brand-wine));
+  box-shadow: 0 4px 10px rgba(var(--primary-rgb), .22);
+}
+
+.fc-card-titulo {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.fc-card-sub {
+  margin: 0;
+  font-size: .76rem;
+  color: var(--text-secondary);
+}
+
+.fc-card-body {
+  padding: 1.35rem;
+}
+
+.fc-card-foot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem 1.35rem;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* INPUTS Y SELECTS (ADAPTADOS A DARK / LIGHT MODE) */
+
+.fc-label {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fc-input,
+.fc-select {
+  width: 100%;
+  padding: .6rem .85rem;
+  font-size: .86rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: .65rem;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.fc-input::placeholder {
+  color: var(--text-muted);
+}
+
+.fc-select option {
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+}
+
+.fc-input:focus,
+.fc-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color);
+}
+
+/* Para que el ícono del reloj en <input type="time"> se vea bien en modo oscuro */
+[data-theme="dark"] .fc-input[type="time"]::-webkit-calendar-picker-indicator,
+.dark-mode .fc-input[type="time"]::-webkit-calendar-picker-indicator,
+body.dark-mode .fc-input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+/* CAJA DE RESUMEN DE CUPO TOTAL */
+
+.fc-cupo-resumen {
+  padding: .45rem .85rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: .75rem;
+  text-align: right;
+}
+
+.fc-cupo-label {
+  display: block;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--text-secondary);
+}
+
+.fc-cupo-valor {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary-color);
+}
+
+.fc-cupo-valor small {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* CONSTRUCTOR DE HORARIOS */
+
+.fc-horario-builder {
+  padding: 1rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: .8rem;
+}
+
+.fc-add-row {
+  display: flex;
+  gap: .5rem;
+}
+
+/* LISTAS DE ELEMENTOS AGREGADOS */
+
+.fc-lista {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.fc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .55rem .85rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: .65rem;
+}
+
+.fc-avatar {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  background: rgba(var(--primary-rgb), .12);
+  border: 1px solid rgba(var(--primary-rgb), .25);
+}
+
+.fc-item-titulo {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fc-horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .55rem;
+}
+
+.fc-horario-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .6rem .8rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--primary-color);
+  border-radius: .65rem;
+}
+
+.fc-horario-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.fc-horario-dia {
+  font-size: .82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.fc-horario-hora {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.fc-cupo-pill {
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  background: rgba(var(--primary-rgb), .12);
+}
+
+.fc-vacio {
+  padding: 1.1rem;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: .7rem;
+}
+
+/* BOTONES */
+
+.fc-btn-main,
+.fc-btn-sec,
+.fc-btn-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .58rem 1.15rem;
+  border-radius: .65rem;
+  font-size: .84rem;
+  font-weight: 700;
+  transition: all .15s ease;
+  cursor: pointer;
+}
+
+.fc-btn-main {
+  color: var(--primary-text);
+  background: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  box-shadow: 0 4px 12px rgba(var(--primary-rgb), .25);
+}
+
+.fc-btn-main:hover {
+  background: var(--brand-wine);
+  border-color: var(--brand-wine);
+  transform: translateY(-1px);
+}
+
+.fc-btn-sec {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+}
+
+.fc-btn-sec:hover {
+  background: var(--bg-subtle);
+  border-color: var(--primary-color);
+}
+
+.fc-btn-add {
+  color: #15803d;
+  background: rgba(21, 128, 61, .12);
+  border: 1px solid rgba(21, 128, 61, .3);
+  white-space: nowrap;
+}
+
+.fc-btn-add:hover {
+  color: #ffffff;
+  background: #15803d;
+  border-color: #15803d;
+}
+
+.fc-btn-del {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: .5rem;
+  color: var(--primary-color);
+  background: rgba(var(--primary-rgb), .1);
+  border: 1px solid transparent;
+  transition: all .15s ease;
+}
+
+.fc-btn-del:hover {
+  color: #ffffff;
+  background: var(--primary-color);
+}
+
+@media (max-width: 576px) {
+  .fc-horarios-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fc-add-row {
+    flex-direction: column;
+  }
+}
