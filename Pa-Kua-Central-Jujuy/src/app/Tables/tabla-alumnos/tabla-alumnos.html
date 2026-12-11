@@ -11,152 +11,144 @@
       </div>
 
       <div class="al-titulo-fila">
-        <h1>Gestión de Alumnos</h1>
-        <span class="al-ciclo"
-          ><i class="bi bi-circle-fill"></i> Ciclo Lectivo Activo • Noviembre 2026</span
-        >
+        <h1 class="al-titulo">Gestión de Alumnos</h1>
+        <span class="al-ciclo">
+          <i class="bi bi-circle-fill"></i> Ciclo Lectivo Activo • Noviembre 2026
+        </span>
       </div>
     </div>
 
     <div class="al-acciones">
-      <button class="btn al-btn-sec"><i class="bi bi-download me-1"></i> Exportar Padrón</button>
-      <button class="btn al-btn-sec">
-        <i class="bi bi-arrow-left-right me-1"></i> Reasignación Rápida
+      <button type="button" class="btn al-btn-sec">
+        <i class="bi bi-upload me-1"></i> Importar Padrón
+      </button>
+      <button type="button" class="btn al-btn-sec">
+        <i class="bi bi-download me-1"></i> Exportar Padrón
       </button>
       <a class="btn al-btn-main" (click)="registrarAlumno()"> Nuevo Alumno </a>
     </div>
   </header>
 
-  <!-- ===== Tarjetas ===== -->
-  <div class="row g-3 mb-4">
-    <!-- Total -->
-    <div class="col-12 col-sm-6 col-xl-3">
-      <div class="al-stat">
-        <div class="al-stat-top">
-          <span class="al-stat-label">Total en Padrón Activo</span>
-          <span class="al-icono ico-neg"><i class="bi bi-people-fill"></i></span>
-        </div>
-        <div class="al-valor">142</div>
-        <div class="al-stat-pie">
-          <strong class="ok"><i class="bi bi-graph-up-arrow me-1"></i>83% Regulares</strong>
-          <span>118 al día</span>
-        </div>
-      </div>
-    </div>
+  <!-- ===== Resumen de Estado + Panel de Filtros ===== -->
+  <div class="row g-3 mb-4 align-items-stretch">
+    <!-- Tarjeta Única: Semáforo de Estados -->
+    <div class="col-12 col-xl-4">
+      <div class="al-stat d-flex flex-column justify-content-between">
+        <div>
+          <div class="al-stat-top">
+            <span class="al-stat-label">Estado del Padrón</span>
+            <span class="al-icono ico-neg"><i class="bi bi-traffic-light-fill"></i></span>
+          </div>
 
-    <!-- Matrículas nuevas -->
-    <div class="col-12 col-sm-6 col-xl-3">
-      <div class="al-stat al-stat-prof">
-        <div class="al-stat-top">
-          <span class="al-stat-label">Matrículas nuevas</span>
-          <span class="al-icono ico-neg"><i class="bi bi-person-plus-fill"></i></span>
+          <div class="al-semaforo">
+            <span class="al-sem verde" title="Activos Regulares">
+              <strong>{{ alumnosActivosRegulares() }}</strong> <i class="bi bi-circle-fill"></i>
+            </span>
+            <span class="al-sem amarillo" title="Activos Irregulares">
+              <strong>{{ alumnosActivosIrregulares() }}</strong> <i class="bi bi-circle-fill"></i>
+            </span>
+            <span class="al-sem rojo" title="Inactivos">
+              <strong>{{ alumnosInactivos() }}</strong> <i class="bi bi-circle-fill"></i>
+            </span>
+          </div>
         </div>
-        <div class="al-valor">12 <small>Alumnos</small></div>
-        <div class="al-stat-pie al-align-center">
-          <strong>Este mes</strong>
-          <span class="al-pildora">8.5% del padrón</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Semáforo -->
-    <div class="col-12 col-sm-6 col-xl-3">
-      <div class="al-stat">
-        <div class="al-stat-top">
-          <span class="al-stat-label">Alumnos Activos,Irregular e Inactivos</span>
-          <span class="al-icono ico-neg"><i class="bi bi-traffic-light-fill"></i></span>
-        </div>
-        <div class="al-semaforo">
-          <span class="al-sem verde"
-            ><strong>{{ alumnosActivosRegulares() }}</strong> <i class="bi bi-circle-fill"></i
-          ></span>
-          <span class="al-sem amarillo"
-            ><strong>{{ alumnosActivosIrregulares() }}</strong> <i class="bi bi-circle-fill"></i
-          ></span>
-          <span class="al-sem rojo"
-            ><strong>{{ alumnosInactivos() }}</strong> <i class="bi bi-circle-fill"></i
-          ></span>
-        </div>
-        <div class="al-stat-pie">
+        <div class="al-stat-pie mb-0">
           <span>Tasa de morosidad:</span>
           <strong class="aviso">17% pendiente</strong>
         </div>
       </div>
     </div>
 
-    <!-- Cierre mensual -->
-    <div class="col-12 col-sm-6 col-xl-3">
-      <div class="al-stat">
-        <div class="al-stat-top">
-          <span class="al-stat-label">Cierre y Auditoría Mensual</span>
-          <span class="al-icono ico-ama"><i class="bi bi-calendar-check"></i></span>
+    <!-- Panel de Filtros (Profesor + Búsqueda + Chips) -->
+    <div class="col-12 col-xl-8">
+      <section class="al-filtros h-100 mb-0 d-flex flex-column justify-content-between">
+        <div class="row g-3 align-items-end">
+          <!-- Profesor a cargo -->
+          <div class="col-12 col-lg-6">
+            <div class="al-campo-head">
+              <label class="al-campo-label" for="fProfesor">
+                <i class="bi bi-person-badge-fill"></i> Filtrar por Profesor a Cargo
+              </label>
+              <a href="javascript:void(0)" class="al-link" (click)="mostrarTodos()">Mostrar Todos</a>
+            </div>
+            <div class="al-select-wrap">
+              <i class="bi bi-person-badge al-select-ico"></i>
+              <select
+                id="fProfesor"
+                class="al-select"
+                [(ngModel)]="profesorSeleccionadoId"
+                (change)="onCambioProfesor()"
+              >
+                <option value="">Todos los profesores ({{ profesTotales() }})</option>
+                <option *ngFor="let p of profesores" [value]="p._id || p.nombre">
+                  {{ p.nombre }} {{ p.apellido }} — {{ alumnosTotalesPorProfes(p) }} alumnos a cargo
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Búsqueda inteligente -->
+          <div class="col-12 col-lg-6">
+            <div class="al-campo-head">
+              <label class="al-campo-label" for="fBuscar">Búsqueda Inteligente de Alumno</label>
+            </div>
+            <div class="al-buscar">
+              <i class="bi bi-search"></i>
+              <input
+                id="fBuscar"
+                type="text"
+                placeholder="Buscar por Nombre, Apellido o DNI"
+                [(ngModel)]="terminoBusqueda"
+                (input)="aplicarFiltros()"
+              />
+            </div>
+          </div>
         </div>
-        <div class="al-valor al-valor-md">Día 30 de Ciclo</div>
-        <div class="al-stat-pie">
-          <span><i class="bi bi-clock me-1"></i>Faltan 12 días</span>
-          <strong>94 clases dadas hoy</strong>
+
+        <!-- Estado de alumnos -->
+        <div class="al-grupo">
+          <span class="al-grupo-label">ALUMNOS:</span>
+
+          <button
+            type="button"
+            class="al-chip"
+            [class.activa]="estadoSeleccionado === 'TODOS'"
+            (click)="filtrarPorEstado('TODOS')"
+          >
+            Todos ({{ totalAlumnosFiltrados() }})
+          </button>
+
+          <button
+            type="button"
+            class="al-chip c-verde"
+            [class.activa]="estadoSeleccionado === 'Activo Regular'"
+            (click)="filtrarPorEstado('Activo Regular')"
+          >
+            <i class="punto"></i> Activos ({{ alumnosActivosRegulares() }})
+          </button>
+
+          <button
+            type="button"
+            class="al-chip c-amarillo"
+            [class.activa]="estadoSeleccionado === 'Activo Irregular'"
+            (click)="filtrarPorEstado('Activo Irregular')"
+          >
+            <i class="punto"></i> Irregulares ({{ alumnosActivosIrregulares() }})
+          </button>
+
+          <button
+            type="button"
+            class="al-chip c-rojo"
+            [class.activa]="estadoSeleccionado === 'Inactivo'"
+            (click)="filtrarPorEstado('Inactivo')"
+          >
+            <i class="punto"></i> Inactivos ({{ alumnosInactivos() }})
+          </button>
         </div>
-      </div>
+      </section>
     </div>
   </div>
-
-  <!-- ===== Panel de filtros ===== -->
-  <section class="al-filtros">
-    <div class="row g-3 align-items-end">
-      <!-- Profesor a cargo -->
-      <div class="col-12 col-lg-6">
-        <div class="al-campo-head">
-          <label class="al-campo-label" for="fProfesor">
-            <i class="bi bi-person-badge-fill"></i> Filtrar por Profesor a Cargo
-          </label>
-          <a href="javascript:void(0)" class="al-link" (click)="mostrarTodos()">Mostrar Todos</a>
-        </div>
-        <div class="al-select-wrap">
-          <i class="bi bi-person-badge al-select-ico"></i>
-          <select id="fProfesor" class="al-select" [(ngModel)]="profesorSeleccionadoId" (change)="onCambioProfesor()" >
-            <option value="">Todos los profesores ({{ profesTotales() }})</option>
-            <option *ngFor="let p of profesores" [value]="p._id || p.nombre">
-              {{ p.nombre }} {{ p.apellido }} — {{ alumnosTotalesPorProfes(p) }} alumnos a cargo
-            </option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Búsqueda inteligente -->
-      <div class="col-12 col-lg-6">
-        <div class="al-campo-head">
-          <label class="al-campo-label" for="fBuscar">Búsqueda Inteligente de Alumno</label>
-        </div>
-        <div class="al-buscar">
-          <i class="bi bi-search"></i>
-          <input id="fBuscar" type="text" placeholder="Buscar por Nombre, Apellido o DNI " [(ngModel)]="terminoBusqueda" (input)="aplicarFiltros()"
-          />
-        </div>
-      </div>
-    </div>
-
-    <!-- Estado de alumnos -->
-    <div class="al-grupo">
-      <span class="al-grupo-label">ALUMNOS:</span>
-
-      <button type="button"  class="al-chip" [class.activa]="estadoSeleccionado === 'TODOS'" (click)="filtrarPorEstado('TODOS')" >
-        Todos ({{ totalAlumnosFiltrados() }})
-      </button>
-
-      <button type="button" class="al-chip c-verde" [class.activa]="estadoSeleccionado === 'Activo Regular'" (click)="filtrarPorEstado('Activo Regular')" >
-        <i class="punto"></i> Activos ({{ alumnosActivosRegulares() }})
-      </button>
-
-      <button type="button"  class="al-chip c-amarillo" [class.activa]="estadoSeleccionado === 'Activo Irregular'" (click)="filtrarPorEstado('Activo Irregular')" >
-        <i class="punto"></i> Irregulares ({{ alumnosActivosIrregulares() }})
-      </button>
-
-      <button type="button" class="al-chip c-rojo"  [class.activa]="estadoSeleccionado === 'Inactivo'"
-        (click)="filtrarPorEstado('Inactivo')" >
-        <i class="punto"></i> Inactivos ({{ alumnosInactivos() }})
-      </button>
-    </div>
-  </section>
 
   <!-- ===== Tabla ===== -->
   <section class="al-panel">
@@ -169,10 +161,16 @@
         </div>
       </div>
     </div>
-    <div class="mb-3 p-2 border rounded">
-      <label class="form-label fw-bold">Fecha simulada (solo prueba)</label>
-      <input type="date" class="form-control" (change)="cambiarFechaPrueba($any($event.target).value)">
+
+    <div class="mx-3 mb-3 p-2 border rounded" style="border-color: var(--border-subtle) !important; background: var(--bg-subtle);">
+      <label class="form-label fw-bold small mb-1">Fecha simulada (solo prueba)</label>
+      <input
+        type="date"
+        class="form-control form-control-sm"
+        (change)="cambiarFechaPrueba($any($event.target).value)"
+      />
     </div>
+
     <div class="table-responsive">
       <table class="table align-middle mb-0 al-tabla">
         <thead>
@@ -197,29 +195,31 @@
                 <span class="al-persona-mail">{{ a.email }}</span>
               </div>
             </td>
-           <td>
-            <div class="d-flex align-items-center gap-2">
-              <span class="al-edad">{{ a.edadActual }}</span>
-              
-              <button
-                *ngIf="a.esMenor"
-                type="button"
-                class="btn btn-sm btn-outline-danger py-0 px-2"
-                style="font-size: 0.78rem;"
-                title="Ver datos del tutor responsable"
-                (click)="verTutor(a)"
-              >
-                <i class="bi bi-shield-check me-1"></i>Tutor
-              </button>
-            </div>
-</td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <span class="al-edad">{{ a.edadActual }}</span>
+                <button
+                  *ngIf="a.esMenor"
+                  type="button"
+                  class="btn btn-sm btn-outline-danger py-0 px-2"
+                  style="font-size: 0.78rem;"
+                  title="Ver datos del tutor responsable"
+                  (click)="verTutor(a)"
+                >
+                  <i class="bi bi-shield-check me-1"></i>Tutor
+                </button>
+              </div>
+            </td>
             <td>{{ a.fechaNacimiento | date }}</td>
             <td>{{ a.documento }}</td>
             <td><i class="bi bi-telephone me-1 al-ico-gris"></i>{{ a.celular }}</td>
             <td>{{ a.direccion }}</td>
             <td>
               <span
-                class="al-estado" [class.regular]="a.estaPago.nombre === 'Activo Regular'" [class.irregular]="a.estaPago.nombre === 'Activo Irregular'" [class.inactivo]="a.estaPago.nombre === 'Inactivo'"
+                class="al-estado"
+                [class.regular]="a.estaPago.nombre === 'Activo Regular'"
+                [class.irregular]="a.estaPago.nombre === 'Activo Irregular'"
+                [class.inactivo]="a.estaPago.nombre === 'Inactivo'"
               >
                 <i class="bi bi-circle-fill"></i> {{ a.estaPago.nombre }}
               </span>
@@ -243,62 +243,64 @@
       ...
     </div>
   </section>
+
   <!-- ===== MODAL DATOS DEL TUTOR ===== -->
-<div
-  class="modal fade show d-block"
-  tabindex="-1"
-  style="background: rgba(0, 0, 0, 0.5);"
-  *ngIf="alumnoSeleccionadoTutor"
-  (click)="cerrarModalTutor()"
->
-  <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
-    <div class="modal-content border-0 shadow">
-      
-      <!-- Cabecera -->
-      <div class="modal-header bg-danger text-white">
-        <h5 class="modal-title fs-6">
-          <i class="bi bi-shield-check me-2"></i>
-          Tutor de {{ alumnoSeleccionadoTutor.nombre }} {{ alumnoSeleccionadoTutor.apellido }}
-        </h5>
-        <button type="button" class="btn-close btn-close-white" (click)="cerrarModalTutor()"></button>
-      </div>
-
-      <!-- Cuerpo -->
-      <div class="modal-body p-4" *ngIf="alumnoSeleccionadoTutor.tutor; else sinTutor">
-        <div class="mb-3">
-          <small class="text-muted d-block">Nombre completo</small>
-          <strong class="fs-5">
-            {{ alumnoSeleccionadoTutor.tutor.nombre }} {{ alumnoSeleccionadoTutor.tutor.apellido }}
-          </strong>
-          <span class="badge bg-secondary ms-2" *ngIf="alumnoSeleccionadoTutor.tutor.parentesco">
-            {{ alumnoSeleccionadoTutor.tutor.parentesco }}
-          </span>
+  <div
+    class="modal fade show d-block"
+    tabindex="-1"
+    style="background: rgba(0, 0, 0, 0.5);"
+    *ngIf="alumnoSeleccionadoTutor"
+    (click)="cerrarModalTutor()"
+  >
+    <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+      <div class="modal-content border-0 shadow al-modal">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title fs-6">
+            <i class="bi bi-shield-check me-2"></i>
+            Tutor de {{ alumnoSeleccionadoTutor.nombre }} {{ alumnoSeleccionadoTutor.apellido }}
+          </h5>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            (click)="cerrarModalTutor()"
+          ></button>
         </div>
 
-        <div>
-          <small class="text-muted d-block">Teléfono / Celular</small>
-          <strong class="fs-5">
-            <i class="bi bi-telephone-fill text-danger me-2"></i>
-            {{ alumnoSeleccionadoTutor.tutor.celular || 'No registrado' }}
-          </strong>
+        <div class="modal-body p-4" *ngIf="alumnoSeleccionadoTutor.tutor; else sinTutor">
+          <div class="mb-3">
+            <small class="d-block" style="color: var(--text-secondary);">Nombre completo</small>
+            <strong class="fs-5">
+              {{ alumnoSeleccionadoTutor.tutor.nombre }} {{ alumnoSeleccionadoTutor.tutor.apellido }}
+            </strong>
+            <span
+              class="badge bg-secondary ms-2"
+              *ngIf="alumnoSeleccionadoTutor.tutor.parentesco"
+            >
+              {{ alumnoSeleccionadoTutor.tutor.parentesco }}
+            </span>
+          </div>
+
+          <div>
+            <small class="d-block" style="color: var(--text-secondary);">Teléfono / Celular</small>
+            <strong class="fs-5">
+              <i class="bi bi-telephone-fill text-danger me-2"></i>
+              {{ alumnoSeleccionadoTutor.tutor.celular || 'No registrado' }}
+            </strong>
+          </div>
+        </div>
+
+        <ng-template #sinTutor>
+          <div class="modal-body p-4 text-center" style="color: var(--text-secondary);">
+            Este alumno figura como menor de edad, pero no tiene datos de tutor cargados.
+          </div>
+        </ng-template>
+
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-secondary btn-sm px-3" (click)="cerrarModalTutor()">
+            Cerrar
+          </button>
         </div>
       </div>
-
-      <!-- Por si se marcó como menor pero no se cargaron datos -->
-      <ng-template #sinTutor>
-        <div class="modal-body p-4 text-center text-muted">
-          Este alumno figura como menor de edad, pero no tiene datos de tutor cargados.
-        </div>
-      </ng-template>
-
-      <!-- Pie -->
-      <div class="modal-footer border-0 pt-0">
-        <button type="button" class="btn btn-secondary btn-sm px-3" (click)="cerrarModalTutor()">
-          Cerrar
-        </button>
-      </div>
-
     </div>
   </div>
-</div>
 </div>
