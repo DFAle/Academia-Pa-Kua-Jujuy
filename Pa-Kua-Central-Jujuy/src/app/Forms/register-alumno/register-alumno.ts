@@ -20,6 +20,7 @@ export class RegisterAlumno {
   tutor!: Tutor;
   dniRepetido: boolean = false;
   fechaTexto: string = '';   // lo que muestra el input de fecha ("2012-06-01")
+  conTutor: boolean = false;   // lo controla el usuario con el interruptor
   constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceAlumno: AlumnoService,) {
     this.alumno = new Alumno();
     this.tutor = new Tutor();
@@ -60,8 +61,8 @@ export class RegisterAlumno {
       this.alumno.estaPago = new EstadoPago('Inactivo');
     }
 
-    // 4. Si es menor se guarda el tutor, si no se limpia
-    this.alumno.tutor = this.alumno.esMenor ? this.tutor : undefined;
+    // 4. Se guarda el tutor solo si activaron el interruptor
+    this.alumno.tutor = this.conTutor ? { ...this.tutor } : undefined;
 
     // 5. Guardamos y volvemos a la tabla
     this.serviceAlumno.addAlumno(this.alumno);
@@ -81,14 +82,11 @@ export class RegisterAlumno {
     } else {
       this.tutor = new Tutor();
     }
+    this.conTutor = !!alumnoOriginal.tutor;   // al editar, el interruptor refleja si ya tenía tutor
   }
   actualizarAlumno() {
     // Vinculamos o limpiamos el tutor igual que al crear
-    if (this.alumno.esMenor) {
-      this.alumno.tutor = { ...this.tutor };
-    } else {
-      this.alumno.tutor = undefined;
-    }
+    this.alumno.tutor = this.conTutor ? { ...this.tutor } : undefined;
     this.alumno.edad = this.alumno.edadActual;
     this.alumno.fechaNacimiento = new Date(this.fechaTexto + 'T00:00:00');
     this.serviceAlumno.updateAlumno(this.alumno);

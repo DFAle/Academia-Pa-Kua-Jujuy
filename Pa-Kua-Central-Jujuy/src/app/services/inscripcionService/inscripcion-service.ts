@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { DetalleInscripcion, Inscripcion } from '../../models/inscripcion/inscripcion';
 import { ClasesServices } from '../clasesServices/clases-services';
 import { AlumnoService } from '../alumnoService/alumno-service';
-import { Alumno } from '../../models/alumno/alumno';
 import { EstadoPago } from '../../models/estadoPago/estado-pago';
 import { Clases } from '../../models/clases/clases';
 
@@ -33,7 +32,6 @@ export class InscripcionService {
   }
 
   addInscripcion(inscripcion: Inscripcion) :boolean{
-    if (this.claseIncompatible(inscripcion)) return false;  
     if (this.claseSinCupo(inscripcion)) return false;
     if (inscripcion.alumno && this.alumnoYaInscripto(inscripcion.alumno._id)) return false;
     
@@ -46,7 +44,6 @@ export class InscripcionService {
   }
  
   updateInscripcion(inscripcion: Inscripcion): boolean {
-    if (this.claseIncompatible(inscripcion)) return false;
     if (this.claseSinCupo(inscripcion)) return false;
     this.inscripcion = this.inscripcion.map(i => i._id === inscripcion._id ? inscripcion : i);
     this.recalcularAlumnosEnClases();
@@ -134,14 +131,5 @@ export class InscripcionService {
   claseSinCupo(inscripcion: Inscripcion): Clases | undefined {
     return inscripcion.detalle.map(d => d.clase).find(c => c && this.cupoLleno(c, inscripcion.alumno?._id));
   }
-  // Un menor no puede ir a clases de Jóvenes y Adultos
-  claseCompatible(clase: Clases, alumno?: Alumno): boolean {
-    if (!alumno) return true;
-    const esDeAdultos = clase.categoria?.toLowerCase().includes('adulto') ?? false;
-    return alumno.esMenor ? !esDeAdultos : esDeAdultos;
-  }
-
-  claseIncompatible(inscripcion: Inscripcion): Clases | undefined {
-    return inscripcion.detalle.map(d => d.clase).find(c => c && !this.claseCompatible(c, inscripcion.alumno));
-  }
+ 
 }
