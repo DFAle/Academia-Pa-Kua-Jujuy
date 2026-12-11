@@ -10,10 +10,10 @@
       <div class="position-relative">
         <div class="d-flex justify-content-between align-items-center mb-1">
           <label for="busquedaAlumno" class="form-label mb-0">Buscar alumno</label>
-          <span class="badge" *ngIf="inscripcion.alumno"
-                [ngClass]="inscripcion.alumno.esMenor ? 'bg-info text-dark' : 'bg-secondary'">
-            {{ inscripcion.alumno.esMenor ? 'Niño · clases de Niños' : 'Joven/Adulto · clases de Jóvenes y Adultos' }}
-          </span>
+            <span class="badge" *ngIf="inscripcion.alumno"
+                  [ngClass]="inscripcion.alumno.esNino ? 'bg-info text-dark' : 'bg-secondary'">
+              {{ inscripcion.alumno.esNino ? 'Niño' : 'Joven/Adulto' }}
+            </span>
         </div>
 
         <input type="text" class="form-control" id="busquedaAlumno" name="busquedaAlumno"
@@ -28,8 +28,8 @@
               *ngFor="let a of alumnosFiltrados" (mousedown)="seleccionarAlumno(a)">
             <strong>{{ a.nombre }} {{ a.apellido }}</strong>
             <span class="text-muted"> - DNI {{ a.documento }}</span>
-            <span class="badge ms-2" [ngClass]="a.esMenor ? 'bg-info text-dark' : 'bg-secondary'">
-              {{ a.esMenor ? 'Niño' : 'Joven/Adulto' }}
+            <span class="badge ms-2" [ngClass]="a.esNino ? 'bg-info text-dark' : 'bg-secondary'">
+              {{ a.esNino ? 'Niño' : 'Joven/Adulto' }}
             </span>
           </li>
           <li class="list-group-item text-danger" *ngIf="alumnosFiltrados.length === 0">

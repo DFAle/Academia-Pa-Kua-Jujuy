@@ -238,12 +238,12 @@
           </div>
 
           <!-- INTERRUPTOR menor de edad (NO mover de lugar para conservar tu CSS ~) -->
-          <input type="checkbox" class="menor-check" id="esMenor" [checked]="alumno.esMenor" disabled />
-          <label class="menor-switch mt-3" for="esMenor">
+          <input type="checkbox" class="menor-check" id="esNino" [checked]="alumno.esNino" [(ngModel)]="conTutor"  name="conTutor" />
+          <label class="menor-switch mt-3" for="esNino">
             <span class="menor-icono"><i class="bi bi-emoji-smile"></i></span>
             <span class="menor-texto">
-              <strong>El alumno es menor de edad</strong>
-              <small>Se calcula solo con la fecha de nacimiento. Si es menor, pedimos los datos de un tutor</small>
+              <strong>Agregar tutor</strong>
+              <small>Activalo si el alumno necesita un tutor responsable</small>
             </span>
             <span class="menor-track"><span class="menor-thumb"></span></span>
           </label>
@@ -253,8 +253,8 @@
               <!-- Parentesco -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <select class="form-select" id="tutorParentesco" name="tutorParentesco" [(ngModel)]="tutor.parentesco" #tutorParentesco="ngModel" [required]="alumno.esMenor" [class.is-invalid]="
-                      alumno.esMenor && tutorParentesco.invalid && (tutorParentesco.dirty || tutorParentesco.touched) " >
+                  <select class="form-select" id="tutorParentesco" name="tutorParentesco" [(ngModel)]="tutor.parentesco" #tutorParentesco="ngModel" [required]="conTutor" 
+                  [class.is-invalid]="conTutor && tutorNombre.invalid && (tutorNombre.dirty || tutorParentesco.touched)" >
                     <option value="" disabled selected>Elegir...</option>
                     <option value="Madre">Madre</option>
                     <option value="Padre">Padre</option>
@@ -266,16 +266,10 @@
                   </select>
                   <label for="tutorParentesco">Parentesco *</label>
                 </div>
-                <div
-                  class="text-danger small mt-1"
-                  *ngIf="
-                    alumno.esMenor &&
-                    tutorParentesco.invalid &&
-                    (tutorParentesco.dirty || tutorParentesco.touched)
-                  "
-                >
-                  <span>Seleccioná el parentesco.</span>
-                </div>
+                  <div class="text-danger small mt-1"
+                      *ngIf="conTutor && tutorParentesco.invalid && (tutorParentesco.dirty || tutorParentesco.touched)">
+                    <span>Seleccioná el parentesco.</span>
+                  </div>
               </div>
 
               <!-- Email Tutor (opcional, valida formato si escribe algo) -->
@@ -296,11 +290,14 @@
               <!-- Nombre Tutor -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input type="text" class="form-control" id="tutorNombre" name="tutorNombre" placeholder="Nombre" [(ngModel)]="tutor.nombre" #tutorNombre="ngModel" [required]="alumno.esMenor" pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$" [class.is-invalid]="  alumno.esMenor &&  tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched)"  />
+                  <input type="text" class="form-control" id="tutorNombre" name="tutorNombre" placeholder="Nombre"
+                    [(ngModel)]="tutor.nombre" #tutorNombre="ngModel" [required]="conTutor"
+                    pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
+                    [class.is-invalid]="conTutor && tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched)" />
                   <label for="tutorNombre">Nombre del tutor *</label>
                 </div>
-                <div  class="text-danger small mt-1" *ngIf="  alumno.esMenor && tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched) " >
-                  <span *ngIf="tutorNombre.errors?.['required']" >El nombre del tutor es obligatorio.</span>
+                <div class="text-danger small mt-1" *ngIf="conTutor && tutorNombre.invalid && (tutorNombre.dirty || tutorNombre.touched)">
+                  <span *ngIf="tutorNombre.errors?.['required']">El nombre del tutor es obligatorio.</span>
                   <span *ngIf="tutorNombre.errors?.['pattern']">Solo se permiten letras.</span>
                 </div>
               </div>
@@ -308,15 +305,17 @@
               <!-- Apellido Tutor -->
               <div class="col-md-6">
                 <div class="form-floating">
-                  <input type="text" class="form-control" id="tutorApellido" name="tutorApellido"placeholder="Apellido" [(ngModel)]="tutor.apellido" #tutorApellido="ngModel" [required]="alumno.esMenor" pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"  [class.is-invalid]=" alumno.esMenor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched) "/>
-                  <label for="tutorApellido">Apellido del tutor *</label>
+                 <input type="text" class="form-control" id="tutorApellido" name="tutorApellido" placeholder="Apellido"
+                    [(ngModel)]="tutor.apellido" #tutorApellido="ngModel" [required]="conTutor"
+                    pattern="^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$"
+                    [class.is-invalid]="conTutor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched)" />
+                    <label for="tutorApellido">Apellido del tutor *</label>
                 </div>
-                <div class="text-danger small mt-1" *ngIf=" alumno.esMenor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched) " >
-                  <span *ngIf="tutorApellido.errors?.['required']"
-                    >El apellido del tutor es obligatorio.</span
-                  >
-                  <span *ngIf="tutorApellido.errors?.['pattern']">Solo se permiten letras.</span>
-                </div>
+                  <div class="text-danger small mt-1"
+                      *ngIf="conTutor && tutorApellido.invalid && (tutorApellido.dirty || tutorApellido.touched)">
+                    <span *ngIf="tutorApellido.errors?.['required']">El apellido del tutor es obligatorio.</span>
+                    <span *ngIf="tutorApellido.errors?.['pattern']">Solo se permiten letras.</span>
+                  </div>
               </div>
 
               <!-- Teléfono Tutor (opcional, valida formato si escribe algo) -->

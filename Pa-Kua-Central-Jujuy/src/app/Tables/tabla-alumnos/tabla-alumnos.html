@@ -195,20 +195,21 @@
                 <span class="al-persona-mail">{{ a.email }}</span>
               </div>
             </td>
-            <td>
-              <div class="d-flex align-items-center gap-2">
-                <span class="al-edad">{{ a.edadActual }}</span>
-                <button
-                  *ngIf="a.esMenor"
-                  type="button"
-                  class="btn btn-sm btn-outline-danger py-0 px-2"
-                  style="font-size: 0.78rem;"
-                  title="Ver datos del tutor responsable"
-                  (click)="verTutor(a)"
-                >
-                  <i class="bi bi-shield-check me-1"></i>Tutor
-                </button>
-              </div>
+           <td>
+            <div class="d-flex align-items-center gap-2">
+              <span class="al-edad">{{ a.edadActual }}</span>
+              
+              <button
+                *ngIf="a.tutor"
+                type="button"
+                class="btn btn-sm btn-outline-danger py-0 px-2"
+                style="font-size: 0.78rem;"
+                title="Ver datos del tutor responsable"
+                (click)="verTutor(a)"
+              >
+                <i class="bi bi-shield-check me-1"></i>Tutor
+              </button>
+            </div>
             </td>
             <td>{{ a.fechaNacimiento | date }}</td>
             <td>{{ a.documento }}</td>
@@ -280,14 +281,12 @@
             </span>
           </div>
 
-          <div>
-            <small class="d-block" style="color: var(--text-secondary);">Teléfono / Celular</small>
-            <strong class="fs-5">
-              <i class="bi bi-telephone-fill text-danger me-2"></i>
-              {{ alumnoSeleccionadoTutor.tutor.celular || 'No registrado' }}
-            </strong>
+      <!-- Por si se marcó como menor pero no se cargaron datos -->
+        <ng-template #sinTutor>
+          <div class="modal-body p-4 text-center text-muted">
+            Este alumno no tiene datos de tutor cargados.
           </div>
-        </div>
+        </ng-template>
 
         <ng-template #sinTutor>
           <div class="modal-body p-4 text-center" style="color: var(--text-secondary);">

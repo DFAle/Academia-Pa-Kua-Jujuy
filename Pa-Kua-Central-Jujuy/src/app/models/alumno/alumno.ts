@@ -30,8 +30,7 @@ export class Alumno extends Persona{
         return edad;
     }
 
-    get esMenor(): boolean {
-        return !!this.fechaNacimiento && this.edadActual < 18;
+    get esNino(): boolean {
+        return !!this.fechaNacimiento && this.edadActual >= 5 && this.edadActual <= 12;
     }
-
 }

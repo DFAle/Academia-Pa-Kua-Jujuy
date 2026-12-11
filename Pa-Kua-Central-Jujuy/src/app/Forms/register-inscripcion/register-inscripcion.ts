@@ -87,15 +87,6 @@ export class RegisterInscripcion {
     this.inscripcion.fechaPago = hoy;
     this.inscripcion.fechaVencimiento = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0, 23, 59, 59, 999);
 
-    const incompatible = this.inscripcionService.claseIncompatible(this.inscripcion);
-    if (incompatible) {
-      const nombre = this.inscripcion.alumno?.nombre;
-      alert(this.inscripcion.alumno?.esMenor
-        ? `${nombre} es menor y la clase ${incompatible.disciplina} no es de Niños.`
-        : `${nombre} es mayor y la clase ${incompatible.disciplina} no es de Jóvenes y Adultos.`);
-      return;
-    }
-
     const sinCupo = this.inscripcionService.claseSinCupo(this.inscripcion);
     if (sinCupo) {
       alert(`La clase ${sinCupo.disciplina} no tiene cupo disponible.`);
@@ -121,7 +112,7 @@ export class RegisterInscripcion {
 
   actualizarInscripcion(){
     if (!this.inscripcionService.updateInscripcion(this.inscripcion)) {
-      alert('No se pudo actualizar: hay una clase incompatible o sin cupo.');
+      alert('No se pudo actualizar: alguna clase no tiene cupo.');
       return;
     }
     this.router.navigate(['/gestionInscripcion']);
@@ -164,22 +155,11 @@ export class RegisterInscripcion {
   }
   // Qué clases ofrece el select en cada fila
   clasesDisponibles(index: number): Clases[] {
-    const compatibles = this.listaClases.filter(c =>this.inscripcionService.claseCompatible(c, this.inscripcion.alumno));
-    if (index === 0) return compatibles;
+    if (index === 0) return this.listaClases;
     const usadas = this.inscripcion.detalle.filter((_, i) => i !== index).map(d => d.clase?._id);
-    return compatibles.filter(c => c.tipo === 'Ordinaria' && c.plan === this.plan && !usadas.includes(c._id));
+    return this.listaClases.filter(c => c.tipo === 'Ordinaria' && c.plan === this.plan && !usadas.includes(c._id));
   }
-  onAlumnoChange() {
-    const hayIncompatibles = this.inscripcion.detalle.some(d =>
-      d.clase && !this.inscripcionService.claseCompatible(d.clase, this.inscripcion.alumno));
-    if (!hayIncompatibles) return;
-    // se reinicia como al abrir el formulario
-    this.inscripcion.detalle.splice(0);
-    this.agregarClase();
-    this.inscripcion.detalle[0].cantidadClases = 0;
-    this.inscripcion.modalidad = undefined;
-    this.inscripcion.paquete = undefined;
-  }
+
   onModalidadChange() {
     this.inscripcion.paquete = undefined;
     this.inscripcion.detalle.splice(1);
@@ -198,7 +178,7 @@ export class RegisterInscripcion {
     const i = this.inscripcion;
     if (!i.alumno || !this.principal?.clase) return false;
     if (i.detalle.some(d => d.clase && this.cupoLleno(d.clase))) return false;
-    if (i.detalle.some(d => d.clase && !this.inscripcionService.claseCompatible(d.clase, i.alumno))) return false;
+
     if (!i.detalle.every(d => d.clase && d.profesor && d.cantidadClases >= 1)) return false;
     if (!this.esOrdinaria) return true;
     if (i.modalidad === 'Unitario') return i.detalle.length === 1 && this.principal.cantidadClases === 1;
@@ -244,13 +224,11 @@ export class RegisterInscripcion {
     // si ya había uno elegido y vuelve a escribir, se des-selecciona
     if (this.inscripcion.alumno) {
       this.inscripcion.alumno = undefined;
-      this.onAlumnoChange();
     }
   }
   seleccionarAlumno(a: Alumno) {
     this.inscripcion.alumno = a;
     this.terminoBusquedaAlumno = `${a.nombre} ${a.apellido}`;
     this.mostrarLista = false;
-    this.onAlumnoChange();  
   }
 }
