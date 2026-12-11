@@ -756,3 +756,34 @@
     margin-top: .25rem;
   }
 }
+/* SOPORTE MODO CLARO / OSCURO PARA MODAL Y FECHA DE PRUEBA */
+
+.al-modal {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.al-wrap .form-control {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--input-border);
+}
+
+.al-wrap .form-control:focus {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color);
+}
+
+/* Ajuste visual del semáforo al integrarse con los filtros */
+.al-semaforo {
+  gap: .5rem;
+  margin: .9rem 0;
+}
+
+.al-sem {
+  padding: .35rem .8rem;
+  font-size: .88rem;
+}

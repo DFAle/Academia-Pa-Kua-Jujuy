@@ -32,8 +32,30 @@ export class ClasesServices {
         plan: 'Grupal',
         promocion: false,
       },
-      {
+       {
         _id: '2',
+        disciplina: 'Arte Marcial',
+        categoria: 'Niño', //niños o
+        estado: true,
+        //precioClase: 25000, // 1 8 12 16 20 24
+        alumnos: [],
+        profesores: [this.profesores[1]],
+        cronograma: [
+          { dia: 'Lunes', horaInicio: '19:00', horaFin: '20:00' },
+          { dia: 'Miercoles', horaInicio: '19:00', horaFin: '20:00' },
+          { dia: 'Martes', horaInicio: '18:00', horaFin: '19:00' },
+          { dia: 'Jueves', horaInicio: '18:00', horaFin: '19:00' },
+          { dia: 'Sabado', horaInicio: '10:00', horaFin: '11:00'},
+          { dia: 'Sabado', horaInicio: '11:00', horaFin: '12:00'}
+        ],
+        cupoMaximo: 15,
+        tipo: 'Ordinaria',
+        plan: 'Grupal',
+        promocion: false,
+      },
+      
+      {
+        _id: '3',
         disciplina: 'Armas de Corte',
         categoria: 'Jovenes y Adultos',
         estado: true,
@@ -49,7 +71,7 @@ export class ClasesServices {
         promocion: false,
       },
       {
-        _id: '3',
+        _id: '4',
         disciplina: 'Yoga Chino',
         categoria: 'Jovenes y Adultos',
         estado: true,
@@ -65,7 +87,7 @@ export class ClasesServices {
         promocion: false,
       },
       {
-        _id: '4',
+        _id: '5',
         disciplina: 'Tai Chi',
         categoria: 'Jovenes y Adultos',
         estado: true,
@@ -84,7 +106,7 @@ export class ClasesServices {
         promocion: false,
       },
       {
-        _id: '5',
+        _id: '6',
         disciplina: 'Acrobacia',
         categoria: 'Jovenes y Adultos',
         estado: true,
@@ -102,7 +124,22 @@ export class ClasesServices {
         promocion: false,
       },
       {
-        _id: '6',
+        _id: '7',
+        disciplina: 'Acrobacia',
+        categoria: 'Niño',
+        estado: true,
+        alumnos: [],
+        profesores: [this.profesores[0]],
+        cronograma: [
+          { dia: 'Sabado', horaInicio: '09:00', horaFin: '10:00' },
+        ],
+        cupoMaximo: 15,
+        tipo: 'Ordinaria',
+        plan: 'Grupal',
+        promocion: false,
+      },
+      {
+        _id: '8',
         disciplina: 'Arqueria Tradicional',
         categoria: 'Jovenes y Adultos',
         estado: true,
