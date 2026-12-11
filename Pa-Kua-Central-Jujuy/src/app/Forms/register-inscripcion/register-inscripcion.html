@@ -1,200 +1,226 @@
 <br>
 <div class="form-inscripcion container mt-5">
-  <h2 class="mb-4">Registrar Inscripción</h2>
+  <h2 class="mb-3">Registrar Inscripción</h2>
   <form>
-    <!-- Alumno -->
-    <div class="mb-3 position-relative">
-      <label for="busquedaAlumno" class="form-label">Alumno</label>
 
-      <input type="text" class="form-control" id="busquedaAlumno" name="busquedaAlumno"autocomplete="off" placeholder="Buscá por nombre, apellido o DNI..."
-        [(ngModel)]="terminoBusquedaAlumno"
-        (input)="onBuscarAlumno()"
-        (focus)="mostrarLista = true"
-        (blur)="mostrarLista = false">
+    <!-- ============ 1. ALUMNO ============ -->
+    <section class="seccion">
+      <h6 class="seccion-titulo"><span class="paso">1</span> Alumno</h6>
 
-      <ul class="list-group mt-1 border rounded"style="max-height: 200px; overflow-y: auto;"*ngIf="mostrarLista">
-        <li class="list-group-item list-group-item-action" style="cursor: pointer;"*ngFor="let a of alumnosFiltrados"(mousedown)="seleccionarAlumno(a)">
-          <strong>{{ a.nombre }} {{ a.apellido }}</strong>
-          <span class="text-muted"> - DNI {{ a.documento }}</span>
-          <span class="badge ms-2" [ngClass]="a.esMenor ? 'bg-info text-dark' : 'bg-secondary'">
-            {{ a.esMenor ? 'Niño' : 'Joven/Adulto' }}
+      <div class="position-relative">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <label for="busquedaAlumno" class="form-label mb-0">Buscar alumno</label>
+          <span class="badge" *ngIf="inscripcion.alumno"
+                [ngClass]="inscripcion.alumno.esMenor ? 'bg-info text-dark' : 'bg-secondary'">
+            {{ inscripcion.alumno.esMenor ? 'Niño · clases de Niños' : 'Joven/Adulto · clases de Jóvenes y Adultos' }}
           </span>
-        </li>
-        <li class="list-group-item text-danger" *ngIf="alumnosFiltrados.length === 0">
-          No se encontraron alumnos.
-        </li>
-      </ul>
-
-      <div class="form-text" *ngIf="inscripcion.alumno">{{ inscripcion.alumno.esMenor? 'Es menor de edad: solo puede inscribirse a clases de Niños.'
-            : 'Es mayor de edad: solo puede inscribirse a clases de Jóvenes y Adultos.' }}
-      </div>
-      <div class="form-text" *ngIf="!inscripcion.alumno">
-        Elegí un alumno de la lista para poder seleccionar su clase.
-      </div>
-    </div>
-
-    <div class="bloque-gris mb-3">
-    <h6 class="fw-bold mb-3">Clases del alumno</h6>
-
-  <div class="clase-item" *ngFor="let d of inscripcion.detalle; let i = index">
-    <div class="row g-2">
-
-      <div class="col-12" *ngIf="i === 0">
-          <span class="badge bg-dark">Clase principal</span>
-      </div>
-
-      <div class="col-md-6">
-        <label class="form-label">Clase</label>
-        <select class="form-select" [name]="'clase' + i" [(ngModel)]="d.clase"(ngModelChange)="onClaseChange(d, i)" [disabled]="!inscripcion.alumno" >
-          <option [ngValue]="undefined" disabled>Seleccione una clase</option>
-          <option *ngFor="let c of clasesDisponibles(i)" [ngValue]="c" [disabled]="cupoLleno(c)">
-            {{ c.disciplina }} - {{ c.categoria }} ({{ c.alumnos.length }}/{{ c.cupoMaximo }}){{ cupoLleno(c) ? ' - COMPLETA' : '' }}
-          </option>
-        </select>
-        <div class="form-text text-danger" *ngIf="d.clase && cupoLleno(d.clase)">
-          Esta clase ya no tiene cupo.
-        </div>
-      </div>
-
-        <div class="col-md-6">
-          <label class="form-label">Profesor</label>
-          <select class="form-select" [name]="'profesor' + i" [(ngModel)]="d.profesor" [disabled]="!d.clase">
-            <option [ngValue]="undefined" disabled>Seleccione un profesor</option>
-            <option *ngFor="let p of d.clase?.profesores" [ngValue]="p">{{ p.nombre }} {{ p.apellido }}</option>
-          </select>
         </div>
 
-       <div class="col-md-6">
-        <label class="form-label">Cantidad de clases</label>
+        <input type="text" class="form-control" id="busquedaAlumno" name="busquedaAlumno"
+          autocomplete="off" placeholder="Buscá por nombre, apellido o DNI..."
+          [(ngModel)]="terminoBusquedaAlumno"
+          (input)="onBuscarAlumno()"
+          (focus)="mostrarLista = true"
+          (blur)="mostrarLista = false">
 
-        <!-- Filas extra: bloques de 4 -->
-          <select *ngIf="i === 0 && inscripcion.modalidad === 'Paquete' && inscripcion.paquete"class="form-select" name="cantidad0"
-            [(ngModel)]="d.cantidadClases" (ngModelChange)="onCantidadPrincipalChange()">
-            <option *ngFor="let n of opcionesCantidad(0)" [ngValue]="n">{{ n }} clases</option>
-          </select>
-        <!-- Clase principal -->
-        <input *ngIf="i === 0 && !(inscripcion.modalidad === 'Paquete' && inscripcion.paquete)" type="number" class="form-control" min="1" name="cantidad0" [(ngModel)]="d.cantidadClases" [readOnly]="esOrdinaria">
-
-        <div class="form-text" *ngIf="i === 0 && inscripcion.modalidad === 'Paquete' && inscripcion.paquete">
-          Mínimo {{ obligatorias }} (obligatorias). Podés tomar más de esta clase hasta completar el paquete.
-        </div>
+        <ul class="list-group mt-1 border rounded" style="max-height: 200px; overflow-y: auto;" *ngIf="mostrarLista">
+          <li class="list-group-item list-group-item-action" style="cursor: pointer;"
+              *ngFor="let a of alumnosFiltrados" (mousedown)="seleccionarAlumno(a)">
+            <strong>{{ a.nombre }} {{ a.apellido }}</strong>
+            <span class="text-muted"> - DNI {{ a.documento }}</span>
+            <span class="badge ms-2" [ngClass]="a.esMenor ? 'bg-info text-dark' : 'bg-secondary'">
+              {{ a.esMenor ? 'Niño' : 'Joven/Adulto' }}
+            </span>
+          </li>
+          <li class="list-group-item text-danger" *ngIf="alumnosFiltrados.length === 0">
+            No se encontraron alumnos.
+          </li>
+        </ul>
       </div>
 
-        <div class="col-md-4 d-flex align-items-end">
-          <div class="etiquetas" *ngIf="d.clase">
+      <!-- Ficha médica (dato del alumno) -->
+      <div class="form-check form-switch ficha-medica mt-3">
+        <input class="form-check-input" type="checkbox" role="switch" id="fichaMedica"
+               [(ngModel)]="inscripcion.fichaMedica" name="fichaMedica">
+        <label class="form-check-label" for="fichaMedica">Presentó ficha médica</label>
+      </div>
+    </section>
+
+    <!-- ============ 2. CLASES ============ -->
+    <section class="seccion">
+      <h6 class="seccion-titulo"><span class="paso">2</span> Clases</h6>
+
+      <div class="clase-item" *ngFor="let d of inscripcion.detalle; let i = index">
+
+        <div class="clase-cabecera">
+          <span class="badge bg-dark" *ngIf="i === 0">Clase principal</span>
+          <span class="badge bg-secondary" *ngIf="i > 0">Clase {{ i + 1 }}</span>
+          <span class="etiquetas" *ngIf="d.clase">
             <span class="badge bg-light text-dark border">{{ d.clase.tipo }}</span>
             <span class="badge bg-light text-dark border">{{ d.clase.plan }}</span>
+          </span>
+          <button type="button" class="btn btn-sm btn-outline-danger ms-auto py-0" *ngIf="i > 0" (click)="quitarClase(i)">Quitar</button>
+        </div>
+
+        <div class="row g-2">
+          <!-- Clase -->
+          <div class="col-md-5">
+            <label class="form-label">Clase</label>
+            <select class="form-select" [name]="'clase' + i" [(ngModel)]="d.clase"
+                    (ngModelChange)="onClaseChange(d, i)" [disabled]="!inscripcion.alumno"
+                    [title]="!inscripcion.alumno ? 'Elegí un alumno primero' : ''">
+              <option [ngValue]="undefined" disabled>Seleccione una clase</option>
+              <option *ngFor="let c of clasesDisponibles(i)" [ngValue]="c" [disabled]="cupoLleno(c)">
+                {{ c.disciplina }} - {{ c.categoria }} ({{ c.alumnos.length }}/{{ c.cupoMaximo }}){{ cupoLleno(c) ? ' - COMPLETA' : '' }}
+              </option>
+            </select>
+            <div class="form-text text-danger" *ngIf="d.clase && cupoLleno(d.clase)">
+              Esta clase ya no tiene cupo.
+            </div>
+          </div>
+
+          <!-- Profesor -->
+          <div class="col-md-4">
+            <label class="form-label">Profesor</label>
+            <select class="form-select" [name]="'profesor' + i" [(ngModel)]="d.profesor" [disabled]="!d.clase">
+              <option [ngValue]="undefined" disabled>Seleccione un profesor</option>
+              <option *ngFor="let p of d.clase?.profesores" [ngValue]="p">{{ p.nombre }} {{ p.apellido }}</option>
+            </select>
+          </div>
+
+          <!-- Cantidad -->
+          <div class="col-md-3">
+            <label class="form-label">Cantidad</label>
+
+            <!-- Filas extra: bloques de 4 -->
+            <select *ngIf="i > 0" class="form-select" [name]="'cantidad' + i" [(ngModel)]="d.cantidadClases">
+              <option *ngFor="let n of opcionesCantidad(i)" [ngValue]="n">{{ n }} clases</option>
+            </select>
+
+            <!-- Clase principal con paquete: se puede subir desde el mínimo -->
+            <select *ngIf="i === 0 && inscripcion.modalidad === 'Paquete' && inscripcion.paquete"
+                    class="form-select" name="cantidad0"
+                    [(ngModel)]="d.cantidadClases" (ngModelChange)="onCantidadPrincipalChange()">
+              <option *ngFor="let n of opcionesCantidad(0)" [ngValue]="n">{{ n }} clases</option>
+            </select>
+
+            <!-- Clase principal en los demás casos -->
+            <input *ngIf="i === 0 && !(inscripcion.modalidad === 'Paquete' && inscripcion.paquete)"
+                   type="number" class="form-control" min="1" name="cantidad0"
+                   [(ngModel)]="d.cantidadClases" [readOnly]="esOrdinaria">
+
+            <div class="form-text" *ngIf="i === 0 && inscripcion.modalidad === 'Paquete' && inscripcion.paquete">
+              Mínimo {{ obligatorias }}.
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="col-md-2 d-grid align-items-end" *ngIf="i > 0">
-          <button type="button" class="btn btn-outline-danger" (click)="quitarClase(i)">Quitar</button>
+      <div class="d-grid mb-2" *ngIf="puedeAgregarClase">
+        <button type="button" class="btn btn-outline-success btn-sm" (click)="agregarClase()">+ Agregar clase</button>
+      </div>
+
+      <!-- Modalidad y paquete en la misma fila -->
+      <div class="row g-2 mt-1">
+        <div class="col-md-6" *ngIf="esOrdinaria">
+          <label for="modalidad" class="form-label">Modalidad ({{ plan }})</label>
+          <select class="form-select" id="modalidad" name="modalidad" required
+                  [(ngModel)]="inscripcion.modalidad" (ngModelChange)="onModalidadChange()">
+            <option [ngValue]="undefined" disabled>Seleccioná la modalidad</option>
+            <option value="Unitario">Unitario (1 clase)</option>
+            <option value="Paquete">Paquete</option>
+          </select>
+        </div>
+
+        <div class="col-md-6" *ngIf="inscripcion.modalidad === 'Paquete'">
+          <label for="paquete" class="form-label">Paquete elegido</label>
+          <select class="form-select" id="paquete" name="paquete" required
+                  [(ngModel)]="inscripcion.paquete" (ngModelChange)="onPaqueteChange()">
+            <option [ngValue]="undefined" disabled>Seleccioná un paquete</option>
+            <option *ngFor="let p of paquetesDisponibles" [ngValue]="p">{{ p }} clases</option>
+          </select>
         </div>
       </div>
-    </div>
 
-    <div class="d-grid mt-3" *ngIf="puedeAgregarClase">
-      <button type="button" class="btn btn-success" (click)="agregarClase()">+ Agregar clase</button>
-    </div>
-  </div>
-      
-      <!-- Modalidad: solo si la clase principal es ordinaria -->
-    <div class="mb-3" *ngIf="esOrdinaria">
-      <label for="modalidad" class="form-label">Modalidad ({{ plan }})</label>
-      <select class="form-select" id="modalidad" name="modalidad" required [(ngModel)]="inscripcion.modalidad" (ngModelChange)="onModalidadChange()">
-        <option [ngValue]="undefined" disabled>Seleccioná la modalidad</option>
-        <option value="Unitario">Unitario (1 clase)</option>
-        <option value="Paquete">Paquete</option>
-      </select>
-    </div>
-    <!-- Paquete: solo si eligió Paquete -->
-    <div class="mb-3" *ngIf="inscripcion.modalidad === 'Paquete'">
-      <label for="paquete" class="form-label">Paquete elegido</label>
-      <select class="form-select" id="paquete" name="paquete" required [(ngModel)]="inscripcion.paquete" (ngModelChange)="onPaqueteChange()">
-        <option [ngValue]="undefined" disabled>Seleccioná un paquete</option>
-        <option *ngFor="let p of paquetesDisponibles" [ngValue]="p">{{ p }} clases</option>
-      </select>
-
-      <div class="mt-2" *ngIf="inscripcion.paquete">
+      <div class="mt-2" *ngIf="inscripcion.modalidad === 'Paquete' && inscripcion.paquete">
         <span class="badge" [ngClass]="restantes === 0 ? 'bg-success' : restantes < 0 ? 'bg-danger' : 'bg-warning text-dark'">
           {{ asignadas }} / {{ inscripcion.paquete }} clases asignadas
         </span>
         <span class="form-text ms-2" *ngIf="restantes > 0">Faltan {{ restantes }}.</span>
         <span class="form-text ms-2 text-danger" *ngIf="restantes < 0">Te pasaste por {{ -restantes }}.</span>
       </div>
-    </div>
-    
-    <!-- Precios -->
-    <div class="row">
-      <div class="col-md-6 mb-3">
-        <label for="precioInscripcion" class="form-label">Precio de la inscripción</label>
-        <div class="input-group">
-          <span class="input-group-text">$</span>
-          <input type="number" class="form-control" id="precioInscripcion" min="0" step="0.01"
-                name="inscripcionImporte" placeholder="0,00" required
-                [(ngModel)]="inscripcion.inscripcionImporte"
-                [readOnly]="!candado.checked" />
+    </section>
 
-          <!-- Candado: tildado = desbloqueado. El (change) hace que Angular refresque la vista -->
-          <input type="checkbox" class="btn-check" id="candadoPrecio" name="candadoPrecio"
-                #candado autocomplete="off" (change)="0">
-          <label class="btn btn-outline-secondary" for="candadoPrecio"
-                [title]="candado.checked ? 'Volver a bloquear' : 'Desbloquear para modificar el precio'">
-            {{ candado.checked ? '🔓' : '🔒' }}
-          </label>
+    <!-- ============ 3. PAGO ============ -->
+    <section class="seccion">
+      <h6 class="seccion-titulo">
+        <span class="paso">3</span> Pago
+        <small class="ms-auto text-muted fw-normal" *ngIf="accion == 'new'">Vence el último día de este mes</small>
+      </h6>
+
+      <div class="row g-2">
+        <!-- Matrícula con candado -->
+        <div class="col-md-4">
+          <label for="precioInscripcion" class="form-label">Matrícula</label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="number" class="form-control" id="precioInscripcion" min="0" step="0.01"
+                   name="inscripcionImporte" placeholder="0,00" required
+                   [(ngModel)]="inscripcion.inscripcionImporte"
+                   [readOnly]="!candado.checked" />
+
+            <!-- Candado: tildado = desbloqueado. El (change) hace que Angular refresque la vista -->
+            <input type="checkbox" class="btn-check" id="candadoPrecio" name="candadoPrecio"
+                   #candado autocomplete="off" (change)="0">
+            <label class="btn btn-outline-secondary" for="candadoPrecio"
+                   [title]="candado.checked ? 'Volver a bloquear' : 'Desbloquear para modificar el precio'">
+              {{ candado.checked ? '🔓' : '🔒' }}
+            </label>
+          </div>
         </div>
-        <div class="form-text">
-          {{ candado.checked ? 'Precio desbloqueado: podés modificarlo.' : 'Precio fijo. Tocá el candado para modificarlo.' }}
+
+        <!-- Forma de pago -->
+        <div class="col-md-4">
+          <label for="formaPago" class="form-label">Forma de pago</label>
+          <select class="form-select" id="formaPago" [(ngModel)]="inscripcion.formaPago" name="formaPago" required>
+            <option value="" selected disabled>Seleccioná</option>
+            <option value="QR">QR</option>
+            <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
+            <option value="Tarjeta de Débito Automático">Tarjeta de Débito Automático</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Efectivo">Efectivo</option>
+          </select>
+        </div>
+
+        <!-- Total -->
+        <div class="col-md-4">
+          <label for="importe" class="form-label">Total a cobrar</label>
+          <div class="input-group">
+            <span class="input-group-text">$</span>
+            <input type="number" class="form-control" id="importe" min="0" step="0.01"
+                   placeholder="0,00" [(ngModel)]="inscripcion.importe" name="importe" required />
+          </div>
         </div>
       </div>
-    </div>
-    <!-- Forma de pago -->
-    <div class="mb-3">
-      <label for="formaPago" class="form-label">Forma de pago</label>
-      <select class="form-select" id="formaPago" [(ngModel)]="inscripcion.formaPago" name="formaPago" required>
-        <option value="" selected disabled>Seleccioná la forma de pago</option>
-        <option value="QR">QR</option>
-        <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
-        <option value="Tarjeta de Débito Automático">Tarjeta de Débito Automático</option>
-        <option value="Transferencia">Transferencia</option>
-        <option value="Efectivo">Efectivo</option>
-      </select>
-    </div>
 
-    <!-- Importe -->
-    <div class="mb-3">
-      <label for="importe" class="form-label">Importe</label>
-      <div class="input-group">
-        <span class="input-group-text">$</span>
-        <input type="number" class="form-control" id="importe" min="0" step="0.01" placeholder="0,00" [(ngModel)]="inscripcion.importe" name="importe" required />
+      <!-- Fechas: solo al editar -->
+      <div class="row g-2 mt-1" *ngIf="accion == 'update'">
+        <div class="col-md-6">
+          <label class="form-label">Fecha de pago</label>
+          <input type="text" class="form-control" readonly [value]="inscripcion.fechaPago | date:'dd/MM/yyyy HH:mm'">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Fecha de vencimiento</label>
+          <input type="text" class="form-control" readonly [value]="inscripcion.fechaVencimiento | date:'dd/MM/yyyy'">
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Fechas -->
-    <div class="row">
-      <div class="col-md-6 mb-3" *ngIf="accion == 'update'">
-        <label class="form-label">Fecha de pago</label>
-        <input type="text" class="form-control" readonly [value]="inscripcion.fechaPago | date:'dd/MM/yyyy HH:mm'">
-      </div>
-      <div class="col-md-6 mb-3" *ngIf="accion == 'update'">
-        <label class="form-label">Fecha de vencimiento</label>
-        <input type="text" class="form-control" readonly [value]="inscripcion.fechaVencimiento | date:'dd/MM/yyyy'">
-      </div>
-    </div>
-    <div class="form-text mb-3" *ngIf="accion == 'new'">La fecha de pago es la de hoy y el vencimiento es el último día de este mes.</div>
-    <!-- Ficha médica -->
-    <div class="mb-3">
-    <div class="form-check form-switch ficha-medica">
-        <input class="form-check-input" type="checkbox" role="switch" id="fichaMedica" [(ngModel)]="inscripcion.fichaMedica" name="fichaMedica" >
-        <label class="form-check-label" for="fichaMedica">Presentó ficha médica</label>
-    </div>
-    <div class="form-text">Activalo si el alumno entregó la ficha médica.</div>
-    </div>
     <!-- Botones -->
     <div class="botones">
       <button *ngIf="accion == 'new'" type="button" class="btn btn-primary" [disabled]="!puedeGuardar" (click)="registrarInscripcion()">Registrar Inscripción</button>
       <button *ngIf="accion == 'update'" type="button" class="btn btn-secondary" [disabled]="!puedeGuardar" (click)="actualizarInscripcion()">Actualizar</button>
-      <button *ngIf="accion == 'update'" type="button" class="btn btn-danger" (click)="volver()" >Cancelar</button>
+      <button *ngIf="accion == 'update'" type="button" class="btn btn-danger" (click)="volver()">Cancelar</button>
     </div>
   </form>
 </div>
