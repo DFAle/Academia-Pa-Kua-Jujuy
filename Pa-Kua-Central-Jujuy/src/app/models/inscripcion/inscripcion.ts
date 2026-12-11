@@ -1,11 +1,11 @@
 import { Alumno } from "../alumno/alumno";
-import { Clases } from "../clases/clases";
+import { Clases, HorarioClase } from "../clases/clases";
 import { Profesor } from "../maestro/maestro";
 export class DetalleInscripcion {
     clase?: Clases;  // cada clase
     profesor?: Profesor;  //cada profesor y su propio paquete de esa clase
     cantidadClases!: number;   // cuántas clases del paquete toma con esta clase y este profe
-    
+    horarios:Array<HorarioClase> = [];
 }
 export class Inscripcion {
     _id!:string;

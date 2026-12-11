@@ -5,7 +5,7 @@ import { DetalleInscripcion, Inscripcion } from '../../models/inscripcion/inscri
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
-import { Clases } from '../../models/clases/clases';
+import { Clases,HorarioClase } from '../../models/clases/clases';
 import { Alumno } from '../../models/alumno/alumno';
 import { AlumnoService } from '../../services/alumnoService/alumno-service';
 
@@ -58,6 +58,7 @@ export class RegisterInscripcion {
   }
 
   onClaseChange(d: DetalleInscripcion, index: number) {
+    d.horarios = [];
     const sigueValido = d.clase?.profesores.some(p => p._id === d.profesor?._id);
     if (!sigueValido) d.profesor = undefined;
     if (index === 0) {
@@ -92,7 +93,11 @@ export class RegisterInscripcion {
       alert(`La clase ${sinCupo.disciplina} no tiene cupo disponible.`);
       return;
     }
-
+    const sinHorario = this.inscripcionService.horarioSinCupo(this.inscripcion);
+    if (sinHorario) {
+      alert(`El horario ${sinHorario} no tiene cupo disponible.`);
+      return;
+    }
     if (!this.inscripcionService.addInscripcion(this.inscripcion)) {
       alert('No se pudo registrar: el alumno ya está inscripto.');
       return;
@@ -177,9 +182,10 @@ export class RegisterInscripcion {
   get puedeGuardar(): boolean {
     const i = this.inscripcion;
     if (!i.alumno || !this.principal?.clase) return false;
-    if (i.detalle.some(d => d.clase && this.cupoLleno(d.clase))) return false;
-
-    if (!i.detalle.every(d => d.clase && d.profesor && d.cantidadClases >= 1)) return false;
+    //if (i.detalle.some(d => d.clase && this.cupoLleno(d.clase))) return false;
+    if (i.detalle.some(d => d.clase && d.horarios.some(h => this.horarioLleno(h, d)))) return false;
+    if (!i.detalle.every(d => d.clase && d.profesor && d.cantidadClases >= 1 && d.horarios.length >= 1)) return false;
+    //if (!i.detalle.every(d => d.clase && d.profesor && d.cantidadClases >= 1)) return false;
     if (!this.esOrdinaria) return true;
     if (i.modalidad === 'Unitario') return i.detalle.length === 1 && this.principal.cantidadClases === 1;
 
@@ -230,5 +236,30 @@ export class RegisterInscripcion {
     this.inscripcion.alumno = a;
     this.terminoBusquedaAlumno = `${a.nombre} ${a.apellido}`;
     this.mostrarLista = false;
+  }
+
+  horarioElegido(d: DetalleInscripcion, h: HorarioClase): boolean {
+    const key = this.inscripcionService.horarioKey(h);
+    return d.horarios.some(x => this.inscripcionService.horarioKey(x) === key);
+  }
+
+  toggleHorario(d: DetalleInscripcion, h: HorarioClase) {
+    const key = this.inscripcionService.horarioKey(h);
+    if (this.horarioElegido(d, h)) {
+      d.horarios = d.horarios.filter(x => this.inscripcionService.horarioKey(x) !== key);
+    } else {
+      d.horarios.push(h);
+    }
+  }
+
+  horarioLleno(h: HorarioClase, d: DetalleInscripcion): boolean {
+    return d.clase? this.inscripcionService.horarioLleno(d.clase, h, this.inscripcion._id): false;
+  }
+  plazasTomadas(c: Clases): number {
+    return this.inscripcionService.plazasTomadas(c);
+  }
+
+  plazasTotales(c: Clases): number {
+    return this.inscripcionService.plazasTotales(c);
   }
 }

@@ -51,7 +51,7 @@
       <h6 class="seccion-titulo"><span class="paso">2</span> Clases</h6>
 
       <div class="clase-item" *ngFor="let d of inscripcion.detalle; let i = index">
-
+        
         <div class="clase-cabecera">
           <span class="badge bg-dark" *ngIf="i === 0">Clase principal</span>
           <span class="badge bg-secondary" *ngIf="i > 0">Clase {{ i + 1 }}</span>
@@ -61,7 +61,7 @@
           </span>
           <button type="button" class="btn btn-sm btn-outline-danger ms-auto py-0" *ngIf="i > 0" (click)="quitarClase(i)">Quitar</button>
         </div>
-
+        
         <div class="row g-2">
           <!-- Clase -->
           <div class="col-md-5">
@@ -71,14 +71,15 @@
                     [title]="!inscripcion.alumno ? 'Elegí un alumno primero' : ''">
               <option [ngValue]="undefined" disabled>Seleccione una clase</option>
               <option *ngFor="let c of clasesDisponibles(i)" [ngValue]="c" [disabled]="cupoLleno(c)">
-                {{ c.disciplina }} - {{ c.categoria }} ({{ c.alumnos.length }}/{{ c.cupoMaximo }}){{ cupoLleno(c) ? ' - COMPLETA' : '' }}
+                {{ c.disciplina }} - {{ c.categoria }} ({{ plazasTomadas(c) }}/{{ plazasTotales(c) }}){{ cupoLleno(c) ? ' - COMPLETA' : '' }}
               </option>
             </select>
             <div class="form-text text-danger" *ngIf="d.clase && cupoLleno(d.clase)">
               Esta clase ya no tiene cupo.
             </div>
+            
           </div>
-
+          
           <!-- Profesor -->
           <div class="col-md-4">
             <label class="form-label">Profesor</label>
@@ -112,10 +113,34 @@
             <div class="form-text" *ngIf="i === 0 && inscripcion.modalidad === 'Paquete' && inscripcion.paquete">
               Mínimo {{ obligatorias }}.
             </div>
+            
+          </div>
+          <!-- Horarios de la clase -->
+        <div class="horarios mt-2" *ngIf="d.clase">
+          <label class="form-label">Horarios</label>
+
+          <div class="horarios-grid">
+            <label class="horario-op" *ngFor="let h of d.clase.cronograma"
+                  [class.lleno]="horarioLleno(h, d)"
+                  [class.elegido]="horarioElegido(d, h)">
+              <input type="checkbox" class="form-check-input"
+                    [checked]="horarioElegido(d, h)"
+                    [disabled]="horarioLleno(h, d)"
+                    (change)="toggleHorario(d, h)">
+              <span class="horario-dia">{{ h.dia }}</span>
+              <span class="horario-hora">{{ h.horaInicio }} – {{ h.horaFin }}</span>
+              <span class="horario-cupo">{{ h.inscriptos || 0 }}/{{ h.cupoPorHorario }}</span>
+            </label>
+          </div>
+
+          <div class="form-text text-danger" *ngIf="d.horarios.length === 0">
+            Elegí al menos un horario.
           </div>
         </div>
+        </div>
+        
       </div>
-
+      
       <div class="d-grid mb-2" *ngIf="puedeAgregarClase">
         <button type="button" class="btn btn-outline-success btn-sm" (click)="agregarClase()">+ Agregar clase</button>
       </div>

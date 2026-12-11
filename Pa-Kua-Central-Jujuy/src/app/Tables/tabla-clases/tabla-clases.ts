@@ -45,12 +45,6 @@ export class TablaClases {
   }
 
   getInscriptosTotales(clase: Clases): number {
-    if (clase.cronograma?.some((h) => h.inscriptos !== undefined)) {
-      return clase.cronograma.reduce(
-        (total, h) => total + (Number(h.inscriptos) || 0),
-        0
-      );
-    }
-    return clase.alumnos?.length || 0;
+   return (clase.cronograma ?? []).reduce((total, h) => total + (Number(h.inscriptos) || 0), 0);
   }
 }
