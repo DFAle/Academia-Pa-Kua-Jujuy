@@ -246,60 +246,57 @@
   </section>
 
   <!-- ===== MODAL DATOS DEL TUTOR ===== -->
-  <div
-    class="modal fade show d-block"
-    tabindex="-1"
-    style="background: rgba(0, 0, 0, 0.5);"
-    *ngIf="alumnoSeleccionadoTutor"
-    (click)="cerrarModalTutor()"
-  >
+<div
+  class="modal fade show d-block"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.5);"
+  *ngIf="alumnoSeleccionadoTutor"
+  (click)="cerrarModalTutor()"
+>
     <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
-      <div class="modal-content border-0 shadow al-modal">
-        <div class="modal-header bg-danger text-white">
-          <h5 class="modal-title fs-6">
-            <i class="bi bi-shield-check me-2"></i>
-            Tutor de {{ alumnoSeleccionadoTutor.nombre }} {{ alumnoSeleccionadoTutor.apellido }}
-          </h5>
-          <button
-            type="button"
-            class="btn-close btn-close-white"
-            (click)="cerrarModalTutor()"
-          ></button>
+    <div class="modal-content border-0 shadow al-modal">
+
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title fs-6">
+          <i class="bi bi-shield-check me-2"></i>
+          Tutor de {{ alumnoSeleccionadoTutor.nombre }} {{ alumnoSeleccionadoTutor.apellido }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="cerrarModalTutor()"></button>
+      </div>
+
+      <div class="modal-body p-4" *ngIf="alumnoSeleccionadoTutor.tutor; else sinTutor">
+        <div class="mb-3">
+          <small class="d-block" style="color: var(--text-secondary);">Nombre completo</small>
+          <strong class="fs-5">
+            {{ alumnoSeleccionadoTutor.tutor.nombre }} {{ alumnoSeleccionadoTutor.tutor.apellido }}
+          </strong>
+          <span class="badge bg-secondary ms-2" *ngIf="alumnoSeleccionadoTutor.tutor.parentesco">
+            {{ alumnoSeleccionadoTutor.tutor.parentesco }}
+          </span>
         </div>
 
-        <div class="modal-body p-4" *ngIf="alumnoSeleccionadoTutor.tutor; else sinTutor">
-          <div class="mb-3">
-            <small class="d-block" style="color: var(--text-secondary);">Nombre completo</small>
-            <strong class="fs-5">
-              {{ alumnoSeleccionadoTutor.tutor.nombre }} {{ alumnoSeleccionadoTutor.tutor.apellido }}
-            </strong>
-            <span
-              class="badge bg-secondary ms-2"
-              *ngIf="alumnoSeleccionadoTutor.tutor.parentesco"
-            >
-              {{ alumnoSeleccionadoTutor.tutor.parentesco }}
-            </span>
-          </div>
-
-      <!-- Por si se marcó como menor pero no se cargaron datos -->
-        <ng-template #sinTutor>
-          <div class="modal-body p-4 text-center text-muted">
-            Este alumno no tiene datos de tutor cargados.
-          </div>
-        </ng-template>
-
-        <ng-template #sinTutor>
-          <div class="modal-body p-4 text-center" style="color: var(--text-secondary);">
-            Este alumno figura como menor de edad, pero no tiene datos de tutor cargados.
-          </div>
-        </ng-template>
-
-        <div class="modal-footer border-0 pt-0">
-          <button type="button" class="btn btn-secondary btn-sm px-3" (click)="cerrarModalTutor()">
-            Cerrar
-          </button>
+        <div>
+          <small class="d-block" style="color: var(--text-secondary);">Teléfono / Celular</small>
+          <strong class="fs-5">
+            <i class="bi bi-telephone-fill text-danger me-2"></i>
+            {{ alumnoSeleccionadoTutor.tutor.celular || 'No registrado' }}
+          </strong>
         </div>
       </div>
+
+      <ng-template #sinTutor>
+        <div class="modal-body p-4 text-center" style="color: var(--text-secondary);">
+          Este alumno no tiene datos de tutor cargados.
+        </div>
+      </ng-template>
+
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-secondary btn-sm px-3" (click)="cerrarModalTutor()">
+          Cerrar
+        </button>
+      </div>
+
     </div>
   </div>
+</div>
 </div>
