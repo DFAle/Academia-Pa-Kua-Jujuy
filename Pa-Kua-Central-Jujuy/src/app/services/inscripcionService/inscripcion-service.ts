@@ -3,7 +3,7 @@ import { DetalleInscripcion, Inscripcion } from '../../models/inscripcion/inscri
 import { ClasesServices } from '../clasesServices/clases-services';
 import { AlumnoService } from '../alumnoService/alumno-service';
 import { EstadoPago } from '../../models/estadoPago/estado-pago';
-import { Clases } from '../../models/clases/clases';
+import { Clases,HorarioClase} from '../../models/clases/clases';
 
 @Injectable({
   providedIn: 'root',
@@ -33,6 +33,7 @@ export class InscripcionService {
 
   addInscripcion(inscripcion: Inscripcion) :boolean{
     if (this.claseSinCupo(inscripcion)) return false;
+    if (this.horarioSinCupo(inscripcion)) return false;
     if (inscripcion.alumno && this.alumnoYaInscripto(inscripcion.alumno._id)) return false;
     
     const maxId = this.inscripcion.reduce((max, i) => Math.max(max, Number(i._id) || 0), 0);
@@ -45,6 +46,7 @@ export class InscripcionService {
  
   updateInscripcion(inscripcion: Inscripcion): boolean {
     if (this.claseSinCupo(inscripcion)) return false;
+    if (this.horarioSinCupo(inscripcion)) return false;
     this.inscripcion = this.inscripcion.map(i => i._id === inscripcion._id ? inscripcion : i);
     this.recalcularAlumnosEnClases();
     this.actualizarEstadosAlumnos();
@@ -66,15 +68,29 @@ export class InscripcionService {
 
   private recalcularAlumnosEnClases() {
     const clases = this.clasesServices.getClases();
-    clases.forEach(c => c.alumnos = []);
+    clases.forEach(c => {
+      c.alumnos = [];
+      c.cronograma.forEach(h => h.inscriptos = 0);
+    });
+
     this.inscripcion.forEach(ins => {
       const alumno = ins.alumno;
       if (!alumno || !this.ocupaCupo(ins)) return;
 
-      ins.detalle.forEach(d => {const clase = clases.find(c => c._id === d.clase?._id);
-        if (clase && !clase.alumnos.some(a => a._id === alumno._id)) {
+      ins.detalle.forEach(d => {
+        const clase = clases.find(c => c._id === d.clase?._id);
+        if (!clase) return;
+
+        // cupo total de la clase: el alumno cuenta UNA sola vez
+        if (!clase.alumnos.some(a => a._id === alumno._id)) {
           clase.alumnos.push(alumno);
         }
+
+        // cupo por horario: suma 1 en cada horario elegido
+        (d.horarios ?? []).forEach(elegido => {
+          const h = clase.cronograma.find(x => this.horarioKey(x) === this.horarioKey(elegido));
+          if (h) h.inscriptos = (h.inscriptos || 0) + 1;
+        });
       });
     });
   }
@@ -125,11 +141,53 @@ export class InscripcionService {
   }
   ////cupos
   cupoLleno(clase: Clases, alumnoId?: string): boolean {
-    const ocupados = clase.alumnos.filter(a => a._id !== alumnoId).length;
-    return ocupados >= clase.cupoMaximo;
+    const total = this.plazasTotales(clase);
+    if (!total) return false;                       // sin cupos definidos: sin límite
+    if (alumnoId && clase.alumnos.some(a => a._id === alumnoId)) return false;   // ya está adentro
+    return this.plazasTomadas(clase) >= total;
   }
   claseSinCupo(inscripcion: Inscripcion): Clases | undefined {
     return inscripcion.detalle.map(d => d.clase).find(c => c && this.cupoLleno(c, inscripcion.alumno?._id));
   }
- 
+  // Un horario no tiene _id: se identifica por día + hora
+  horarioKey(h: HorarioClase): string {
+    return `${h.dia}|${h.horaInicio}|${h.horaFin ?? ''}`;
+  }
+  plazasTomadas(clase: Clases): number {
+    return (clase.cronograma ?? []).reduce((total, h) => total + (h.inscriptos || 0), 0);
+  }
+  // Plazas totales = suma de cupoPorHorario
+  plazasTotales(clase: Clases): number {
+    return (clase.cronograma ?? []).reduce((total, h) => total + (Number(h.cupoPorHorario) || 0), 0);
+  }
+  // Cuántas inscripciones vigentes ocupan ese horario (se puede excluir una, para editar)
+  ocupantesHorario(clase: Clases, h: HorarioClase, excluirId?: string): number {
+    const key = this.horarioKey(h);
+    return this.inscripcion.filter(ins =>
+      ins._id !== excluirId &&
+      this.ocupaCupo(ins) &&
+      ins.detalle.some(d =>
+        d.clase?._id === clase._id &&
+        (d.horarios ?? []).some(x => this.horarioKey(x) === key)
+      )
+    ).length;
+  }
+
+  horarioLleno(clase: Clases, h: HorarioClase, excluirId?: string): boolean {
+    if (!h.cupoPorHorario) return false;   // sin cupo definido: sin límite
+    return this.ocupantesHorario(clase, h, excluirId) >= h.cupoPorHorario;
+  }
+
+  // Devuelve un texto con el primer horario sin cupo (o undefined si todo está bien)
+  horarioSinCupo(inscripcion: Inscripcion): string | undefined {
+    for (const d of inscripcion.detalle) {
+      if (!d.clase) continue;
+      for (const h of d.horarios ?? []) {
+        if (this.horarioLleno(d.clase, h, inscripcion._id)) {
+          return `${d.clase.disciplina} ${h.dia} ${h.horaInicio}`;
+        }
+      }
+    }
+    return undefined;
+  }
 }
