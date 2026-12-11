@@ -29,6 +29,7 @@ export class RegisterClases {
     dia: '',
     horaInicio: '',
     horaFin: '',
+    cupoPorHorario:0
   };
 
   constructor(private activatedRoute: ActivatedRoute,private router: Router,private serviceClases: ClasesServices,private profeService: ProfesorService,) {
@@ -77,6 +78,7 @@ export class RegisterClases {
       dia: '',
       horaInicio: '',
       horaFin: '',
+      cupoPorHorario:0
     };
   }
   eliminarHorario(index: number): void {

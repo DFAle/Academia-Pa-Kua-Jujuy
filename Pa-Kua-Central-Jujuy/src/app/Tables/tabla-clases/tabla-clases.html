@@ -71,15 +71,21 @@
                 <span *ngFor="let h of c.cronograma" class="clase-horario">
                   <strong>{{ h.dia }}:</strong>
                   {{ h.horaInicio }} - {{ h.horaFin }}
+                  <span
+                    class="horario-cupo"
+                    [class.lleno]="(h.inscriptos || 0) >= h.cupoPorHorario"
+                  >
+                    {{ h.inscriptos || 0 }}/{{ h.cupoPorHorario }}
+                  </span>
                 </span>
               </div>
             </td>
             <td class="text-center">
               <span class="pf-alumnos">
-                {{ c.alumnos.length }} / {{ c.cupoMaximo }}
+                {{ getInscriptosTotales(c) }} / {{ getCupoTotal(c) }}
               </span>
             </td>
-
+            
             <!-- PLAN -->
             <td class="text-center">
               <span class="pf-esp">
