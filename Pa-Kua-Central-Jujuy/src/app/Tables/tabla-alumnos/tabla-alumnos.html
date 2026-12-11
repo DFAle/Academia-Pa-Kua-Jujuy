@@ -191,7 +191,7 @@
             <td class="al-id">#{{ a._id }}</td>
             <td>
               <div class="al-persona">
-                <span class="al-persona-nombre">{{ a.nombre }}</span>
+                <span class="al-persona-nombre">{{ a.nombre }} {{a.apellido}}</span>
                 <span class="al-persona-mail">{{ a.email }}</span>
               </div>
             </td>
@@ -199,13 +199,7 @@
             <div class="d-flex align-items-center gap-2">
               <span class="al-edad">{{ a.edadActual }}</span>
               
-              <button
-                *ngIf="a.tutor"
-                type="button"
-                class="btn btn-sm btn-outline-danger py-0 px-2"
-                style="font-size: 0.78rem;"
-                title="Ver datos del tutor responsable"
-                (click)="verTutor(a)"
+              <button *ngIf="a.tutor" type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size: 0.78rem;" title="Ver datos del tutor responsable" (click)="verTutor(a)"
               >
                 <i class="bi bi-shield-check me-1"></i>Tutor
               </button>

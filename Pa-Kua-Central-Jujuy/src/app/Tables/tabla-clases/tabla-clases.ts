@@ -19,6 +19,7 @@ export class TablaClases {
 
   listarClases(): void {
     this.clases = this.serviceClases.getClases();
+    console.log(this.clases);
   }
 
   registrarClase(): void {

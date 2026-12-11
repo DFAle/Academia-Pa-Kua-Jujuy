@@ -387,3 +387,37 @@ body.dark-mode .fc-input[type="time"]::-webkit-calendar-picker-indicator {
     flex-direction: column;
   }
 }
+/* MINI INPUT EDITABLE DE CUPO POR TURNO */
+
+.fc-cupo-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .2rem .45rem;
+  border-radius: .5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  transition: border-color .15s ease;
+}
+
+.fc-cupo-edit:focus-within {
+  border-color: var(--primary-color);
+}
+
+.fc-cupo-mini-input {
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary-color);
+  font-size: .78rem;
+  font-weight: 800;
+  text-align: center;
+  outline: none;
+}
+
+.fc-cupo-edit span {
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}

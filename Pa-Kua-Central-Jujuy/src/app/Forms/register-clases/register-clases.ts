@@ -116,10 +116,21 @@ export class RegisterClases {
     this.router.navigate(['gestionClases']);
   }
   cargarClase(id: string) {
-    this.clase = this.serviceClases.getClase(id);
+    const original = this.serviceClases.getClase(id);
+    this.clase = {
+      ...original,
+      profesores: [...(original.profesores || [])],
+      cronograma: (original.cronograma || []).map((h) => ({ ...h })),
+    };
+    this.calcularCupoTotal();
   }
 
   actualizarClase() {
+    this.clase.cronograma = this.clase.cronograma.map((h) => ({
+      ...h,
+      cupoPorHorario: Math.max(1, Number(h.cupoPorHorario) || 1),
+    }));
+    this.calcularCupoTotal();
     this.serviceClases.updateClase(this.clase);
     this.router.navigate(['gestionClases']);
   }
