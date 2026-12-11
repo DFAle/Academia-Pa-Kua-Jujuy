@@ -5,6 +5,8 @@ export interface HorarioClase {
   dia: string; // Ej: "Lunes"
   horaInicio: string; // Ej: "19:00"
   horaFin?: string; // Ej: "20:00" (opcional)
+  cupoPorHorario: number;
+  inscriptos?: number;
 }
 export class Clases {
   _id!: string;
