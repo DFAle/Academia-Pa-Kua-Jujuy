@@ -68,14 +68,15 @@
         <label class="form-label">Cantidad de clases</label>
 
         <!-- Filas extra: bloques de 4 -->
-        <select *ngIf="i > 0" class="form-select" [name]="'cantidad' + i" [(ngModel)]="d.cantidadClases">
-          <option *ngFor="let n of opcionesCantidad(i)" [ngValue]="n">{{ n }} clases</option>
-        </select>
+          <select *ngIf="i === 0 && inscripcion.modalidad === 'Paquete' && inscripcion.paquete"class="form-select" name="cantidad0"
+            [(ngModel)]="d.cantidadClases" (ngModelChange)="onCantidadPrincipalChange()">
+            <option *ngFor="let n of opcionesCantidad(0)" [ngValue]="n">{{ n }} clases</option>
+          </select>
         <!-- Clase principal -->
-        <input *ngIf="i === 0" type="number" class="form-control" min="1" [name]="'cantidad' + i" [(ngModel)]="d.cantidadClases" [readOnly]="esOrdinaria">
+        <input *ngIf="i === 0 && !(inscripcion.modalidad === 'Paquete' && inscripcion.paquete)" type="number" class="form-control" min="1" name="cantidad0" [(ngModel)]="d.cantidadClases" [readOnly]="esOrdinaria">
 
         <div class="form-text" *ngIf="i === 0 && inscripcion.modalidad === 'Paquete' && inscripcion.paquete">
-           Obligatorias del paquete (se completan solas).
+          Mínimo {{ obligatorias }} (obligatorias). Podés tomar más de esta clase hasta completar el paquete.
         </div>
       </div>
 
@@ -122,15 +123,30 @@
         <span class="form-text ms-2 text-danger" *ngIf="restantes < 0">Te pasaste por {{ -restantes }}.</span>
       </div>
     </div>
-        <!-- Precios -->
+    
+    <!-- Precios -->
     <div class="row">
-        <div class="col-md-6 mb-3">
-            <label for="precioInscripcion" class="form-label">Precio de la inscripción</label>
-            <div class="input-group">
-            <span class="input-group-text">$</span>
-            <input type="number" class="form-control" id="precioInscripcion" min="0" step="0.01" [(ngModel)]="inscripcion.inscripcionImporte" name="inscripcionImporte" placeholder="0,00" required />
-            </div>
+      <div class="col-md-6 mb-3">
+        <label for="precioInscripcion" class="form-label">Precio de la inscripción</label>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <input type="number" class="form-control" id="precioInscripcion" min="0" step="0.01"
+                name="inscripcionImporte" placeholder="0,00" required
+                [(ngModel)]="inscripcion.inscripcionImporte"
+                [readOnly]="!candado.checked" />
+
+          <!-- Candado: tildado = desbloqueado. El (change) hace que Angular refresque la vista -->
+          <input type="checkbox" class="btn-check" id="candadoPrecio" name="candadoPrecio"
+                #candado autocomplete="off" (change)="0">
+          <label class="btn btn-outline-secondary" for="candadoPrecio"
+                [title]="candado.checked ? 'Volver a bloquear' : 'Desbloquear para modificar el precio'">
+            {{ candado.checked ? '🔓' : '🔒' }}
+          </label>
         </div>
+        <div class="form-text">
+          {{ candado.checked ? 'Precio desbloqueado: podés modificarlo.' : 'Precio fijo. Tocá el candado para modificarlo.' }}
+        </div>
+      </div>
     </div>
     <!-- Forma de pago -->
     <div class="mb-3">

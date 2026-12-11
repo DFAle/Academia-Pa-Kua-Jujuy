@@ -25,6 +25,7 @@ export class RegisterInscripcion {
   mostrarLista: boolean = false;
   constructor(private activatedRouter:ActivatedRoute,private inscripcionService:InscripcionService,private clasesServices:ClasesServices, private router:Router,private alumnoService:AlumnoService){
     this.inscripcion= new Inscripcion();
+    this.inscripcion.inscripcionImporte = 21000;
     this.listaClases = new Array<Clases>();
     this.listaAlumnos = new Array<Alumno>();
     this.obtenerClases();
@@ -204,6 +205,7 @@ export class RegisterInscripcion {
 
     if (i.modalidad === 'Paquete') {
       if (!i.paquete || this.restantes !== 0) return false;
+      if (this.principal.cantidadClases < this.obligatorias) return false; 
       return i.detalle.slice(1).every(d => d.cantidadClases % this.BLOQUE === 0);
     }
     return false;
@@ -211,13 +213,15 @@ export class RegisterInscripcion {
   // Opciones de cantidad para una fila extra: 4, 8, 12... sin pasarse de lo que falta
   opcionesCantidad(index: number): number[] {
     const actual = Number(this.inscripcion.detalle[index]?.cantidadClases) || 0;
-    const maximo = this.restantes + actual;          // lo que puede tomar esta fila
+    const maximo = this.restantes + actual;                        // lo que puede tomar esta fila
+    const minimo = index === 0 ? this.obligatorias : this.BLOQUE;  // la principal arranca en 8
     const opciones: number[] = [];
-    for (let n = this.BLOQUE; n <= maximo; n += this.BLOQUE) opciones.push(n);
+    for (let n = minimo; n <= maximo; n += this.BLOQUE) opciones.push(n);
     return opciones;
   }
- 
-
+  onCantidadPrincipalChange() {
+    this.inscripcion.detalle.splice(1);
+  }
   get alumnosFiltrados(): Alumno[] {
     const texto = this.terminoBusquedaAlumno.trim().toLowerCase();
     if (texto === '') return this.listaAlumnos;
