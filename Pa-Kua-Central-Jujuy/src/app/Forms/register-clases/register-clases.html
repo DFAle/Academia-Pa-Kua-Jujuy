@@ -43,14 +43,7 @@
             <!-- Nombre -->
             <div class="mb-3">
               <label for="nombre" class="fc-label">Nombre de la Disciplina</label>
-              <input
-                type="text"
-                class="fc-input"
-                id="nombre"
-                name="nombre"
-                placeholder="Ej: Arte Marcial, Tai Chi, Yoga Chino..."
-                [(ngModel)]="clase.disciplina"
-              />
+              <input type="text" class="fc-input"  id="nombre"  name="nombre" placeholder="Ej: Arte Marcial, Tai Chi, Yoga Chino..." [(ngModel)]="clase.disciplina" />
             </div>
 
             <!-- Categoría -->
@@ -68,13 +61,7 @@
             <div class="row g-3">
               <div [class]="clase.tipo ? 'col-12 col-sm-6' : 'col-12'">
                 <label for="tipoClase" class="fc-label">Tipo de Clase</label>
-                <select
-                  class="fc-select"
-                  id="tipoClase"
-                  name="tipoClase"
-                  [(ngModel)]="clase.tipo"
-                  (change)="clase.plan = ''"
-                >
+                <select class="fc-select" id="tipoClase" name="tipoClase" [(ngModel)]="clase.tipo" (change)="clase.plan = ''" >
                   <option value="" disabled selected>Seleccione el tipo</option>
                   @for (tip of opcionesTipo; track tip) {
                     <option [value]="tip">{{ tip }}</option>
@@ -85,12 +72,7 @@
               @if (clase.tipo === 'Ordinaria') {
                 <div class="col-12 col-sm-6">
                   <label for="planOrdinaria" class="fc-label">Plan Ordinaria</label>
-                  <select
-                    class="fc-select"
-                    id="planOrdinaria"
-                    name="planOrdinaria"
-                    [(ngModel)]="clase.plan"
-                  >
+                  <select class="fc-select" id="planOrdinaria" name="planOrdinaria" [(ngModel)]="clase.plan" >
                     <option value="" disabled selected>Seleccione plan</option>
                     @for (plan of opcionesPlanOrdinaria; track plan) {
                       <option [value]="plan">{{ plan }}</option>
@@ -100,11 +82,7 @@
               } @else if (clase.tipo === 'Extra Ordinaria') {
                 <div class="col-12 col-sm-6">
                   <label for="planExtra" class="fc-label">Plan Extra Ordinaria</label>
-                  <select
-                    class="fc-select"
-                    id="planExtra"
-                    name="planExtra"
-                    [(ngModel)]="clase.plan"
+                  <select class="fc-select" id="planExtra" name="planExtra" [(ngModel)]="clase.plan"
                   >
                     <option value="" disabled selected>Seleccione plan</option>
                     @for (plan of opcionesExtraOrdinaria; track plan) {
@@ -129,12 +107,7 @@
 
           <div class="fc-card-body">
             <div class="fc-add-row">
-              <select
-                class="fc-select"
-                id="profesor"
-                name="profesor"
-                [(ngModel)]="profesorSeleccionado"
-              >
+              <select class="fc-select" id="profesor" name="profesor" [(ngModel)]="profesorSeleccionado" >
                 <option [ngValue]="null" disabled selected>Seleccione un profesor...</option>
                 @for (profe of listaProfesores; track profe._id) {
                   <option [ngValue]="profe">{{ profe.nombre }} {{ profe.apellido }}</option>
@@ -154,11 +127,7 @@
                       <span class="fc-avatar">{{ p.nombre.charAt(0) }}{{ p.apellido.charAt(0) }}</span>
                       <span class="fc-item-titulo">{{ p.nombre }} {{ p.apellido }}</span>
                     </div>
-                    <button
-                      type="button"
-                      class="fc-btn-del"
-                      title="Quitar profesor"
-                      (click)="eliminarProfesor($index)"
+                    <button type="button" class="fc-btn-del" title="Quitar profesor" (click)="eliminarProfesor($index)"
                     >
                       <i class="bi bi-trash3"></i>
                     </button>
@@ -209,36 +178,17 @@
 
                 <div class="col-6 col-sm-3 col-md-3">
                   <label for="horaInicio" class="fc-label">Inicio</label>
-                  <input
-                    type="time"
-                    class="fc-input"
-                    id="horaInicio"
-                    name="horaInicio"
-                    [(ngModel)]="nuevoHorario.horaInicio"
-                  />
+                  <input type="time" class="fc-input" id="horaInicio" name="horaInicio" [(ngModel)]="nuevoHorario.horaInicio" />
                 </div>
 
                 <div class="col-6 col-sm-3 col-md-3">
                   <label for="horaFin" class="fc-label">Fin</label>
-                  <input
-                    type="time"
-                    class="fc-input"
-                    id="horaFin"
-                    name="horaFin"
-                    [(ngModel)]="nuevoHorario.horaFin"
-                  />
+                  <input type="time" class="fc-input" id="horaFin" name="horaFin" [(ngModel)]="nuevoHorario.horaFin" />
                 </div>
 
                 <div class="col-6 col-sm-6 col-md-2">
                   <label for="cupoHorario" class="fc-label">Cupo</label>
-                  <input
-                    type="number"
-                    min="1"
-                    class="fc-input text-center fw-bold"
-                    id="cupoHorario"
-                    name="cupoHorario"
-                    [(ngModel)]="nuevoHorario.cupoPorHorario"
-                  />
+                  <input type="number" min="1" class="fc-input text-center fw-bold" id="cupoHorario" name="cupoHorario" [(ngModel)]="nuevoHorario.cupoPorHorario" />
                 </div>
 
                 <div class="col-6 col-sm-6 col-md-12 mt-2">
@@ -250,6 +200,7 @@
             </div>
 
             <!-- Lista de horarios cargados -->
+          <!-- Lista de horarios cargados (con cupo editable en vivo) -->
             @if (clase.cronograma.length > 0) {
               <div class="fc-horarios-grid mt-3">
                 @for (item of clase.cronograma; track $index) {
@@ -265,7 +216,18 @@
                     </div>
 
                     <div class="d-flex align-items-center gap-2">
-                      <span class="fc-cupo-pill">{{ item.cupoPorHorario }} cupos</span>
+                      <div class="fc-cupo-edit" title="Modificar cupo de este turno">
+                        <input
+                          type="number"
+                          min="1"
+                          class="fc-cupo-mini-input"
+                          [(ngModel)]="item.cupoPorHorario"
+                          [name]="'cupoTurno_' + $index"
+                          (ngModelChange)="calcularCupoTotal()"
+                        />
+                        <span>cupos</span>
+                      </div>
+
                       <button
                         type="button"
                         class="fc-btn-del"
