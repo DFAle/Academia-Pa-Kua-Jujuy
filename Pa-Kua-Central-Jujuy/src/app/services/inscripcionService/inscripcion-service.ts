@@ -77,19 +77,19 @@ export class InscripcionService {
       const alumno = ins.alumno;
       if (!alumno || !this.ocupaCupo(ins)) return;
 
-      ins.detalle.forEach(d => {
-        const clase = clases.find(c => c._id === d.clase?._id);
+      ins.detalle.forEach(d => {const clase = clases.find(c => c._id === d.clase?._id);
         if (!clase) return;
 
-        // cupo total de la clase: el alumno cuenta UNA sola vez
-        if (!clase.alumnos.some(a => a._id === alumno._id)) {
-          clase.alumnos.push(alumno);
-        }
-
-        // cupo por horario: suma 1 en cada horario elegido
         (d.horarios ?? []).forEach(elegido => {
           const h = clase.cronograma.find(x => this.horarioKey(x) === this.horarioKey(elegido));
-          if (h) h.inscriptos = (h.inscriptos || 0) + 1;
+          if (!h) return;                                   // ese horario ya no existe
+
+          h.inscriptos = (h.inscriptos || 0) + 1;
+
+          // el alumno entra a la clase solo si tiene al menos un horario vigente
+          if (!clase.alumnos.some(a => a._id === alumno._id)) {
+            clase.alumnos.push(alumno);
+          }
         });
       });
     });
@@ -124,6 +124,7 @@ export class InscripcionService {
   }
 
   actualizarEstadosAlumnos() {
+    this.sincronizarConClases()
     this.alumnoService.getAlumnos().forEach(alumno => {
       const nuevo = this.calcularEstado(alumno._id);
       if (nuevo && alumno.estaPago?.nombre !== nuevo) {
@@ -133,28 +134,48 @@ export class InscripcionService {
     });
     this.recalcularAlumnosEnClases();
   }
+  // Alinea las inscripciones con el estado actual de las clases:
+  // - d.clase pasa a apuntar a la clase vigente (no a una copia vieja)
+  // - se quitan los horarios que ya no existen en el cronograma
+  // - se quitan los detalles cuya clase fue eliminada
+  private sincronizarConClases() {
+    const clases = this.clasesServices.getClases();
 
+    this.inscripcion.forEach(ins => {
+      ins.detalle = ins.detalle.filter(d => {
+        
+        if (!d.clase) return true;
+        const vigente = clases.find(c => c._id === d.clase!._id);
+        if (!vigente) return false;          // la clase se eliminó: se quita el detalle
+        d.clase = vigente;                   // referencia a la clase actual
+        if (d.profesor && !vigente.profesores.some(p => p._id === d.profesor!._id)) {d.profesor = undefined;}   // el usuario tendrá que elegir otro al editar
+        // se conservan solo los horarios que siguen existiendo, con el objeto actual
+        d.horarios = (d.horarios ?? []).map(elegido => vigente.cronograma.find(h => this.horarioKey(h) === this.horarioKey(elegido))).filter((h): h is HorarioClase => !!h);
+        return true;
+      });
+    });
+  }
   /////
   fechaSimulada?: Date;   // SOLO PARA PRUEBAS
   private ahora(): Date {
     return this.fechaSimulada ? new Date(this.fechaSimulada) : new Date();
   }
-  ////cupos
-  cupoLleno(clase: Clases, alumnoId?: string): boolean {
-    const total = this.plazasTotales(clase);
-    if (!total) return false;                       // sin cupos definidos: sin límite
-    if (alumnoId && clase.alumnos.some(a => a._id === alumnoId)) return false;   // ya está adentro
-    return this.plazasTomadas(clase) >= total;
+
+  // Clase llena = todos sus horarios (con cupo definido) están llenos
+  cupoLleno(clase: Clases, excluirId?: string): boolean {
+    const conCupo = (clase.cronograma ?? []).filter(h => h.cupoPorHorario);
+    if (conCupo.length === 0) return false;   // sin cupos definidos: sin límite
+    return conCupo.every(h => this.horarioLleno(clase, h, excluirId));
   }
   claseSinCupo(inscripcion: Inscripcion): Clases | undefined {
-    return inscripcion.detalle.map(d => d.clase).find(c => c && this.cupoLleno(c, inscripcion.alumno?._id));
+    return inscripcion.detalle.map(d => d.clase).find(c => c && this.cupoLleno(c, inscripcion._id));
   }
   // Un horario no tiene _id: se identifica por día + hora
   horarioKey(h: HorarioClase): string {
     return `${h.dia}|${h.horaInicio}|${h.horaFin ?? ''}`;
   }
-  plazasTomadas(clase: Clases): number {
-    return (clase.cronograma ?? []).reduce((total, h) => total + (h.inscriptos || 0), 0);
+  plazasTomadas(clase: Clases, excluirId?: string): number {
+    return (clase.cronograma ?? []).reduce((total, h) => total + this.ocupantesHorario(clase, h, excluirId), 0);
   }
   // Plazas totales = suma de cupoPorHorario
   plazasTotales(clase: Clases): number {
