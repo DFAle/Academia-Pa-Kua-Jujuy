@@ -1,28 +1,17 @@
 <div class="dashboard">
-    <header class="page-header">
+    <header class="page-header pt-5">
         <div class="breadcrumb">
-            SEDE CENTRAL JUJUY
-            <span>›</span>
-            GESTIÓN ACADÉMICA
-            <span>›</span>
-            <strong>PADRÓN DE ALUMNOS</strong>
+            SEDE CENTRAL JUJUY <span>›</span> GESTIÓN ACADÉMICA <span>›</span> <strong>PADRÓN DE ALUMNOS</strong>
         </div>
         <h1>Resumen de Estadísticas</h1>
         <span class="ciclo">● Ciclo Lectivo Activo • Noviembre 2026</span>
         <div class="header-actions">
-            <button class="btn-secondary" (click)="exportarPadron()">
-                ↓ Exportar Padrón
-            </button>
-
-            <button class="btn-secondary">
-                ⇄ Reasignación Rápida
-            </button>
-
-            <button class="btn-primary" (click)="nuevoAlumno()">
-                + Nuevo Alumno
-            </button>
+            <button class="btn-secondary" (click)="exportarPadron()"> ↓ Exportar Padrón </button>
+            <button class="btn-secondary"> ⇄ Reasignación Rápida </button>
+            <button class="btn-primary" (click)="nuevoAlumno()"> + Nuevo Alumno </button>
         </div>
     </header>
+    @if (isBrowser) {
     <!-- GRÁFICOS ESTADÍSTICOS -->
     <section class="charts-grid">
         <article class="chart-card">
@@ -65,4 +54,5 @@
             </div>
         </article>
     </section>
+    }
 </div>
