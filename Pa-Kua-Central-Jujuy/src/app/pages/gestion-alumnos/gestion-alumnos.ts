@@ -1,5 +1,5 @@
-
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { NgxEchartsDirective } from 'ngx-echarts';
@@ -39,6 +39,12 @@ interface Alumno {
 })
 
 export class GestionAlumnosComponent {
+
+  isBrowser: boolean;
+
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+    this.isBrowser = isPlatformBrowser(this.platformId);
+  }
 
   // =====================================
   // DATOS DE ALUMNOS
