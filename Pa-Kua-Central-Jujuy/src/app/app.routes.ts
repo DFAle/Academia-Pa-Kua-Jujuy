@@ -9,24 +9,26 @@ import { RegisterClases } from './Forms/register-clases/register-clases';
 import { RegisterAlumno } from './Forms/register-alumno/register-alumno';
 import { TablaInscripcion } from './Tables/tabla-inscripcion/tabla-inscripcion';
 import { RegisterInscripcion } from './Forms/register-inscripcion/register-inscripcion';
+import { GestionAlumnosComponent } from './pages/gestion-alumnos/gestion-alumnos';
 export const routes: Routes = [
 
-    {path:"",redirectTo:"home",pathMatch:"full"},   //cambiar por home
-    {path:'home',component: Home},
-    {path:'Login',component: Login},
+    { path: "", redirectTo: "home", pathMatch: "full" },   //cambiar por home
+    { path: 'home', component: Home },
+    { path: 'Login', component: Login },
 
-    {path:"gestionprofesores",component:TablaProfesores},
-    {path:"gestionprofesores/registerProfesor/:id",component:RegisterProfesor},
+    { path: "gestionprofesores", component: TablaProfesores },
+    { path: "gestionprofesores/registerProfesor/:id", component: RegisterProfesor },
 
-    {path:"gestionAlumnos",component:TablaAlumnos},
-    {path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno},       //registerAlumno/:id
+    { path: "gestionAlumnos", component: TablaAlumnos },
+    { path: "gestionAlumnos/registerAlumno/:id", component: RegisterAlumno },       //registerAlumno/:id
     //{path:"gestionAlumnos/registerAlumno/:id",component:RegisterAlumno}  
-    
-    {path:"gestionClases", component: TablaClases},  
-    {path:"registrarClases/:id", component: RegisterClases},
-    
 
-    {path:"gestionInscripcion",component:TablaInscripcion},
-    {path:"gestionInscripcion/registerInscripcion/:id",component:RegisterInscripcion},
-      
+    { path: "gestionClases", component: TablaClases },
+    { path: "registrarClases/:id", component: RegisterClases },
+
+
+    { path: "gestionInscripcion", component: TablaInscripcion },
+    { path: "gestionInscripcion/registerInscripcion/:id", component: RegisterInscripcion },
+    { path: 'gestion-alumnos', component: GestionAlumnosComponent }
+
 ];

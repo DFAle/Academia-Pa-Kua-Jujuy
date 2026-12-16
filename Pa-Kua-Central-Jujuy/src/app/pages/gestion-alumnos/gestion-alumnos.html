@@ -1,0 +1,68 @@
+<div class="dashboard">
+    <header class="page-header">
+        <div class="breadcrumb">
+            SEDE CENTRAL JUJUY
+            <span>›</span>
+            GESTIÓN ACADÉMICA
+            <span>›</span>
+            <strong>PADRÓN DE ALUMNOS</strong>
+        </div>
+        <h1>Resumen de Estadísticas</h1>
+        <span class="ciclo">● Ciclo Lectivo Activo • Noviembre 2026</span>
+        <div class="header-actions">
+            <button class="btn-secondary" (click)="exportarPadron()">
+                ↓ Exportar Padrón
+            </button>
+
+            <button class="btn-secondary">
+                ⇄ Reasignación Rápida
+            </button>
+
+            <button class="btn-primary" (click)="nuevoAlumno()">
+                + Nuevo Alumno
+            </button>
+        </div>
+    </header>
+    <!-- GRÁFICOS ESTADÍSTICOS -->
+    <section class="charts-grid">
+        <article class="chart-card">
+            <div class="chart-header">
+                <div>
+                    <h3>Estado de los alumnos</h3>
+                    <p>Distribución actual del padrón</p>
+                </div>
+
+                <span class="chart-icon">◉</span>
+            </div>
+            <div echarts [options]="estadoOptions()" class="chart">
+            </div>
+        </article>
+        <!-- GRÁFICO DE EDADES -->
+        <article class="chart-card">
+            <div class="chart-header">
+                <div>
+                    <h3>Distribución por edades</h3>
+                    <p>Cantidad de alumnos por rango etario</p>
+                </div>
+
+                <span class="chart-icon">▥</span>
+            </div>
+
+            <div echarts [options]="edadesOptions()" class="chart">
+            </div>
+        </article>
+        <!-- GRÁFICO DE MATRÍCULAS -->
+        <article class="chart-card chart-wide">
+
+            <div class="chart-header">
+                <div>
+                    <h3>Evolución de matrículas</h3>
+                    <p>Altas mensuales de alumnos (datos ilustrativos)</p>
+                </div>
+                <span class="chart-icon">↗</span>
+            </div>
+            <div echarts [options]="matriculasOptions" class="chart chart-large">
+            </div>
+        </article>
+    </section>
+</div>
