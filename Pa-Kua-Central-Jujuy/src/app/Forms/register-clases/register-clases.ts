@@ -6,6 +6,7 @@ import { FormsModule, NgModel } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ProfesorService } from '../../services/MaestroService/maestro-service';
 import { Profesor } from '../../models/maestro/maestro';
+import { InscripcionService } from '../../services/inscripcionService/inscripcion-service';
 
 @Component({
   selector: 'app-register-clases',
@@ -37,6 +38,7 @@ export class RegisterClases {
     private router: Router,
     private serviceClases: ClasesServices,
     private profeService: ProfesorService,
+    private inscripcionService: InscripcionService
   ) {
     this.inicarVariable();
     this.clase = new Clases();
@@ -113,6 +115,7 @@ export class RegisterClases {
 
   registrarClase() {
     this.serviceClases.addClass(this.clase);
+    this.inscripcionService.actualizarEstadosAlumnos();
     this.router.navigate(['gestionClases']);
   }
   cargarClase(id: string) {
@@ -132,6 +135,7 @@ export class RegisterClases {
     }));
     this.calcularCupoTotal();
     this.serviceClases.updateClase(this.clase);
+    this.inscripcionService.actualizarEstadosAlumnos();
     this.router.navigate(['gestionClases']);
   }
 

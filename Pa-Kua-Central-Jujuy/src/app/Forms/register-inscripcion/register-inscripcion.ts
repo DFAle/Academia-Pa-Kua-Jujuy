@@ -45,7 +45,7 @@ export class RegisterInscripcion {
     console.log(this.listaClases);
   }
   cupoLleno(c: Clases): boolean {
-    return this.inscripcionService.cupoLleno(c, this.inscripcion.alumno?._id);
+    return this.inscripcionService.cupoLleno(c, this.inscripcion._id);
   }
   agregarClase() {
     const detalle = new DetalleInscripcion();

@@ -3,6 +3,7 @@ import { Clases } from '../../models/clases/clases';
 import { ClasesServices } from '../../services/clasesServices/clases-services';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { InscripcionService } from '../../services/inscripcionService/inscripcion-service';
 
 @Component({
   selector: 'app-tabla-clases',
@@ -13,11 +14,12 @@ import { Router } from '@angular/router';
 export class TablaClases {
   clases: Array<Clases> = [];
 
-  constructor(private serviceClases: ClasesServices, private router: Router) {
+  constructor(private serviceClases: ClasesServices, private router: Router,private inscripcionService: InscripcionService) {
     this.listarClases();
   }
 
   listarClases(): void {
+    this.inscripcionService.actualizarEstadosAlumnos();
     this.clases = this.serviceClases.getClases();
     console.log(this.clases);
   }
@@ -32,6 +34,7 @@ export class TablaClases {
 
   eliminarClase(id: string): void {
     this.serviceClases.deleteClase(id);
+    this.inscripcionService.actualizarEstadosAlumnos();
   }
 
   getCupoTotal(clase: Clases): number {
