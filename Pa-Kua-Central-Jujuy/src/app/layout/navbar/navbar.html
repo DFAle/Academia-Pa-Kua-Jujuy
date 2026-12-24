@@ -41,7 +41,28 @@
         <a href="#" class="nav-link-custom">Finanzas y Reportes</a>
         <a href="#" class="nav-link-custom" [routerLink]="['gestionClases']">Clases</a>
         <a href="#" class="nav-link-custom" [routerLink]="['gestionInscripcion']">Inscripcion</a>
-        <a href="#" class="nav-link-custom" [routerLink]="['gestion-alumnos']">Estadisticas</a>
+        <div class="dropdown nav-dropdown">
+          <button type="button" class="nav-link-custom dropdown-toggle d-inline-flex align-items-center gap-1"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <span>Estadísticas</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li>
+              <a class="dropdown-item dropdown-item-custom" [routerLink]="['estadistica-general']">Resumen General</a>
+            </li>
+            <li>
+              <a class="dropdown-item dropdown-item-custom" [routerLink]="['estadistica-maestros-clases']">Maestros y
+                Clases</a>
+            </li>
+            <li>
+              <a class="dropdown-item dropdown-item-custom" [routerLink]="['estadistica-pagos']">Pagos y morosidad</a>
+            </li>
+            <li>
+              <a class="dropdown-item dropdown-item-custom" [routerLink]="['estadistica-facturacion']">Facturación y
+                finanzas</a>
+            </li>
+          </ul>
+        </div>
       </nav>
     </div>
 

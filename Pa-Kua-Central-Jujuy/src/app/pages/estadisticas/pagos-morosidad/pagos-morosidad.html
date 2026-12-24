@@ -1,0 +1,540 @@
+<div class="pagos-container">
+
+    <!-- =====================================
+       ENCABEZADO
+  ====================================== -->
+
+    <div class="page-header">
+        <div>
+            <h2>Pagos y Morosidad</h2>
+            <p>Control de cuotas, alumnos pendientes y seguimiento de pagos.</p>
+        </div>
+
+        <div class="periodo-selector">
+            <label for="periodo">Período seleccionado</label>
+            <input type="month" id="periodo" class="form-control" [(ngModel)]="periodoSeleccionado">
+        </div>
+    </div>
+
+
+    <!-- =====================================
+       INDICADORES KPI
+  ====================================== -->
+
+    <div class="row g-3 mb-4">
+
+        <!-- ALUMNOS CON DEUDA -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="kpi-card">
+
+                <div class="kpi-icon icon-red">
+                    <i class="bi bi-exclamation-circle"></i>
+                </div>
+
+                <div class="kpi-info">
+                    <span>Alumnos con deuda</span>
+                    <h3>{{ alumnosConDeuda }}</h3>
+                    <small class="text-danger">Pendientes de pago</small>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TOTAL ADEUDADO -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="kpi-card">
+
+                <div class="kpi-icon icon-yellow">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+
+                <div class="kpi-info">
+                    <span>Total adeudado</span>
+                    <h3>{{ formatearImporte(totalAdeudado) }}</h3>
+                    <small>Deuda del período</small>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- MOROSIDAD -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="kpi-card">
+
+                <div class="kpi-icon icon-orange">
+                    <i class="bi bi-percent"></i>
+                </div>
+
+                <div class="kpi-info">
+                    <span>Morosidad</span>
+                    <h3>{{ porcentajeMorosidad }}%</h3>
+                    <small class="text-warning">Sobre alumnos registrados</small>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ALUMNOS AL DIA -->
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="kpi-card">
+
+                <div class="kpi-icon icon-green">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div class="kpi-info">
+                    <span>Alumnos al día</span>
+                    <h3>{{ alumnosAlDia }}</h3>
+                    <small class="text-success">Pagos completos</small>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+       ESTADO GENERAL DE PAGOS
+  ====================================== -->
+
+    <div class="payment-summary mb-4">
+
+        <div class="section-title">
+            <div>
+                <h4>Estado general de pagos</h4>
+                <p>Distribución de alumnos según su situación de pago.</p>
+            </div>
+        </div>
+
+        <div class="payment-progress">
+
+            <div class="progress-labels">
+                <span>Alumnos al día</span>
+                <strong class="text-success">{{ porcentajeAlDia }}%</strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar bg-success" role="progressbar" [style.width.%]="porcentajeAlDia">
+                </div>
+            </div>
+
+            <div class="progress-labels mt-3">
+                <span>Alumnos con cuotas pendientes</span>
+                <strong class="text-danger">{{ porcentajeMorosidad }}%</strong>
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar bg-danger" role="progressbar" [style.width.%]="porcentajeMorosidad">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+       TABLA DE PAGOS
+  ====================================== -->
+
+    <div class="table-container">
+
+        <div class="table-header">
+
+            <div>
+                <h4>Detalle de pagos</h4>
+                <p>Seguimiento de alumnos con cuotas pendientes y pagadas.</p>
+            </div>
+
+            <button class="btn btn-outline-danger" disabled title="Disponible en una próxima etapa">
+
+                <i class="bi bi-download me-2"></i>
+                Exportar
+
+            </button>
+
+        </div>
+
+
+        <!-- FILTROS -->
+
+        <div class="filters-container">
+
+            <!-- BUSCADOR -->
+            <div class="search-box">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text" class="form-control" placeholder="Buscar alumno..." [(ngModel)]="busqueda">
+
+            </div>
+
+
+            <!-- FILTRO DISCIPLINA -->
+            <select class="form-select" [(ngModel)]="disciplinaSeleccionada">
+
+                <option value="">Todas las disciplinas</option>
+
+                <option *ngFor="let disciplina of disciplinas" [value]="disciplina">
+
+                    {{ disciplina }}
+
+                </option>
+
+            </select>
+
+
+            <!-- FILTRO ESTADO -->
+            <select class="form-select" [(ngModel)]="estadoSeleccionado">
+
+                <option value="">Todos los estados</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Parcial">Pago parcial</option>
+                <option value="Pagado">Pagado</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- =====================================
+         TABLA
+    ====================================== -->
+
+        <div class="table-responsive">
+
+            <table class="table payments-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Alumno</th>
+                        <th>Disciplina / Clase</th>
+                        <th>Profesor</th>
+                        <th>Importe pendiente</th>
+                        <th>Estado</th>
+                        <th>Vencimiento</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <tr *ngFor="let alumno of alumnosFiltrados">
+
+                        <!-- ALUMNO -->
+                        <td>
+                            <div class="student-info">
+
+                                <div class="student-avatar">
+                                    {{ alumno.nombre.split(' ')[0].charAt(0) }}{{ alumno.nombre.split(' ')[1]?.charAt(0)
+                                    || '' }}
+                                </div>
+
+                                <div>
+                                    <strong>{{ alumno.nombre }}</strong>
+                                    <small>Alumno</small>
+                                </div>
+
+                            </div>
+                        </td>
+
+
+                        <!-- DISCIPLINA -->
+                        <td>
+                            {{ alumno.disciplina }}
+                        </td>
+
+
+                        <!-- PROFESOR -->
+                        <td>
+                            {{ alumno.profesor }}
+                        </td>
+
+
+                        <!-- IMPORTE PENDIENTE -->
+                        <td class="amount">
+                            {{ formatearImporte(obtenerDeuda(alumno)) }}
+                        </td>
+
+
+                        <!-- ESTADO -->
+                        <td>
+
+                            <span class="status-badge" [class.pending]="obtenerEstado(alumno) === 'Pendiente'"
+                                [class.partial]="obtenerEstado(alumno) === 'Parcial'"
+                                [class.paid]="obtenerEstado(alumno) === 'Pagado'">
+
+                                <i class="bi" [class.bi-clock]="obtenerEstado(alumno) === 'Pendiente'"
+                                    [class.bi-hourglass-split]="obtenerEstado(alumno) === 'Parcial'"
+                                    [class.bi-check-circle]="obtenerEstado(alumno) === 'Pagado'">
+                                </i>
+
+                                {{ obtenerEstado(alumno) }}
+
+                            </span>
+
+                        </td>
+
+
+                        <!-- VENCIMIENTO -->
+                        <td>
+                            {{ alumno.vencimiento }}
+                        </td>
+
+
+                        <!-- ACCIONES: VER DETALLE -->
+                        <td class="text-center">
+
+                            <button type="button" class="action-button" title="Ver detalle del alumno"
+                                aria-label="Ver detalle del alumno" (click)="abrirDetalle(alumno)">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- SIN RESULTADOS -->
+                    <tr *ngIf="alumnosFiltrados.length === 0">
+
+                        <td colspan="7" class="text-center py-5">
+
+                            <i class="bi bi-search fs-3 d-block mb-2"></i>
+
+                            <strong>No se encontraron alumnos</strong>
+
+                            <p class="mb-0 mt-2">
+                                Probá modificando los filtros de búsqueda.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- FOOTER TABLA -->
+
+        <div class="table-footer">
+
+            <span>
+                Mostrando {{ alumnosFiltrados.length }}
+                de {{ totalAlumnos }} alumnos registrados
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+       MODAL DETALLE DEL ALUMNO
+  ====================================== -->
+
+    <div class="modal-overlay" *ngIf="modalAbierto && alumnoSeleccionado as alumno" (click)="cerrarDetalle()">
+
+        <div class="modal-content-custom" role="dialog" aria-modal="true" aria-labelledby="modalTitulo"
+            (click)="$event.stopPropagation()">
+
+
+            <!-- HEADER MODAL -->
+
+            <div class="modal-header-custom">
+
+                <div>
+                    <h3 id="modalTitulo">Detalle del alumno</h3>
+                    <p>Información y estado de cuenta.</p>
+                </div>
+
+                <button type="button" class="modal-close" aria-label="Cerrar" (click)="cerrarDetalle()">
+
+                    <i class="bi bi-x-lg"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- INFORMACIÓN DEL ALUMNO -->
+
+            <div class="modal-student-info">
+
+                <div class="student-avatar modal-avatar">
+
+                    {{ alumno.nombre.split(' ')[0].charAt(0) }}{{ alumno.nombre.split(' ')[1]?.charAt(0) || '' }}
+
+                </div>
+
+                <div class="student-data">
+
+                    <h4>{{ alumno.nombre }}</h4>
+
+                    <p>
+                        {{ alumno.disciplina }} · {{ alumno.profesor }}
+                    </p>
+
+                </div>
+
+                <span class="status-badge" [class.pending]="obtenerEstado(alumno) === 'Pendiente'"
+                    [class.partial]="obtenerEstado(alumno) === 'Parcial'"
+                    [class.paid]="obtenerEstado(alumno) === 'Pagado'">
+
+                    {{ obtenerEstado(alumno) }}
+
+                </span>
+
+            </div>
+
+
+            <!-- RESUMEN ECONÓMICO -->
+
+            <div class="modal-kpi-grid">
+
+                <div class="modal-kpi">
+
+                    <span>Importe de la cuota</span>
+
+                    <strong>
+                        {{ formatearImporte(alumno.importe) }}
+                    </strong>
+
+                </div>
+
+
+                <div class="modal-kpi">
+
+                    <span>Importe abonado</span>
+
+                    <strong class="text-success">
+                        {{ formatearImporte(alumno.importePagado) }}
+                    </strong>
+
+                </div>
+
+
+                <div class="modal-kpi debt-kpi">
+
+                    <span>Saldo pendiente</span>
+
+                    <strong>
+                        {{ formatearImporte(obtenerDeuda(alumno)) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- HISTORIAL DE CUOTAS -->
+
+            <div class="modal-history">
+
+                <div class="modal-section-title">
+
+                    <div>
+                        <h4>Historial de cuotas</h4>
+                        <p>Seguimiento de los últimos períodos.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="history-table-container">
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>Período</th>
+                                <th>Importe</th>
+                                <th>Abonado</th>
+                                <th>Saldo</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr *ngFor="let cuota of historialCuotas">
+
+                                <td>
+                                    {{ cuota.periodo }}
+                                </td>
+
+                                <td>
+                                    {{ formatearImporte(cuota.importe) }}
+                                </td>
+
+                                <td class="text-success">
+                                    {{ formatearImporte(cuota.importePagado) }}
+                                </td>
+
+                                <td class="text-danger">
+                                    {{ formatearImporte(obtenerSaldoCuota(cuota)) }}
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge"
+                                        [class.pending]="obtenerEstadoCuota(cuota) === 'Pendiente'"
+                                        [class.partial]="obtenerEstadoCuota(cuota) === 'Parcial'"
+                                        [class.paid]="obtenerEstadoCuota(cuota) === 'Pagado'">
+
+                                        {{ obtenerEstadoCuota(cuota) }}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOTAL DEUDA -->
+
+            <div class="modal-total">
+
+                <span>Deuda total del historial</span>
+
+                <strong>
+                    {{ formatearImporte(deudaHistorial) }}
+                </strong>
+
+            </div>
+
+
+            <!-- FOOTER MODAL -->
+
+            <div class="modal-footer-custom">
+
+                <button type="button" class="btn-modal-close" (click)="cerrarDetalle()">
+
+                    Cerrar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

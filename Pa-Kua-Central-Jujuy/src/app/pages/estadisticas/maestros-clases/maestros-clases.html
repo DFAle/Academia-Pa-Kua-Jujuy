@@ -1,0 +1,347 @@
+<div class="maestros-container">
+
+    <!-- ENCABEZADO -->
+    <div class="maestros-header">
+        <div>
+            <h2>{{ titulo }}</h2>
+            <p>{{ descripcion }}</p>
+        </div>
+
+        <div class="demo-badge">
+            <i class="bi bi-info-circle"></i>
+            Datos de demostración
+        </div>
+    </div>
+
+    <div class="maestros-content">
+
+        <!-- 1. INDICADORES GENERALES -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Estado general</h3>
+                <p>Indicadores principales de la academia</p>
+            </div>
+
+            <div class="estadisticas-grid">
+
+                @for (item of estadisticas; track item.titulo) {
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+                        <span class="stat-title">{{ item.titulo }}</span>
+                        <h3>{{ item.valor }}</h3>
+                        <small>{{ item.descripcion }}</small>
+                    </div>
+
+                    <div class="stat-icon" [ngClass]="item.color">
+                        <i class="bi" [ngClass]="item.icono"></i>
+                    </div>
+
+                </div>
+
+                }
+
+            </div>
+
+        </section>
+
+        <!-- 2. ESTADÍSTICAS DE MAESTROS -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Estadísticas de maestros</h3>
+                <p>Distribución de alumnos y clases entre los maestros</p>
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h4>Alumnos por maestro</h4>
+                        <p>Cantidad de alumnos únicos asignados a cada maestro</p>
+                    </div>
+
+                    <div class="chart-icon">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+                </div>
+
+                @if (esNavegador) {
+                <div echarts [options]="alumnosPorMaestro" class="chart chart-maestros"> </div>
+                }
+
+                <div class="table-responsive">
+
+                    <table class="table tabla-estadisticas">
+
+                        <thead>
+                            <tr>
+                                <th>Maestro</th>
+                                <th>Alumnos</th>
+                                <th>Clases a cargo</th>
+                                <th>Promedio por clase</th>
+                                <th>Participación</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @for (maestro of maestrosDetalle; track maestro.nombre) {
+
+                            <tr>
+                                <td class="nombre-destacado">{{ maestro.nombre }}</td>
+                                <td>{{ maestro.alumnos }}</td>
+                                <td>{{ maestro.clases }}</td>
+                                <td>{{ maestro.promedio }}</td>
+
+                                <td>
+                                    <div class="participacion">
+                                        <div class="progress">
+                                            <div class="progress-bar" [style.width.%]="maestro.porcentaje">
+                                            </div>
+                                        </div>
+
+                                        <span>{{ maestro.porcentaje }}%</span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 3. ESTADÍSTICAS DE CLASES -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Estadísticas de clases</h3>
+                <p>Comparación de alumnos inscriptos en cada clase</p>
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h4>Alumnos por clase</h4>
+                        <p>Detalle de clases y maestros responsables</p>
+                    </div>
+
+                    <div class="chart-icon">
+                        <i class="bi bi-calendar3"></i>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table tabla-estadisticas">
+
+                        <thead>
+                            <tr>
+                                <th>Clase</th>
+                                <th>Disciplina</th>
+                                <th>Maestro responsable</th>
+                                <th>Alumnos inscriptos</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @for (clase of clasesDetalle; track clase.nombre) {
+
+                            <tr>
+                                <td class="nombre-destacado">{{ clase.nombre }}</td>
+                                <td>
+                                    <span class="disciplina-badge">
+                                        {{ clase.disciplina }}
+                                    </span>
+                                </td>
+                                <td>{{ clase.maestro }}</td>
+                                <td class="cantidad-alumnos">{{ clase.alumnos }}</td>
+                            </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 4. DISTRIBUCIÓN POR DISCIPLINAS -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Distribución por disciplinas</h3>
+                <p>Participación de alumnos en cada disciplina</p>
+            </div>
+
+            <div class="graficos-grid">
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+                        <div>
+                            <h4>Alumnos por disciplina</h4>
+                            <p>Distribución porcentual de la matrícula</p>
+                        </div>
+
+                        <div class="chart-icon">
+                            <i class="bi bi-pie-chart"></i>
+                        </div>
+                    </div>
+
+                    @if (esNavegador) {
+                    <div echarts [options]="alumnosPorDisciplina" class="chart chart-disciplinas"> </div>
+                    }
+                </div>
+
+                <div class="chart-card disciplina-resumen">
+
+                    <div class="chart-header">
+                        <div>
+                            <h4>Participación</h4>
+                            <p>Resumen de alumnos por disciplina</p>
+                        </div>
+                    </div>
+
+                    @for (disciplina of [
+                    { nombre: 'Arte Marcial', alumnos: 55, color: 'red' },
+                    { nombre: 'Tai Chi', alumnos: 30, color: 'blue' },
+                    { nombre: 'Armas', alumnos: 25, color: 'green' },
+                    { nombre: 'Yoga Chino', alumnos: 15, color: 'yellow' }
+                    ]; track disciplina.nombre) {
+
+                    <div class="disciplina-item">
+
+                        <div class="disciplina-info">
+                            <span>{{ disciplina.nombre }}</span>
+                            <strong>{{ disciplina.alumnos }} alumnos</strong>
+                        </div>
+
+                        <div class="progress">
+                            <div class="progress-bar" [ngClass]="disciplina.color"
+                                [style.width.%]="disciplina.alumnos / 125 * 100">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    }
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 5. CAPACIDAD Y DISPONIBILIDAD -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Capacidad y disponibilidad de cupos</h3>
+                <p>Ocupación actual y disponibilidad por disciplina</p>
+            </div>
+
+            <div class="cupos-grid">
+
+                @for (disciplina of capacidadDisciplinas; track disciplina.nombre) {
+
+                <div class="cupo-card">
+
+                    <div class="cupo-header">
+                        <h4>{{ disciplina.nombre }}</h4>
+
+                        <span class="estado-cupo" [ngClass]="disciplina.color">
+                            @if (disciplina.porcentaje >= 100) {
+                            Completo
+                            } @else if (disciplina.porcentaje >= 85) {
+                            Próximo a completar
+                            } @else {
+                            Disponible
+                            }
+                        </span>
+                    </div>
+
+                    <div class="cupo-porcentaje">
+                        {{ disciplina.porcentaje }}%
+                        <small>ocupado</small>
+                    </div>
+
+                    <div class="progress cupo-progress">
+                        <div class="progress-bar" [ngClass]="disciplina.color" [style.width.%]="disciplina.porcentaje">
+                        </div>
+                    </div>
+
+                    <div class="cupo-detalle">
+
+                        <div>
+                            <span>Capacidad</span>
+                            <strong>{{ disciplina.capacidad }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Ocupados</span>
+                            <strong>{{ disciplina.ocupados }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Disponibles</span>
+                            <strong>{{ disciplina.disponibles }}</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                }
+
+            </div>
+
+        </section>
+
+        <!-- 6. DISTRIBUCIÓN SEMANAL -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Distribución por días y horarios</h3>
+                <p>Concentración de alumnos según los días y horarios de actividad</p>
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h4>Actividad semanal</h4>
+                        <p>Cantidad de alumnos por día y franja horaria</p>
+                    </div>
+
+                    <div class="chart-icon">
+                        <i class="bi bi-calendar-week"></i>
+                    </div>
+                </div>
+
+                @if (esNavegador) {
+                <div echarts [options]="actividadSemanal" class="chart chart-heatmap"> </div>
+                }
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
