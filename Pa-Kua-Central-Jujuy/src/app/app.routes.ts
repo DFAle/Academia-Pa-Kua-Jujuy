@@ -10,6 +10,10 @@ import { RegisterAlumno } from './Forms/register-alumno/register-alumno';
 import { TablaInscripcion } from './Tables/tabla-inscripcion/tabla-inscripcion';
 import { RegisterInscripcion } from './Forms/register-inscripcion/register-inscripcion';
 import { GestionAlumnosComponent } from './pages/gestion-alumnos/gestion-alumnos';
+import { ResumenGeneralComponent } from './pages/estadisticas/resumen-general/resumen-general';
+import { PagosMorosidadComponent } from './pages/estadisticas/pagos-morosidad/pagos-morosidad';
+import { FacturacionFinanzasComponent } from './pages/estadisticas/facturacion-finanzas/facturacion-finanzas';
+import { MaestrosClasesComponent } from './pages/estadisticas/maestros-clases/maestros-clases';
 export const routes: Routes = [
 
     { path: "", redirectTo: "home", pathMatch: "full" },   //cambiar por home
@@ -29,6 +33,9 @@ export const routes: Routes = [
 
     { path: "gestionInscripcion", component: TablaInscripcion },
     { path: "gestionInscripcion/registerInscripcion/:id", component: RegisterInscripcion },
-    { path: 'gestion-alumnos', component: GestionAlumnosComponent }
-
+    { path: 'gestion-alumnos', component: GestionAlumnosComponent },
+    { path: 'estadistica-general', component: ResumenGeneralComponent },
+    { path: 'estadistica-pagos', component: PagosMorosidadComponent },
+    { path: 'estadistica-facturacion', component: FacturacionFinanzasComponent },
+    { path: 'estadistica-maestros-clases', component: MaestrosClasesComponent },
 ];

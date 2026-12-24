@@ -1,0 +1,236 @@
+<div class="container-fluid facturacion-container">
+
+    <!-- ENCABEZADO -->
+    <div class="dashboard-header">
+
+        <div>
+            <h2>{{ titulo }}</h2>
+            <p>{{ descripcion }}</p>
+        </div>
+
+        <div class="periodo-selector">
+            <i class="bi bi-calendar3"></i>
+            <select class="form-select">
+                <option>Diciembre 2026</option>
+                <option>Noviembre 2026</option>
+                <option>Octubre 2026</option>
+                <option>Septiembre 2026</option>
+            </select>
+        </div>
+
+    </div>
+
+
+    <!-- INDICADORES FINANCIEROS -->
+    <div class="row g-3 mt-2">
+
+        <div class="col-12 col-sm-6 col-xl-3" *ngFor="let item of estadisticas">
+
+            <div class="kpi-card">
+
+                <div class="kpi-header">
+
+                    <div class="kpi-icon" [ngClass]="item.color">
+                        <i class="bi" [ngClass]="item.icono"></i>
+                    </div>
+
+                    <span class="kpi-title">
+                        {{ item.titulo }}
+                    </span>
+
+                </div>
+
+                <div class="kpi-value">
+                    {{ item.color === 'green' || item.color === 'red' || item.color === 'blue'
+                    ? formatearMoneda(item.valor)
+                    : item.valor }}
+                </div>
+
+                <div class="kpi-description">
+                    {{ item.descripcion }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EVOLUCIÓN FINANCIERA -->
+    <div class="row mt-4">
+
+        <div class="col-12">
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h5>Evolución financiera</h5>
+                        <p>Comparación mensual de ingresos y egresos</p>
+                    </div>
+                </div>
+
+                <div echarts [options]="evolucionFinanciera" class="financial-chart">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DISTRIBUCIÓN DE GASTOS -->
+    <div class="row mt-4">
+
+        <div class="col-12 col-lg-6">
+
+            <div class="chart-card">
+
+                <div class="chart-header">
+                    <div>
+                        <h5>Distribución de gastos</h5>
+                        <p>Gastos agrupados por categoría</p>
+                    </div>
+                </div>
+
+                <div echarts [options]="gastosPorCategoria" class="expenses-chart">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HISTORIAL DE MOVIMIENTOS -->
+    <div class="row mt-4">
+
+        <div class="col-12">
+
+            <div class="movimientos-card">
+
+                <div class="movimientos-header">
+                    <div>
+                        <h5>Movimientos financieros</h5>
+                        <p>Historial de ingresos y egresos de la academia</p>
+                    </div>
+
+                    <span class="movimientos-total">
+                        {{ movimientosFiltrados.length }} movimientos
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+
+
+                    <!-- FILTROS DE MOVIMIENTOS -->
+                    <div class="movimientos-filtros">
+
+                        <!-- BUSCADOR -->
+                        <div class="buscador-movimientos">
+                            <i class="bi bi-search"></i>
+
+                            <input type="text" class="form-control" placeholder="Buscar por concepto..."
+                                [(ngModel)]="busquedaMovimiento">
+                        </div>
+
+                        <!-- FILTRO TIPO -->
+                        <select class="form-select filtro-select" [(ngModel)]="filtroTipo">
+
+                            <option value="Todos">Todos los movimientos</option>
+                            <option value="Ingreso">Ingresos</option>
+                            <option value="Egreso">Egresos</option>
+
+                        </select>
+
+                        <!-- FILTRO CATEGORÍA -->
+                        <select class="form-select filtro-select" [(ngModel)]="filtroCategoria">
+
+                            <option value="Todas">Todas las categorías</option>
+
+                            <option *ngFor="let categoria of categoriasMovimientos" [value]="categoria">
+
+                                {{ categoria }}
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <table class="table movimientos-table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Concepto</th>
+                                <th>Categoría</th>
+                                <th>Tipo</th>
+                                <th>Método</th>
+                                <th class="text-end">Importe</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr *ngFor="let movimiento of movimientosFiltrados">
+
+                                <td>
+                                    {{ movimiento.fecha | date:'dd/MM/yyyy' }}
+                                </td>
+
+                                <td class="concepto-cell">
+                                    {{ movimiento.concepto }}
+                                </td>
+
+                                <td>
+                                    {{ movimiento.categoria }}
+                                </td>
+
+                                <td>
+                                    <span class="tipo-badge"
+                                        [ngClass]="movimiento.tipo === 'Ingreso' ? 'ingreso' : 'egreso'">
+
+                                        <i class="bi" [ngClass]="movimiento.tipo === 'Ingreso'
+                        ? 'bi-arrow-down-left'
+                        : 'bi-arrow-up-right'">
+                                        </i>
+
+                                        {{ movimiento.tipo }}
+
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ movimiento.metodo }}
+                                </td>
+
+                                <td class="text-end importe-cell"
+                                    [ngClass]="movimiento.tipo === 'Ingreso' ? 'importe-ingreso' : 'importe-egreso'">
+
+                                    {{ movimiento.tipo === 'Ingreso' ? '+' : '-' }}
+                                    {{ formatearMoneda(movimiento.importe) }}
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+</div>

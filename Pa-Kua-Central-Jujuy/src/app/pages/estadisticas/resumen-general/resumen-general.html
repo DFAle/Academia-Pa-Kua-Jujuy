@@ -1,0 +1,145 @@
+<div class="resumen-container">
+
+    <!-- ENCABEZADO -->
+    <div class="resumen-header">
+
+        <div>
+            <h2>{{ titulo }}</h2>
+            <p>{{ descripcion }}</p>
+        </div>
+
+        <!-- SELECTOR DE MES -->
+        <div class="periodo-selector">
+
+            <label for="periodo">Período:</label>
+
+            <input type="month" id="periodo" class="form-control" />
+
+        </div>
+
+    </div>
+
+    <!-- CONTENIDO DEL DASHBOARD -->
+    <div class="resumen-content">
+
+        <!-- INDICADORES GENERALES -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Estado de la academia</h3>
+                <p>Indicadores generales del período seleccionado</p>
+            </div>
+
+
+            <div class="estadisticas-grid">
+
+                @for (item of estadisticas; track item.titulo) {
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span class="stat-title">
+                            {{ item.titulo }}
+                        </span>
+
+                        <h3>{{ item.valor }}</h3>
+
+                        <small>{{ item.descripcion }}</small>
+
+                    </div>
+
+                    <div class="stat-icon" [ngClass]="item.color">
+                        <i class="bi" [ngClass]="item.icono"></i>
+                    </div>
+
+                </div>
+
+                }
+
+            </div>
+
+
+        </section>
+
+        <!-- GRÁFICOS -->
+        <section class="estadisticas-section">
+
+            <div class="section-header">
+                <h3>Estadísticas generales</h3>
+                <p>Información sobre el funcionamiento de la escuela</p>
+            </div>
+
+
+            <div class="graficos-grid">
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+                        <div>
+                            <h4>Alumnos por profesor</h4>
+                            <p>Cantidad de alumnos asignados por profesor</p>
+                        </div>
+
+                        <div class="chart-icon">
+                            <i class="bi bi-bar-chart"></i>
+                        </div>
+                    </div>
+
+                    <div echarts [options]="alumnosPorProfesor" class="chart">
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+                            <h4>Capacidad por disciplina</h4>
+                            <p>Alumnos inscriptos y cupos disponibles</p>
+                        </div>
+
+                        <div class="chart-icon">
+                            <i class="bi bi-pie-chart"></i>
+                        </div>
+
+                    </div>
+
+                    <div echarts [options]="cuposPorDisciplina" class="chart">
+                    </div>
+
+                </div>
+
+
+                <div class="chart-card chart-finanzas">
+
+                    <div class="chart-header">
+
+                        <div>
+                            <h4>Evolución financiera</h4>
+                            <p>Comparación mensual de ingresos y gastos</p>
+                        </div>
+
+                        <div class="chart-icon">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+
+                    </div>
+
+                    <div echarts [options]="evolucionFinanciera" class="chart">
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+
+        </section>
+
+    </div>
+
+</div>

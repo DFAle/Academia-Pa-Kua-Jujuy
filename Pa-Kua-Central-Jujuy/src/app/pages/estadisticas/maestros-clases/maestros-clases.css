@@ -1,0 +1,528 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background: #080808;
+    color: #f5f5f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.maestros-container {
+    width: 100%;
+    min-height: 100%;
+    padding: 24px;
+}
+
+/* ENCABEZADO */
+
+.maestros-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.maestros-header h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.maestros-header p {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+.demo-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #302718;
+    border: 1px solid #66501f;
+    border-radius: 8px;
+    color: #facc15;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* CONTENIDO */
+
+.maestros-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.estadisticas-section {
+    width: 100%;
+}
+
+.section-header {
+    margin-bottom: 18px;
+}
+
+.section-header h3 {
+    font-size: 18px;
+    font-weight: 650;
+    color: #f5f5f5;
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    font-size: 13px;
+    color: #888;
+    margin: 0;
+}
+
+/* GRILLAS */
+
+.estadisticas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.graficos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.cupos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* TARJETAS KPI */
+
+.stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: #ff2020;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.stat-title {
+    color: #bdbdbd;
+    font-size: 14px;
+}
+
+.stat-info h3 {
+    color: #fff;
+    font-size: 29px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.stat-info small {
+    color: #888;
+    font-size: 12px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.stat-icon.blue {
+    color: #3b82f6;
+    background: #1e3a5f;
+}
+
+.stat-icon.green {
+    color: #00c878;
+    background: #123c2b;
+}
+
+.stat-icon.yellow {
+    color: #facc15;
+    background: #453b17;
+}
+
+.stat-icon.red {
+    color: #ff3030;
+    background: #451c1c;
+}
+
+/* TARJETAS DE GRÁFICOS Y TABLAS */
+
+.chart-card {
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 12px;
+}
+
+.chart-header h4 {
+    color: #fff;
+    font-size: 15px;
+    margin: 0 0 5px;
+    font-weight: 600;
+}
+
+.chart-header p {
+    color: #888;
+    font-size: 12px;
+    margin: 0;
+}
+
+.chart-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #303030;
+    border-radius: 9px;
+    color: #ff2020;
+    font-size: 18px;
+}
+
+.chart {
+    width: 100%;
+}
+
+.chart-maestros {
+    height: 300px;
+}
+
+.chart-disciplinas {
+    height: 300px;
+}
+
+.chart-heatmap {
+    height: 370px;
+}
+
+/* TABLAS */
+
+.tabla-estadisticas {
+    width: 100%;
+    margin: 0;
+    color: #ddd;
+    border-collapse: collapse;
+    vertical-align: middle;
+    --bs-table-bg: transparent;
+    --bs-table-color: #ddd;
+    --bs-table-border-color: #383838;
+    --bs-table-hover-bg: #292929;
+    --bs-table-hover-color: #fff;
+}
+
+.tabla-estadisticas thead th {
+    color: #aaa;
+    background: #242424;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 14px 12px;
+    white-space: nowrap;
+    border-bottom: 1px solid #444;
+}
+
+.tabla-estadisticas tbody td {
+    padding: 14px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #333;
+}
+
+.tabla-estadisticas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nombre-destacado {
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.cantidad-alumnos {
+    color: #ff5050 !important;
+    font-weight: 700;
+}
+
+.disciplina-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #302020;
+    color: #ff7070;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* PARTICIPACIÓN */
+
+.participacion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 125px;
+}
+
+.participacion span {
+    color: #ccc;
+    font-size: 12px;
+    min-width: 40px;
+}
+
+.progress {
+    height: 7px;
+    flex: 1;
+    min-width: 65px;
+    background: #353535;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #ff3030;
+    border-radius: 10px;
+}
+
+.progress-bar.blue {
+    background: #3b82f6;
+}
+
+.progress-bar.green {
+    background: #16c784;
+}
+
+.progress-bar.yellow {
+    background: #facc15;
+}
+
+/* RESUMEN DE DISCIPLINAS */
+
+.disciplina-resumen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+}
+
+.disciplina-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.disciplina-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.disciplina-info span {
+    color: #ccc;
+}
+
+.disciplina-info strong {
+    color: #fff;
+    font-size: 12px;
+}
+
+/* CAPACIDAD DE CUPOS */
+
+.cupo-card {
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s ease;
+}
+
+.cupo-card:hover {
+    border-color: #666;
+}
+
+.cupo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.cupo-header h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin: 0;
+}
+
+.estado-cupo {
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.estado-cupo.green {
+    color: #16c784;
+    background: #123c2b;
+}
+
+.estado-cupo.yellow {
+    color: #facc15;
+    background: #453b17;
+}
+
+.estado-cupo.red {
+    color: #ff5050;
+    background: #451c1c;
+}
+
+.cupo-porcentaje {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.cupo-porcentaje small {
+    color: #888;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.cupo-progress {
+    height: 10px;
+    margin-bottom: 22px;
+}
+
+.cupo-progress .progress-bar {
+    transition: width 0.3s ease;
+}
+
+.cupo-progress .progress-bar.green {
+    background: #16c784;
+}
+
+.cupo-progress .progress-bar.yellow {
+    background: #facc15;
+}
+
+.cupo-progress .progress-bar.red {
+    background: #ff3030;
+}
+
+.cupo-detalle {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.cupo-detalle div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.cupo-detalle span {
+    color: #888;
+    font-size: 11px;
+}
+
+.cupo-detalle strong {
+    color: #fff;
+    font-size: 17px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .estadisticas-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .maestros-container {
+        padding: 18px;
+    }
+
+    .graficos-grid,
+    .cupos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-heatmap {
+        height: 330px;
+    }
+
+    .chart-maestros,
+    .chart-disciplinas {
+        height: 280px;
+    }
+}
+
+@media (max-width: 600px) {
+    .maestros-container {
+        padding: 15px;
+    }
+
+    .estadisticas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .maestros-header {
+        align-items: flex-start;
+    }
+
+    .maestros-header h2 {
+        font-size: 22px;
+    }
+
+    .chart-card {
+        padding: 15px;
+    }
+
+    .cupo-detalle {
+        gap: 5px;
+    }
+
+    .cupo-detalle strong {
+        font-size: 15px;
+    }
+
+    .tabla-estadisticas {
+        min-width: 650px;
+    }
+}
