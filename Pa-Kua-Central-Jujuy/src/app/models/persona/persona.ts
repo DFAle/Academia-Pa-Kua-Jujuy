@@ -3,14 +3,14 @@ export abstract class Persona  {
     nombre!: string;
     apellido!: string;
     documento!: string;
-    edad!: number;
-    sexo!: string; //-
+    fechaNacimiento?: Date | string; 
+    edad?: number;
+    sexo?: string; //-
     email!: string;
     celular!: string;
-
+    estado: boolean = true; 
     constructor(){
 
     }
-
 
 }

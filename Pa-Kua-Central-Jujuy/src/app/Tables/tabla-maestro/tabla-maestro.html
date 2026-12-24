@@ -114,10 +114,9 @@
           <tr>
             <th>ID</th>
             <th>Profesor</th>
-            <th>Edad</th>
             <th>Documento</th>
-            <th>Contacto</th>
             <th>Graduación</th>
+            <th>Contacto</th>
             <th>Alumnos</th>
             <th class="text-end">Acciones</th>
           </tr>
@@ -135,14 +134,12 @@
                 </div>
               </div>
             </td>
-            <td>
-              <span class="pf-edad">{{ p.edad }} años</span>
-            </td>
             <td>{{ p.documento }}</td>
-            <td><i class="bi bi-telephone me-1 pf-ico-gris"></i>{{ p.celular }}</td>
             <td>
               <span class="pf-grado">{{ p.graduacion }}</span>
             </td>
+            <td><i class="bi bi-telephone me-1 pf-ico-gris"></i>{{ p.celular }}</td>
+
             <td>
               <span class="pf-alumnos"><i class="bi bi-people"></i> {{ alumnosTotalesPorProfes(p) }}</span>
             </td>

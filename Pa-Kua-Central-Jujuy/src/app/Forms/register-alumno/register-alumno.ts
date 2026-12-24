@@ -62,7 +62,7 @@ export class RegisterAlumno {
     }
 
     // 4. Se guarda el tutor solo si activaron el interruptor
-    this.alumno.tutor = this.conTutor ? { ...this.tutor } : undefined;
+    this.alumno.tutor = this.conTutor ? Object.assign(new Tutor(), this.tutor) : undefined;
 
     // 5. Guardamos y volvemos a la tabla
     this.serviceAlumno.addAlumno(this.alumno);
@@ -78,7 +78,7 @@ export class RegisterAlumno {
     this.alumno = Object.assign(new Alumno(), alumnoOriginal);   // copia, pero con getters
     this.fechaTexto = this.formatearFecha(this.alumno.fechaNacimiento);
     if (alumnoOriginal.tutor) {
-      this.tutor = { ...alumnoOriginal.tutor };
+      this.tutor = Object.assign(new Tutor(), alumnoOriginal.tutor);
     } else {
       this.tutor = new Tutor();
     }
@@ -86,8 +86,7 @@ export class RegisterAlumno {
   }
   actualizarAlumno() {
     // Vinculamos o limpiamos el tutor igual que al crear
-    this.alumno.tutor = this.conTutor ? { ...this.tutor } : undefined;
-    this.alumno.edad = this.alumno.edadActual;
+    this.alumno.tutor = this.conTutor ? Object.assign(new Tutor(), this.tutor) : undefined;    this.alumno.edad = this.alumno.edadActual;
     this.alumno.fechaNacimiento = new Date(this.fechaTexto + 'T00:00:00');
     this.serviceAlumno.updateAlumno(this.alumno);
     this.router.navigate(['/gestionAlumnos']);
