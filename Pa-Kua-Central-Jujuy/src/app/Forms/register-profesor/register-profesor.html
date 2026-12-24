@@ -190,34 +190,6 @@
                   <span *ngIf="apellidoInput.errors?.['pattern']">Solo puede contener letras</span>
                 </div>
               </div>
-
-              <!-- Edad -->
-              <div class="col-12 col-md-4">
-                <label for="edad" class="fp-label">Edad</label>
-                <input
-                  type="number"
-                  inputmode="numeric"
-                  class="fp-input"
-                  id="edad"
-                  placeholder="Ej: 28"
-                  [(ngModel)]="profesor.edad"
-                  name="edad"
-                  required
-                  min="18"
-                  max="100"
-                  #edadInput="ngModel"
-                  [class.is-invalid]="edadInput.invalid && (edadInput.dirty || edadInput.touched)"
-                />
-                <div
-                  class="fp-error"
-                  *ngIf="edadInput.invalid && (edadInput.dirty || edadInput.touched)"
-                >
-                  <span *ngIf="edadInput.errors?.['required']">La edad es requerida</span>
-                  <span *ngIf="edadInput.errors?.['min']">Debe tener al menos 18 años</span>
-                  <span *ngIf="edadInput.errors?.['max']">La edad máxima es 100</span>
-                </div>
-              </div>
-
               <!-- Documento -->
               <div class="col-12 col-md-8">
                 <label for="documento" class="fp-label">Documento (sin puntos)</label>
@@ -252,6 +224,26 @@
                   <span *ngIf="dniRepetido">Este DNI ya está registrado en otro maestro</span>
                 </div>
               </div>
+              <!-- Sexo -->
+            <div class="col-12 col-md-5">
+              <label for="sexo" class="fp-label">Sexo</label>
+              <select
+                class="fp-select"
+                id="sexo"
+                name="sexo"
+                [(ngModel)]="profesor.sexo"
+                #sexoInput="ngModel"
+                required
+                [class.is-invalid]="sexoInput.invalid && (sexoInput.dirty || sexoInput.touched)"
+              >
+                <option [ngValue]="undefined" disabled>Seleccionar...</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+              <div class="fp-error" *ngIf="sexoInput.invalid && (sexoInput.dirty || sexoInput.touched)">
+                <span>Seleccioná el sexo.</span>
+              </div>
+            </div>
             </div>
           </div>
         </section>

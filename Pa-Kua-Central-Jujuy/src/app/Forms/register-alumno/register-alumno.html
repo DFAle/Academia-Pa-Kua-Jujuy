@@ -123,7 +123,26 @@
                   <span>Este DNI ya está registrado en la academia.</span>
                 </div>
               </div>
-
+              <div class="col-12 col-md-4">
+                <label for="sexo" class="fa-label">Sexo *</label>
+                <select
+                  class="fa-select"
+                  id="sexo"
+                  name="sexo"
+                  [(ngModel)]="alumno.sexo"
+                  #sexo="ngModel"
+                  required
+                  [class.is-invalid]="sexo.invalid && (sexo.dirty || sexo.touched)"
+                  [class.is-valid]="sexo.valid && (sexo.dirty || sexo.touched)"
+                >
+                  <option [ngValue]="undefined" disabled>Seleccionar...</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Femenino">Femenino</option>
+                </select>
+                <div class="fa-error" *ngIf="sexo.invalid && (sexo.dirty || sexo.touched)">
+                  <span>Seleccioná el sexo.</span>
+                </div>
+              </div>
               <!-- Fecha de nacimiento -->
               <div class="col-8 col-md-4">
                 <label for="fechaNacimiento" class="fa-label">Fecha de nacimiento *</label>

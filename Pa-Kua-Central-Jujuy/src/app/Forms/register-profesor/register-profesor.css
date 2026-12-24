@@ -322,3 +322,29 @@
   background: var(--bg-subtle);
   border-color: var(--primary-color);
 }
+.fp-select {
+  width: 100%;
+  padding: 0.6rem 2.2rem 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--text-primary, #212529);
+  background-color: var(--bg-input, #fff);
+  border: 1px solid var(--border-subtle, #ced4da);
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='none' stroke='%23666' stroke-width='2' d='M1 1l5 5 5-5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.fp-select:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.15);
+}
+
+.fp-select.is-invalid {
+  border-color: #dc3545;
+}

@@ -7,7 +7,6 @@ export class Alumno extends Persona{
     provincia!: string;
     ciudad!: string;
     direccion!: string;
-    fechaNacimiento!: Date | string;  // puede venir de la API como string, pero lo convertimos a Date
     estaPago!: EstadoPago;
     tutor?: Tutor;      //el  ? es como propiedad opcional para cuando es mejor de edad
 
@@ -19,7 +18,7 @@ export class Alumno extends Persona{
     get edadActual(): number {
         if (!this.fechaNacimiento) return 0;
         const nac = typeof this.fechaNacimiento === 'string'
-            ? new Date(this.fechaNacimiento + 'T00:00:00')
+            ? new Date(this.fechaNacimiento.substring(0, 10) + 'T00:00:00')
             : new Date(this.fechaNacimiento);
         const hoy = new Date();
 
@@ -29,7 +28,6 @@ export class Alumno extends Persona{
         if (!yaCumplio) edad--;
         return edad;
     }
-
     get esNino(): boolean {
         return !!this.fechaNacimiento && this.edadActual >= 5 && this.edadActual <= 12;
     }

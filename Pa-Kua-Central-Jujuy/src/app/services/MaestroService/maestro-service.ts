@@ -17,11 +17,11 @@ export class ProfesorService {
         "documento": "12345678",
         "celular": "123456789",
         "email": "mtros@gmail.com",
-        "sexo":"M",
+        "sexo": "Masculino",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
         "edad":25,
-        "estado": true 
+        "estado":true
       },
       {
         "_id": "2",
@@ -30,11 +30,11 @@ export class ProfesorService {
         "documento":"4232",
         "celular": "123456789",
         "email": "enzo@gmail.com",
-        "sexo":"M",
+        "sexo": "Masculino",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
         "edad":22,
-        "estado":false,
+        "estado":true
       },
       {
         "_id": "3",
@@ -43,11 +43,11 @@ export class ProfesorService {
         "documento":"435",
         "celular": "675757",
         "email": "enzo@gmail.com",
-        "sexo":"M",
+        "sexo": "Masculino",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
         "edad":38,
-        "estado":false,
+        "estado":true
       },
       {
         "_id": "4",
@@ -56,11 +56,11 @@ export class ProfesorService {
         "documento":"4232",
         "celular": "123456789",
         "email": "enzo@gmail.com",
-        "sexo":"M",
+        "sexo": "Masculino",
         "graduacion":"Profesor de Pa-Kua",
         "foto": "https://www.w3schools.com/howto/img_avatar.png",
         "edad":45,
-        "estado":false,
+        "estado":true
       },
     ]
   }
